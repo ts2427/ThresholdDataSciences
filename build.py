@@ -293,6 +293,16 @@ _figure_count = 0
 _public_csvs = set()       # data_public CSVs to copy into dist/static/data/
 
 
+def _focusable_table(html_block, title):
+    """M26 (review, 2026-11-28): a figure's data table scrolls inside a region keyboard users can reach, named after
+    the figure, as the body tables are. Added here, not in figures.py, so every chart renders byte for byte as before
+    (tests/test_existing_figures_unchanged.py)."""
+    old = '<details class="fig-data"><summary>View data table</summary><div class="table-scroll">'
+    new = ('<details class="fig-data"><summary>View data table</summary><div class="table-scroll" tabindex="0" '
+           f'role="region" aria-label="Data table: {html.escape(title)}">')
+    return html_block.replace(old, new)
+
+
 def _process_figures(meta, body, path):
     """Render each front-matter figure to inline SVG and place it in the
     body — at its [figure:fig-id] marker if present, else appended.
@@ -306,7 +316,7 @@ def _process_figures(meta, body, path):
         if not fig.get("verified"):
             _unverified_figures.append(f"{path.name}: {fig.get('id', '?')}")
             continue
-        html_block = figlib.render_figure(fig, DATA_DIR)
+        html_block = _focusable_table(figlib.render_figure(fig, DATA_DIR), fig.get("title", ""))
         _figure_count += 1
         if fig.get("data_public"):
             _public_csvs.add(fig["data"])

@@ -259,6 +259,8 @@ h2 {
 .prose .footnote { font-size: 0.9rem; color: var(--muted); }
 .prose img { display: block; }
 .table-scroll { overflow-x: auto; }
+/* M26 (2026-11-28): every scroll region is focusable; show where focus is */
+.table-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* ---------- figures (build-time SVG charts) ---------- */
 .chart { margin: 2.5rem 0; }

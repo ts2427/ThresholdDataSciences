@@ -76,6 +76,8 @@ def main():
     try:
         for path in PAGES:
             driver.get(f"http://127.0.0.1:{PORT}{path}")
+            # M26 (2026-11-28): audit with every <details> open, so collapsed content is checked too
+            driver.execute_script("document.querySelectorAll('details').forEach(function (d) { d.open = true; });")
             driver.execute_script(axe_src)
             result = driver.execute_async_script(
                 "var done = arguments[arguments.length - 1];"
