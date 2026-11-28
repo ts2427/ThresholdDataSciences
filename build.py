@@ -26,6 +26,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import figures as figlib
+import page_guard
 import tabs
 
 HERE = Path(__file__).parent
@@ -103,6 +104,7 @@ def rfc822(d):
 
 def write(relpath, content):
     out = DIST / relpath
+    page_guard.check(relpath, content)  # 2026-11-28: the hurricane page names no AI, employer or provider
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(content, encoding="utf-8")
     print("wrote", relpath)
