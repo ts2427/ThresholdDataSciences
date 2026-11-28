@@ -1,7 +1,7 @@
 {
  "data_release": "4.0.0",
  "data_repository": "https://github.com/ts2427/when-the-network-goes-dark-data",
- "results_json_sha256": "8935224bbea018b5c9f9074aa9e5fc039ced576c0d091835dad39f58d42f0a65",
+ "results_json_sha256": "72656de052629f961e3d8f47e587d5b06aa8e30aab1da13b8d96b40d6fa9e529",
  "download": {
   "path": "static/data/hurricane-dirs-county-day.csv",
   "release_path": "data/analysis/dirs_county_day.csv",
