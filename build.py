@@ -178,10 +178,10 @@ def dataset_node(view):
         "description": d["description"],
         "keywords": d["keywords"],
         "url": f"https://doi.org/{d['concept_doi']}",
-        "sameAs": [f"https://doi.org/{d['version_doi']}", d["repository"]],
-        "identifier": [
-            {"@type": "PropertyValue", "propertyID": "DOI", "value": d["version_doi"],
-             "url": f"https://doi.org/{d['version_doi']}", "description": f"version {d['version']}"},
+        "sameAs": ([f"https://doi.org/{d['version_doi']}"] if d.get("version_doi") else []) + [d["repository"]],
+        "identifier": ([{"@type": "PropertyValue", "propertyID": "DOI", "value": d["version_doi"],
+                         "url": f"https://doi.org/{d['version_doi']}", "description": f"version {d['version']}"}]
+                       if d.get("version_doi") else []) + [
             {"@type": "PropertyValue", "propertyID": "DOI", "value": d["concept_doi"],
              "url": f"https://doi.org/{d['concept_doi']}", "description": "all versions"},
         ],
@@ -194,9 +194,9 @@ def dataset_node(view):
         "spatialCoverage": [{"@type": "Place", "name": f"{s}, United States"} for s in d["spatial_coverage"]],
         "variableMeasured": [{"@type": "PropertyValue", "name": v["name"], "description": v["description"],
                               **({"unitText": v["unit"]} if v["unit"] else {})} for v in d["variables"]],
-        "distribution": [{"@type": "DataDownload", "encodingFormat": d["distribution"]["format"],
-                          "contentUrl": d["distribution"]["url"],
-                          "contentSize": f"{d['distribution']['bytes']} bytes"}]
+        "distribution": ([{"@type": "DataDownload", "encodingFormat": d["distribution"]["format"],
+                           "contentUrl": d["distribution"]["url"],
+                           "contentSize": f"{d['distribution']['bytes']} bytes"}] if d.get("distribution") else [])
                         + ([{"@type": "DataDownload", "name": d["panel_csv"]["name"],
                              "encodingFormat": d["panel_csv"]["format"],
                              "contentUrl": f"{base}{d['panel_csv']['path']}",
@@ -384,6 +384,27 @@ def page_toc(body: str) -> list:
     return toc
 
 
+VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # written by the hurricane project's step 11 where the version DOI belongs
+
+
+def _version_doi(meta):
+    """Round 2 (2026-11-28): a data release's version DOI is minted by Zenodo only when the release is published, so
+    it lives here (site.yaml: hurricane_version_doi), never in the data repository. When it is set the page shows it;
+    otherwise the page cites the concept DOI with the version number, as the archive does."""
+    d = meta["dataset"]
+    doi = (SITE.get("hurricane_version_doi") or "").strip() or None
+    d["version_doi"] = doi
+    if doi:
+        concept = f"https://doi.org/{d['concept_doi']}"
+        d["citations"]["version"] = d["citations"]["version"].replace(concept, f"https://doi.org/{doi}")
+        sentence = (f' Its own DOI is <a href="https://doi.org/{html.escape(doi)}">doi:{html.escape(doi)}</a>.')
+    else:
+        sentence = ""
+    meta["body"] = meta["body"].replace(VERSION_DOI_TOKEN, sentence)
+    if VERSION_DOI_TOKEN in meta["body"]:
+        raise SystemExit("version DOI token left on the page")
+
+
 def load_analysis():
     pieces, draft_slugs = [], []
     for path in sorted((CONTENT / "analysis").glob("*.md")):
@@ -394,6 +415,8 @@ def load_analysis():
         meta["slug"] = path.stem
         meta["url"] = f"/analysis/{meta['slug']}/"
         meta["body"] = _process_figures(meta, body, path)
+        if meta.get("dataset"):
+            _version_doi(meta)
         if meta["slug"] in tabs.TAB_PAGES:  # 2026-11-28: the page's sections regrouped into tabs (tabs.py)
             meta["body"] = tabs.tabify(meta["body"])
             meta["tabs"] = [{"id": t, "title": title} for t, title in tabs.TABS]

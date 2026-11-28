@@ -13,10 +13,10 @@ import html as htmllib
 import re
 
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
-# The git ref the data-repository links point at. M1 (review, 2026-11-28): set to the tag "v4.0.0" once it exists;
-# tests/test_page_tabs.py fails on a branch ref once DATA_VERSION_TAGGED is True.
-DATA_REF = "release-4.0.0"
-DATA_VERSION_TAGGED = False
+# The git ref the data-repository links point at: the release's tag, set before the tag exists (round 2, 2026-11-28;
+# the links resolve once the release is tagged). tests/test_page_tabs.py fails on a branch ref.
+DATA_REF = "v4.0.0"
+DATA_VERSION_TAGGED = True
 CITE_MARKER = "<!-- how-to-cite -->"
 
 TABS = [("overview", "Overview"), ("findings", "Findings"), ("why-it-happens", "Why it happens"),

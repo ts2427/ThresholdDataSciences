@@ -41,6 +41,10 @@ author:
 
 # THE site email. Single source of truth: shown on the contact page,
 # included in the JSON-LD Organization schema.
+# "When the Network Goes Dark": the data release's version DOI, set only after Zenodo mints it at the release
+# (docs/update_procedure.md in the data repository). Empty: the page cites the concept DOI with the version number.
+hurricane_version_doi: ""
+
 contact_email: "timothy@thresholddatasciences.com"
 
 # Contact box delivery. The form posts to FormSubmit, which relays the
