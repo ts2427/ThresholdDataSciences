@@ -6,6 +6,7 @@ Selenium is not installed) serve that build and check: every anchor the page had
 pattern; the back button; and that without JavaScript every section shows in order.
 """
 import functools
+import html as htmllib
 import http.server
 import importlib.util
 import re
@@ -24,7 +25,7 @@ import page_sentences  # noqa: E402
 import tabs  # noqa: E402
 
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "tabs.py", "site.yaml", "templates", "static", "content", "demos/results/osha_audit.json"]
+NEEDED = ["build.py", "figures.py", "page_guard.py", "tabs.py", "site.yaml", "templates", "static", "content", "demos/results/osha_audit.json"]
 PAGE = Path("analysis") / "when-the-network-goes-dark" / "index.html"
 FIXTURE = ROOT / "tests" / "fixtures" / "when-the-network-goes-dark_anchors_4.0.0.txt"
 TAB_IDS = [t for t, _ in tabs.TABS]
@@ -97,9 +98,25 @@ def test_text_is_moved_not_rewritten(page):
     assert not (before - after), list((before - after).items())[:5]
     nav = re.compile(r"^(Overview|Findings|Why it happens|Data & methods|Coverage & gaps|Versions)$|^Limitations "
                      r"\(Data & methods\)|^Back to the findings|^The peak-by-storm chart is in Overview|^In the data "
-                     r"repository:|^[0-9]+\.$|^[A-Z][^.]*\s?[.,]$|^[A-Z][^.]*\? \.$")
+                     r"repository:|^[0-9]+\.$|^[A-Z][^.]*\s?[.,]$|^[A-Z][^.]*\? \.$"
+                     # 2026-11-28: the Why it happens index (the findings' titles) and the Overview chart's lead-in
+                     r"|^The \"Why this happens\" boxes sit beside|^Each storm's peak share of cell sites out;"
+                     r"|^(" + "|".join(re.escape(t) for t in why_titles(page)) + r")$")
     extra = [s for s in (after - before) if not nav.search(s)]
     assert not extra, extra
+
+
+def why_titles(page: str) -> list:
+    index = re.search(r'<div class="xref why-index">(.*?)</div>', page, re.S).group(1)
+    return [re.sub(r"^\d+\.\s*", "", htmllib.unescape(t)) for t in re.findall(r'<a href="#whybox-[^"]+">(.*?)</a>', index)]
+
+
+def test_why_index_links_every_why_box(page):
+    """The Why it happens tab indexes every "Why this happens" box (review should-fix, 2026-11-28)."""
+    boxes = re.findall(r'<div class="why-box" id="(whybox-[^"]+)"', page)
+    index = re.findall(r'<li><a href="#(whybox-[^"]+)">', page)
+    assert boxes and index == boxes
+    assert len(set(re.findall(r'<div class="why-box"', page))) == 1 and page.count('<div class="why-box"') == len(boxes)
 
 
 def test_findings_and_limitations_link_both_ways(page):
@@ -228,3 +245,11 @@ def test_without_javascript_every_section_shows_in_order(site):
     finally:
         driver.quit()
         httpd.shutdown()
+
+
+def test_no_data_repository_link_targets_a_branch_once_tagged(page):
+    """M1: once the 4.0.0 tag exists (tabs.DATA_VERSION_TAGGED), every data-repository link points at a tag."""
+    links = re.findall(r"when-the-network-goes-dark-data/(?:blob|tree)/([^/\"]+)", page)
+    if not tabs.DATA_VERSION_TAGGED:
+        pytest.skip("M1 waits for the v4.0.0 tag (tabs.DATA_REF is still the release branch)")
+    assert all(re.fullmatch(r"v\d+\.\d+\.\d+", x) for x in links), sorted(set(links))

@@ -109,6 +109,11 @@
     fromHash();
   }
 
+  // Phones (review, 2026-11-28): chart text is small below 600 px, so each figure's data table starts open there.
+  if (window.matchMedia && window.matchMedia("(max-width: 599px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.fig-data"), function (d) { d.open = true; });
+  }
+
   // Print opens every collapsed section, and restores what was closed afterwards. On a tabbed page the selected tab
   // prints; without JavaScript every tab prints.
   var opened = [];

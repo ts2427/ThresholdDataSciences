@@ -13,6 +13,10 @@ import html as htmllib
 import re
 
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
+# The git ref the data-repository links point at. M1 (review, 2026-11-28): set to the tag "v4.0.0" once it exists;
+# tests/test_page_tabs.py fails on a branch ref once DATA_VERSION_TAGGED is True.
+DATA_REF = "release-4.0.0"
+DATA_VERSION_TAGGED = False
 CITE_MARKER = "<!-- how-to-cite -->"
 
 TABS = [("overview", "Overview"), ("findings", "Findings"), ("why-it-happens", "Why it happens"),
@@ -24,10 +28,11 @@ SECTIONS = {
     "findings": ["map-where-cell-sites-were-out-report-by-report", "1-the-question-and-the-data",
                  "part-i-what-happens-when-the-network-goes-dark", "part-ii-why-it-goes-dark", "part-iii-who-waits-longest",
                  "part-iv-what-the-public-record-can-and-cant-tell-us", "*footnotes"],
-    "why-it-happens": ["*why-backup-power-mandates-stalled", "references"],
+    "why-it-happens": ["*why-index", "*why-backup-power-mandates-stalled", "references"],
     "data-and-methods": ["download-the-data", "*how-to-cite", "methods-data-and-licenses", "*data-repo-checks",
                          "related-work", "sources"],
-    "coverage-and-gaps": ["*coverage-links", "*detail:Gap audit.", "*detail:Excluded reports"],
+    "coverage-and-gaps": ["storm-coverage-and-known-gaps", "*coverage-links", "*detail:Gap audit.",
+                          "*detail:Excluded reports"],
     "versions": ["*audit-trail", "*version-links"],
 }
 
@@ -50,20 +55,20 @@ LIMITS = {
 NAV = {  # pointers to files that are not on the page (navigation only)
     "data-repo-checks": (
         '<p class="xref">In the data repository: the reconciliation pass rates and the validation counts in '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/DATASHEET.md">DATASHEET.md</a>; the external headline check in '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/data/derived/external_headline_check.csv">'
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/DATASHEET.md">DATASHEET.md</a>; the external headline check in '
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/data/derived/external_headline_check.csv">'
         'data/derived/external_headline_check.csv</a>.</p>'),
     "coverage-links": (
         '<p class="xref">In the data repository: the storm coverage summary in '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/docs/STORM_COVERAGE.md">docs/STORM_COVERAGE.md</a>, every event in '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/docs/storm_inventory.csv">docs/storm_inventory.csv</a>, and the '
-        f'search log in <a href="{DATA_REPO}/blob/release-4.0.0/docs/gap_audit_2026-11-28.md">'
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/docs/STORM_COVERAGE.md">docs/STORM_COVERAGE.md</a>, every event in '
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/docs/storm_inventory.csv">docs/storm_inventory.csv</a>, and the '
+        f'search log in <a href="{DATA_REPO}/blob/{DATA_REF}/docs/gap_audit_2026-11-28.md">'
         'docs/gap_audit_2026-11-28.md</a>.</p>'),
     "version-links": (
         '<p class="xref">In the data repository: the '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/CHANGELOG.md">changelog</a>, the '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/ERRATA.md">errata</a>, and the versioning rules in '
-        f'<a href="{DATA_REPO}/blob/release-4.0.0/docs/update_procedure.md">docs/update_procedure.md</a>.</p>'),
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/CHANGELOG.md">changelog</a>, the '
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/ERRATA.md">errata</a>, and the versioning rules in '
+        f'<a href="{DATA_REPO}/blob/{DATA_REF}/docs/update_procedure.md">docs/update_procedure.md</a>.</p>'),
 }
 
 TAB_PAGES = {"when-the-network-goes-dark"}
@@ -101,13 +106,37 @@ def _details_span(body: str, start: int) -> int:
     raise ValueError("unbalanced <details>")
 
 
+def why_boxes(body: str) -> tuple:
+    """Give each "Why this happens" box an id after the finding it sits in, and build the Why it happens tab's index of
+    them (review should-fix, 2026-11-28; navigation only)."""
+    entries, out, pos = [], [], 0
+    for m in re.finditer(r'<div class="why-box">', body):
+        h = None
+        for h in re.finditer(r'<h3 id="([^"]+)">(.*?)</h3>', body[:m.start()], re.S):
+            pass
+        if h is None:
+            raise ValueError("a why-box with no finding before it")
+        bid = f"whybox-{h.group(1)}"
+        entries.append((bid, _text(h.group(2))))
+        out.append(body[pos:m.start()] + f'<div class="why-box" id="{bid}">')
+        pos = m.end()
+    out.append(body[pos:])
+    items = "\n".join(f'<li><a href="#{b}">{htmllib.escape(t)}</a></li>' for b, t in entries)
+    index = (f'<div class="xref why-index"><p>The "Why this happens" boxes sit beside the findings they explain:</p>\n'
+             f'<ul>\n{items}\n</ul></div>')
+    return "".join(out), index
+
+
 def split(body: str) -> dict:
     """The body's pieces by name: each h2 section, and the pieces moved out of them."""
     pieces = {}
+    body, pieces["*why-index"] = why_boxes(body)
     m = re.search(r'<figure class="chart" id="fig-peaks">', body)
     if m:
         end = body.index("</figure>", m.start()) + len("</figure>")
-        body, pieces["*fig-peaks"] = _cut(body, m.start(), end)
+        body, fig = _cut(body, m.start(), end)
+        pieces["*fig-peaks"] = ('<p class="xref">Each storm\'s peak share of cell sites out; the table, the counts and '
+                                'their limits are in <a href="#3-how-much-goes-dark">Findings</a>.</p>\n' + fig)
         note = '<p class="xref">The peak-by-storm chart is in <a href="#fig-peaks">Overview</a>.</p>'
         body = body[:m.start()] + note + body[m.start():]
     m = re.search(r'<h3 id="why-backup-power-mandates-stalled">', body)
