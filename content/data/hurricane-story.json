@@ -1,7 +1,7 @@
 {
  "version": "4.0.1",
  "published": "2026-11-28",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "summary": "In 22 Gulf and Southeast hurricanes from 2017 to 2026, cell towers mostly stayed standing. They went quiet when they lost power or their link to the network. Outages were heaviest where the strongest winds hit, and half had cleared within about 2 days, though in every storm the FCC's reports ended before every site was back.",
  "asks": {
   "question": "How do cellular networks fail and recover when hurricanes hit the U.S. Gulf and Southeast, and what does the FCC's public outage record show, and fail to show, about it?",

@@ -2,7 +2,7 @@
 draft: false
 title: "When the Network Goes Dark"
 date: "2026-11-22"
-updated: "2026-12-01"
+updated: "2026-12-02"
 summary: "FCC reports on cell sites out in 22 Gulf hurricanes, 2017–2026: half back within 2 days of the peak. Sites out are not people without service."
 cite_inline: true
 toc: true
