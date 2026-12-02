@@ -27,7 +27,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import figures as figlib
 import page_guard
-import tabs
+import report
+import report_charts
 
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
@@ -180,7 +181,7 @@ def dataset_node(view):
         "url": f"https://doi.org/{d['concept_doi']}",
         "sameAs": ([f"https://doi.org/{d['version_doi']}"] if d.get("version_doi") else []) + [d["repository"]],
         "identifier": ([{"@type": "PropertyValue", "propertyID": "DOI", "value": d["version_doi"],
-                         "url": f"https://doi.org/{d['version_doi']}", "description": f"version {d['version']}"}]
+                         "url": f"https://doi.org/{d['version_doi']}", "description": f"version {d['version_doi_version']}"}]
                        if d.get("version_doi") else []) + [
             {"@type": "PropertyValue", "propertyID": "DOI", "value": d["concept_doi"],
              "url": f"https://doi.org/{d['concept_doi']}", "description": "all versions"},
@@ -222,6 +223,184 @@ def render(template, relpath, schema_extra=None, **ctx):
     tpl = env.get_template(template)
     write(relpath, tpl.render(site=SITE, jsonld=jsonld_graph(schema_extra),
                               **ctx))
+
+
+# ------------------------------------------------------------------ report ----
+
+def _long(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%B %d, %Y").replace(" 0", " ")
+
+
+def _short(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%b %d, %Y").replace(" 0", " ")
+
+
+def _state_tables(lookup_path: Path) -> str:
+    """No-JS fallback for the county lookup: one table per state, inside <details>; the lookup's JavaScript adds a
+    filter over the same tables."""
+    data = json.loads(lookup_path.read_text(encoding="utf-8"))
+    names = {s["key"]: f'{s["name"]} {s["key"].split("_")[1][:4]}' for s in data["storms"]}
+    by_state = {}
+    for c in data["counties"]:
+        best = max(((names[k], pt) for k, pts in c["series"].items() for pt in pts), key=lambda x: x[1][1],
+                   default=None)
+        by_state.setdefault(c["state"], []).append((c["county"], len(c["series"]), best))
+    out = ['<div class="state-tables"><p class="state-tables-intro">Every county in the FCC\'s reports, by state: how '
+           'many storms listed it and its highest share of cell sites out. Each report\'s numbers are in the '
+           '<a href="/static/data/hurricane-dirs-county-day.csv">county-report panel (CSV)</a>.</p>'
+           '<p class="state-filter" hidden><label for="state-filter-input">Filter counties</label> '
+           '<input id="state-filter-input" type="search" autocomplete="off"></p>']
+    for state in sorted(by_state):
+        rows = "".join(
+            f"<tr><th scope=\"row\">{html.escape(n)}</th><td>{k}</td><td>"
+            + (f"{b[1][1]:.1f}% ({html.escape(b[0])}, {_short(b[1][4])})" if b else "") + "</td></tr>"
+            for n, k, b in sorted(by_state[state]))
+        out.append(f'<details class="state-table"><summary>{html.escape(state)} ({len(by_state[state])} counties)'
+                   f'</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Counties in '
+                   f'{html.escape(state)}"><table><thead><tr><th scope="col">County</th><th scope="col">Storms</th>'
+                   f'<th scope="col">Highest share of sites out (storm, report)</th></tr></thead><tbody>{rows}'
+                   "</tbody></table></div></details>")
+    out.append("</div>")
+    return "".join(out)
+
+
+def _peaks_table(rows: list) -> str:
+    body = "".join(f"<tr><th scope=\"row\">{html.escape(r['storm'])}</th><td>{r['year']}</td>"
+                   f"<td data-v=\"{float(r['peak_pct_out'])}\">{float(r['peak_pct_out']):.1f}%</td>"
+                   f"<td data-v=\"{float(r['peak_sites_out'])}\">{int(float(r['peak_sites_out'])):,}</td>"
+                   f"<td data-v=\"{int(r['counties'])}\">{int(r['counties']):,}</td></tr>" for r in rows)
+    head = "".join(f'<th scope="col"{" aria-sort=\"descending\"" if i == 2 else ""}>{h}</th>' for i, h in
+                   enumerate(["Storm", "Year", "Peak share of sites out", "Peak sites out", "Counties in the report"]))
+    return ('<div class="table-scroll" tabindex="0" role="region" aria-label="Peak by storm"><table class="sortable">'
+            f"<caption>Each storm's peak FCC report (with JavaScript, select a column heading to sort)</caption>"
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+            '<p>Data: <a href="/static/data/hurricane-story-peaks.csv">peak by storm (CSV)</a>.</p>')
+
+
+def render_report(piece, deferred):
+    """The three report pages, the finding share pages, and (after the static copy) their images."""
+    story = report.load_story(CONTENT)
+    parts = piece["report_parts"]
+    d = piece["dataset"]
+    v = story["values"]
+    pages = report.PAGES
+    data_dir = STATIC / "data"
+    charts = report_charts.build_all(data_dir, story)
+    chart_html, chart_csvs = {}, []
+    labels = {"causes": "Causes of site outages", "zones": "Peak share out by wind zone",
+              "recovery": "Recovery by day since the peak", "timing": "Which fell below 5% first",
+              "peaks": "Peak by storm"}
+    for f in story["findings"]:
+        if not f.get("chart"):
+            continue
+        name, n = f["chart"], f["n"]
+        (wide, desc), (narrow, ndesc) = charts[name]["wide"], charts[name]["narrow"]
+        png = f"/static/img/report/hurricane-story-{name}.png"
+        chart_html[name] = (
+            f'<figure class="report-figure"><p class="chart-title">{html.escape(f["chart_title"])}</p>'
+            + wide.svg(f["chart_title"], desc, f"f{n}") + narrow.svg(f["chart_title"], ndesc, f"f{n}n")
+            + f'<figcaption>Source: {report_charts.SOURCES[name]} (as used), with processing by Timothy D. Spivey. '
+              f'Data: <a href="/static/data/hurricane-story-{name}.csv">CSV</a> · <a href="{png}">PNG</a>'
+              "</figcaption></figure>")
+        chart_csvs.append((name, labels[name]))
+        deferred.append(lambda w=wide, nm=name: w.png(DIST / "static" / "img" / "report" / f"hurricane-story-{nm}.png"))
+    cite_doi = d.get("version_doi") or d["concept_doi"]
+    r = {
+        "version": story["version"], "published": story["published"], "updated": story["updated"],
+        "published_long": _long(story["published"]), "updated_long": _long(story["updated"]),
+        "published_short": _short(story["published"]), "updated_short": _short(story["updated"]),
+        "subtitle": (f"Cell-site outages in {v['n_storms']['display']} Gulf and Southeast hurricanes, "
+                     f"{v['year_first']['display']}–{v['year_last']['display']}, from FCC reports linked to power, "
+                     "wind and social-vulnerability data."),
+        "pages": pages, "nav": report.NAV, "base_url": SITE["base_url"],
+        "cite_doi": cite_doi, "cite_doi_version": d.get("version_doi_version", d["version"]),
+        "concept_doi": d["concept_doi"],
+        "cite_version": d["citations"]["version"], "cite_all": d["citations"]["general"],
+        "cite_page": f"{piece['citation']} Last updated {_long(story['updated'])}.",
+        "changelog": f"{report.DATA_REPO}/blob/{report.DATA_REF}/CHANGELOG.md",
+        "errata": f"{report.DATA_REPO}/blob/{report.DATA_REF}/ERRATA.md",
+        "chart_csvs": chart_csvs,
+    }
+    meters = {lab: meter for lab, meter, _ in story["rubric"]["levels"]}
+    citation_meta = [("citation_title", d["name"]), ("citation_author", "Spivey, Timothy D."),
+                     ("citation_publication_date", story["published"].replace("-", "/")),
+                     ("citation_doi", cite_doi)]
+    # the three bodies
+    cite_html = env.get_template("_report_cite.html").render(r=r, cite_suffix="-m")
+    version_lines = ('<h3 id="what-changed-4-0-0">What changed in 4.0.0</h3><ul>'
+                     "<li>Reports this project's own checker had wrongly excluded are restored, and a parser gap is "
+                     "closed; published values changed, and each changed value is listed in ERRATA.md.</li>"
+                     "<li>The median time to half restored gained an upper end to its interval.</li>"
+                     "<li>The page gained the \"Why this happens\" layer, the storm inventory, the gap audit and the "
+                     "external headline check.</li>"
+                     "<li>Version " + html.escape(story["version"]) + " changes only how the report is presented: "
+                     "it is restructured into three pages, and no data value changes.</li></ul>")
+    methods_html = report.methods_body(parts, story, cite_html, version_lines, _long(story["updated"]))
+    explore_html = report.explore_body(parts, "", _state_tables(STATIC / "data" / "hurricane-county-lookup.json"),
+                                       _peaks_table(report_charts.load(data_dir, "peaks")))
+    story_html = env.get_template("report_story.html").render(
+        site=SITE, r=r, s=story, charts=chart_html, meters=meters, current="story", page_url=pages["story"],
+        moved_stubs="", redirect_json="{}", cite_suffix="", citation_meta=[], page_title="", page_desc="",
+        jsonld="{}")
+    amap = report.anchor_map(OLD_IDS, {"story": story_html, "explore": explore_html, "methods": methods_html,
+                                       "services": f'<span id="{"if-this-were-your-data"}"></span>'})
+    stubs = report.moved_stubs(amap, story_html)
+    redirect = report.redirect_map_json(amap, story_html)
+    base = SITE["base_url"]
+    article = {**article_node(piece), "@id": f"{base}{piece['url']}#article",
+               "isBasedOn": {"@id": f"{base}{piece['url']}#dataset"}}
+    common = dict(r=r, meters=meters, citation_meta=[], og_image_width=1200, og_image_height=630)
+    render("report_story.html", f"analysis/{report.SLUG}/index.html", s=story, charts=chart_html, current="story",
+           page_url=pages["story"], moved_stubs=stubs, redirect_json=redirect, cite_suffix="",
+           page_title=f"{piece['title']}: cell-site outages in Gulf hurricanes | {SITE['name']}",
+           page_desc=piece["summary"], og_image=piece.get("og_image"), og_image_alt=piece.get("og_image_alt"),
+           schema_extra=[article, dataset_node(piece)], **{**common, "citation_meta": citation_meta})
+    page_node = lambda u, name: {"@type": "WebPage", "name": name, "url": base + u,  # noqa: E731
+                                 "isPartOf": {"@id": f"{base}{piece['url']}#article"}}
+    render("report_explore.html", f"analysis/{report.SLUG}/explore/index.html", body=explore_html,
+           current="explore", page_url=pages["explore"],
+           page_title=f"Explore the data | {piece['title']} | {SITE['name']}",
+           page_desc=("An interactive storm map, a county lookup and a peak-by-storm table for FCC cell-site outage "
+                      "reports in 22 Gulf and Southeast hurricanes, 2017–2026."),
+           og_image=f"/static/img/og/{report.SLUG}-explore.png",
+           og_image_alt="When the Network Goes Dark: explore the storm map and county lookup.",
+           schema_extra=page_node(pages["explore"], "Explore the data"), **common)
+    render("report_methods.html", f"analysis/{report.SLUG}/methods/index.html", body=methods_html,
+           toc=report.methods_toc(), current="methods", page_url=pages["methods"],
+           page_title=f"Data & methods | {piece['title']} | {SITE['name']}",
+           page_desc=("How the FCC's cell-site outage reports were compiled and checked: limitations, sensitivity "
+                      "checks, full results by finding, sources, coverage and versions."),
+           og_image=f"/static/img/og/{report.SLUG}-methods.png",
+           og_image_alt="When the Network Goes Dark: data and methods.",
+           schema_extra=page_node(pages["methods"], "Data & methods"), **common)
+    # finding share pages: their own og tags; they redirect to the finding and are not in the sitemap
+    for f in story["findings"]:
+        url = f"{pages['story']}finding-{f['n']}/"
+        img = f"/static/img/og/{report.SLUG}-finding-{f['n']}.png"
+        write(f"analysis/{report.SLUG}/finding-{f['n']}/index.html",
+              env.get_template("report_share.html").render(
+                  site=SITE, title=f"Finding {f['n']}: {f['headline']}", desc=f"{f['headline']} {piece['title']}.",
+                  canonical=pages["story"], url=url, image=img, target=f"{pages['story']}#finding-{f['n']}",
+                  image_alt=f"Finding {f['n']}: {f['headline']}"))
+        png = DIST / "static" / "img" / "report" / f"hurricane-story-{f['chart']}.png" if f.get("chart") else None
+        deferred.append(lambda f=f, png=png, img=img: report_charts.share_card(
+            DIST / img.lstrip("/"), f"WHEN THE NETWORK GOES DARK · FINDING {f['n']}", f["headline"], png,
+            f"Source: FCC DIRS, with processing by Timothy D. Spivey · doi:{cite_doi}"))
+    for key, title in (("explore", "Explore the data: storm map, county lookup, peak by storm"),
+                       ("methods", "Data & methods: how the reports were compiled and checked")):
+        deferred.append(lambda key=key, title=title: report_charts.share_card(
+            DIST / "static" / "img" / "og" / f"{report.SLUG}-{key}.png", "WHEN THE NETWORK GOES DARK · DATA REPORT",
+            title, None, f"Threshold Data Sciences · doi:{d['concept_doi']}"))
+    deferred.append(lambda: (DIST / "static" / "img" / "report").mkdir(parents=True, exist_ok=True) or
+                    (DIST / "static" / "img" / "report" / "storm-peaks-grid.svg").write_text(
+                        report_charts.storm_grid_svg(STATIC / "data" / "hurricane-map.json",
+                                                     STATIC / "data" / "hurricane-counties.topo.json"),
+                        encoding="utf-8"))
+    return [pages["story"], pages["explore"], pages["methods"]]
+
+
+OLD_IDS = [ln.strip() for ln in (CONTENT / "data" / "hurricane-anchors-4.0.0.txt")
+           .read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
 
 
 # ----------------------------------------------------------------- config ----
@@ -394,10 +573,21 @@ def _version_doi(meta):
     d = meta["dataset"]
     doi = (SITE.get("hurricane_version_doi") or "").strip() or None
     d["version_doi"] = doi
+    # 4.0.1 (2026-12-01): the version the DOI was minted for; it differs from the page's data version between a
+    # presentation-only release and its own DOI, and then the citation names the DOI's version, never the page's.
+    d["version_doi_version"] = (str(SITE.get("hurricane_version_doi_version") or "").strip() or d["version"]) \
+        if doi else d["version"]
     if doi:
         concept = f"https://doi.org/{d['concept_doi']}"
         d["citations"]["version"] = d["citations"]["version"].replace(concept, f"https://doi.org/{doi}")
-        sentence = (f' Its own DOI is <a href="https://doi.org/{html.escape(doi)}">doi:{html.escape(doi)}</a>.')
+        if d["version_doi_version"] != d["version"]:
+            d["citations"]["version"] = d["citations"]["version"].replace(
+                f"(Version {d['version']})", f"(Version {d['version_doi_version']})")
+            sentence = (f' Version {html.escape(d["version_doi_version"])}\'s own DOI is <a href="https://doi.org/'
+                        f'{html.escape(doi)}">doi:{html.escape(doi)}</a>; version {html.escape(d["version"])} changes '
+                        "no data value.")
+        else:
+            sentence = (f' Its own DOI is <a href="https://doi.org/{html.escape(doi)}">doi:{html.escape(doi)}</a>.')
     else:
         sentence = ""
     meta["body"] = meta["body"].replace(VERSION_DOI_TOKEN, sentence)
@@ -417,10 +607,10 @@ def load_analysis():
         meta["body"] = _process_figures(meta, body, path)
         if meta.get("dataset"):
             _version_doi(meta)
-        if meta["slug"] in tabs.TAB_PAGES:  # 2026-11-28: the page's sections regrouped into tabs (tabs.py)
-            meta["body"] = tabs.tabify(meta["body"])
-            meta["tabs"] = [{"id": t, "title": title} for t, title in tabs.TABS]
-            meta["toc"] = tabs.toc(meta["body"])
+        if meta["slug"] in report.REPORT_PAGES:  # 4.0.1: three report pages (report.py), rendered in main()
+            meta["report"] = True
+            meta["toc"] = None
+            meta["report_parts"] = report.split(meta["body"])
         elif meta.get("toc"):
             meta["toc"] = page_toc(meta["body"])
         meta["display_date"] = fmt_date(meta["date"])
@@ -726,8 +916,10 @@ def main():
            questions_with_work=questions_with_work, page_url="/")
 
     # Services
+    report_reuse = next((piece["report_parts"]["if-this-were-your-data"] for piece in analysis
+                         if piece.get("report")), "")
     render("services.html", "services/index.html",
-           services=services, entry_offers=entry_offers,
+           services=services, entry_offers=entry_offers, report_reuse=report_reuse,
            questions_with_work=questions_with_work, page_url="/services/",
            schema_extra=collection_node(
                "Services", "/services/",
@@ -786,7 +978,11 @@ def main():
                "Longer data work from Threshold Data Sciences: named "
                "sources and visible methods notes."))
     urls.append("/analysis/")
+    deferred = []
     for piece in analysis:
+        if piece.get("report"):
+            urls += render_report(piece, deferred)
+            continue
         extra = article_node(piece)
         if piece.get("dataset"):
             extra = [{**extra, "@id": f"{SITE['base_url']}{piece['url']}#article",
@@ -843,6 +1039,8 @@ def main():
     # Per-issue share cards (after copytree so dist/static exists).
     for issue in issues:
         issue_card(issue)
+    for job in deferred:  # the report's chart PNGs, share images and static storm grid
+        job()
 
     # Public datasets: only CSVs behind a verified, data_public figure.
     for name in sorted(_public_csvs):

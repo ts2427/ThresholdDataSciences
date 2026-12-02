@@ -14,7 +14,10 @@ that ordinary words are not.
 import html as htmllib
 import re
 
-GUARDED = {"analysis/when-the-network-goes-dark/index.html"}
+GUARDED = {"analysis/when-the-network-goes-dark/index.html",  # the story (4.0.1: three pages and the share pages)
+           "analysis/when-the-network-goes-dark/explore/index.html",
+           "analysis/when-the-network-goes-dark/methods/index.html",
+           *(f"analysis/when-the-network-goes-dark/finding-{n}/index.html" for n in range(1, 7))}
 
 AI_TERMS = ["AI", "artificial intelligence", "assistant", "LLM", "language model", "Claude", "Anthropic", "ChatGPT"]
 EMPLOYER_TERMS = ["employer", "cable operator", "works for"]
