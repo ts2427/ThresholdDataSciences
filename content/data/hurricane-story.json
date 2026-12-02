@@ -1,0 +1,1986 @@
+{
+ "version": "4.0.1",
+ "published": "2026-11-28",
+ "updated": "2026-12-01",
+ "summary": "In 22 Gulf and Southeast hurricanes from 2017 to 2026, cell towers mostly stayed standing. They went quiet when they lost power or their link to the network. Outages were heaviest where the strongest winds hit, and half had cleared within about 2 days, though in every storm the FCC's reports ended before every site was back.",
+ "asks": {
+  "question": "How do cellular networks fail and recover when hurricanes hit the U.S. Gulf and Southeast, and what does the FCC's public outage record show, and fail to show, about it?",
+  "items": [
+   [
+    "How much goes dark, and for how long?",
+    [
+     3,
+     5
+    ]
+   ],
+   [
+    "Why do cell sites go dark?",
+    [
+     1
+    ]
+   ],
+   [
+    "Do cell and power outages move together?",
+    [
+     4
+    ]
+   ],
+   [
+    "Do wind and vulnerability relate to how long counties wait?",
+    [
+     2,
+     6
+    ]
+   ],
+   [
+    "Did the 2022–2025 rules coincide with faster recovery?",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ "sensitivity": [
+  {
+   "check": "Without Delta and Zeta",
+   "headline": "Share of site outages coded power",
+   "published": "58.0%",
+   "alternative": "58.9%",
+   "source": "data/derived/cause_shares_sensitivity.csv"
+  },
+  {
+   "check": "Without Delta and Zeta",
+   "headline": "Share of site outages coded transport",
+   "published": "30.1%",
+   "alternative": "31.1%",
+   "source": "data/derived/cause_shares_sensitivity.csv"
+  },
+  {
+   "check": "Without Delta and Zeta",
+   "headline": "Share of site outages coded damage",
+   "published": "6.4%",
+   "alternative": "4.2%",
+   "source": "data/derived/cause_shares_sensitivity.csv"
+  },
+  {
+   "check": "Without flagged reports",
+   "headline": "Share of site outages coded power",
+   "published": "58.0%",
+   "alternative": "50.9%",
+   "source": "results.json:chapter_5.sensitivity.without_flagged_reports"
+  },
+  {
+   "check": "Without flagged reports",
+   "headline": "Share of site outages coded transport",
+   "published": "30.1%",
+   "alternative": "39.0%",
+   "source": "results.json:chapter_5.sensitivity.without_flagged_reports"
+  },
+  {
+   "check": "Without flagged reports",
+   "headline": "Share of site outages coded damage",
+   "published": "6.4%",
+   "alternative": "3.1%",
+   "source": "results.json:chapter_5.sensitivity.without_flagged_reports"
+  },
+  {
+   "check": "Without seriously flagged reports",
+   "headline": "Share of site outages coded power",
+   "published": "58.0%",
+   "alternative": "55.5%",
+   "source": "results.json:chapter_5.sensitivity.without_serious_flag_reports"
+  },
+  {
+   "check": "Without seriously flagged reports",
+   "headline": "Share of site outages coded transport",
+   "published": "30.1%",
+   "alternative": "31.3%",
+   "source": "results.json:chapter_5.sensitivity.without_serious_flag_reports"
+  },
+  {
+   "check": "Without seriously flagged reports",
+   "headline": "Share of site outages coded damage",
+   "published": "6.4%",
+   "alternative": "6.8%",
+   "source": "results.json:chapter_5.sensitivity.without_serious_flag_reports"
+  },
+  {
+   "check": "Without storm-counties in a single report",
+   "headline": "Median storm peak, % of sites out",
+   "published": "9.8%",
+   "alternative": "10.9%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without storm-counties in a single report",
+   "headline": "Median days to half restored",
+   "published": "2.0",
+   "alternative": "2.0",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without storm-counties in a single report",
+   "headline": "Peak share out, inside the 64-kt radius",
+   "published": "32.4%",
+   "alternative": "32.5%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without storm-counties in a single report",
+   "headline": "Peak share out, outside the 34-kt radius",
+   "published": "0.7%",
+   "alternative": "0.9%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without storm-counties in a single report",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.21 (0.95 to 1.54)",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without the 102 Virginia counties new in 4.0.0",
+   "headline": "Median storm peak, % of sites out",
+   "published": "9.8%",
+   "alternative": "9.8%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without the 102 Virginia counties new in 4.0.0",
+   "headline": "Median days to half restored",
+   "published": "2.0",
+   "alternative": "2.0",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without the 102 Virginia counties new in 4.0.0",
+   "headline": "Peak share out, inside the 64-kt radius",
+   "published": "32.4%",
+   "alternative": "32.4%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without the 102 Virginia counties new in 4.0.0",
+   "headline": "Peak share out, outside the 34-kt radius",
+   "published": "0.7%",
+   "alternative": "0.8%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without the 102 Virginia counties new in 4.0.0",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.21 (0.95 to 1.53)",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without all 131 Virginia rows of DOC-366524A1",
+   "headline": "Median storm peak, % of sites out",
+   "published": "9.8%",
+   "alternative": "9.8%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without all 131 Virginia rows of DOC-366524A1",
+   "headline": "Median days to half restored",
+   "published": "2.0",
+   "alternative": "2.0",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without all 131 Virginia rows of DOC-366524A1",
+   "headline": "Peak share out, inside the 64-kt radius",
+   "published": "32.4%",
+   "alternative": "32.4%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without all 131 Virginia rows of DOC-366524A1",
+   "headline": "Peak share out, outside the 34-kt radius",
+   "published": "0.7%",
+   "alternative": "0.8%",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without all 131 Virginia rows of DOC-366524A1",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.21 (0.95 to 1.53)",
+   "source": "docs/sensitivity_single_report_counties.csv"
+  },
+  {
+   "check": "Without the 47 Helene-Milton overlap counties (of Milton's 52)",
+   "headline": "Median storm peak, % of sites out",
+   "published": "9.8%",
+   "alternative": "7.5%",
+   "source": "data/derived/sensitivity_helene_milton_overlap.csv"
+  },
+  {
+   "check": "Without the 47 Helene-Milton overlap counties (of Milton's 52)",
+   "headline": "Median days to half restored",
+   "published": "2.0",
+   "alternative": "2.0",
+   "source": "data/derived/sensitivity_helene_milton_overlap.csv"
+  },
+  {
+   "check": "Censored counties, best case",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.35 (1.08 to 1.68)",
+   "source": "results.json:chapter_8.sensitivity.censored_best_case"
+  },
+  {
+   "check": "Censored counties, worst case",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.12 (0.89 to 1.41)",
+   "source": "results.json:chapter_8.sensitivity.censored_worst_case"
+  },
+  {
+   "check": "Without flagged reports",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "0.65 (0.38 to 1.12)",
+   "source": "results.json:chapter_8.sensitivity.without_flagged_reports"
+  },
+  {
+   "check": "Without seriously flagged reports",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.21 (0.88 to 1.66)",
+   "source": "results.json:chapter_8.sensitivity.without_serious_flag_reports"
+  },
+  {
+   "check": "Sites served held at the peak-day value",
+   "headline": "Hazard ratio, most vulnerable SVI quartile",
+   "published": "1.21 (0.95 to 1.53)",
+   "alternative": "1.19 (0.94 to 1.51)",
+   "source": "results.json:chapter_8.sensitivity.hold_sites_served_at_peak"
+  },
+  {
+   "check": "Threshold 10% instead of 5%",
+   "headline": "Storm-counties: cell first vs power first",
+   "published": "168 vs 72",
+   "alternative": "182 vs 52",
+   "source": "results.json:v2_3_power_cell_timing.sensitivity.threshold_10pct"
+  },
+  {
+   "check": "First crossing",
+   "headline": "Storm-counties: cell first vs power first",
+   "published": "168 vs 72",
+   "alternative": "175 vs 68",
+   "source": "results.json:v2_3_power_cell_timing.sensitivity.first_crossing"
+  },
+  {
+   "check": "Without low or unknown EAGLE-I coverage",
+   "headline": "Storm-counties: cell first vs power first",
+   "published": "168 vs 72",
+   "alternative": "66 vs 30",
+   "source": "results.json:v2_3_power_cell_timing.sensitivity.without_low_or_unknown_coverage"
+  },
+  {
+   "check": "Without seriously flagged reports",
+   "headline": "Storm-counties: cell first vs power first",
+   "published": "168 vs 72",
+   "alternative": "96 vs 42",
+   "source": "results.json:v2_3_power_cell_timing.sensitivity.without_serious_flag_reports"
+  },
+  {
+   "check": "Every undetermined storm-county power-first (worst case)",
+   "headline": "Storm-counties: cell first vs power first",
+   "published": "168 vs 72",
+   "alternative": "168 vs 217",
+   "source": "results.json:v2_3_power_cell_timing.headlines.orders"
+  }
+ ],
+ "plan_questions": [
+  "How much of the network goes dark, and how long until it is back?",
+  "Why do cell sites go dark: damage, power, transport, or no cause given?",
+  "How closely do telecom outages co-move with power outages?",
+  "Are exposure and social vulnerability associated with how long counties wait?",
+  "Did the 2022–2025 FCC rules (MDRI, mandatory DIRS) coincide with faster recovery? **Descriptive only.**"
+ ],
+ "tiles": [
+  {
+   "heading": "Why sites went dark",
+   "figure": "Nearly 9 in 10",
+   "label": "of site outages: power or backhaul, 2019–2026",
+   "definition": "glossary-cause",
+   "finding": 1,
+   "value": "88.1%"
+  },
+  {
+   "heading": "Where it hit hardest",
+   "figure": "32% vs <1%",
+   "label": "peak sites out, inside vs outside storm winds",
+   "definition": "glossary-wind-radii",
+   "finding": 2,
+   "value": "32.4% vs 0.7%"
+  },
+  {
+   "heading": "How fast it came back",
+   "figure": "2 days",
+   "label": "median for half of outages to clear, 20 storms",
+   "definition": "glossary-time-to-half",
+   "finding": 3,
+   "value": "2"
+  }
+ ],
+ "caveat": "These are provider-reported counts of cell sites out, in the counties the FCC listed for each storm. A site out is not the same as people without service, and in every storm the FCC's reports ended before every site was back.",
+ "how_made": "The FCC's Disaster Information Reporting System status reports for 22 hurricanes and tropical storms, 2017–2026, were compiled (178 reports in scope; 174 with county rows in the study states; 916 counties). The county outage tables were linked to power outages (DOE EAGLE-I), storm wind fields (NOAA HURDAT2) and social vulnerability (CDC SVI 2022). Every county row was checked by script against a second, separately coded extraction and against the reports' printed totals. This work has not been peer reviewed.",
+ "findings": [
+  {
+   "n": 1,
+   "short": "Towers stand; they go quiet",
+   "headline": "Most cell sites reported out had lost power or their network link, not their tower.",
+   "confidence": "High",
+   "basis": "17 of 17 storms with cause data · holds in 4 of 4 checks",
+   "chart": "causes",
+   "chart_title": "Share of cell sites out by cause the provider reported, 17 storms with cause data, 2019–2026, % of site outages (site-reports pooled)",
+   "lead": "Power accounted for 58.0% of reported site outages, transport (backhaul) for 30.1% and damage to the site for 6.4%; 5.9% were unattributed (no cause given), and 0.4% were over-attributed (more causes than sites, shown apart and never netted).",
+   "mechanism": "Most cell sites have batteries that \"can power the cell sites for four to eight hours\", and the use of fixed generators \"varies by company and by site\" (FCC, 2025a); after Hurricane Michael, \"aerial fiber was most susceptible to damage during the hurricane\" (FCC, 2019).",
+   "watch_out": "Causes are the providers' own codes; without Delta and Zeta, damage falls from 6.4% to 4.2%.",
+   "details": "finding-1-details"
+  },
+  {
+   "n": 2,
+   "short": "The strongest winds do the damage",
+   "headline": "Inside a storm's hurricane-force winds, about a third of sites were out at peak; outside its storm-force winds, under 1%.",
+   "confidence": "High",
+   "basis": "22 of 22 fits with one storm left out · holds in 4 of 4 checks",
+   "chart": "zones",
+   "chart_title": "Peak share of cell sites out by wind zone, 22 storms, 2017–2026, % of sites served, with 95% intervals",
+   "lead": "At their peak report, 32.4% of sites served were out inside the 64-knot radius (26.6% to 38.8%), 16.2% between 50 and 64 knots, 5.3% between 34 and 50 knots, and 0.7% outside the 34-knot radius (0.5% to 1.5%).",
+   "mechanism": "After Hurricane Michael the FCC found that \"aerial fiber was most susceptible to damage during the hurricane (e.g., wind damage, trees on wires)\" (FCC, 2019); after Katrina, \"the duration of power outages far outlasted most generator fuel reserves\" (FCC, 2007). Wind is not the only hazard: Helene \"drove more than 400 miles inland\" (Andrews, 2026).",
+   "watch_out": "The wind radius is a storm's maximum extent in each quadrant, not a wind measured in each county; the outside share stays between 0.7% and 0.9% across the checks.",
+   "details": "finding-2-details"
+  },
+  {
+   "n": 3,
+   "short": "A fast start and a long tail",
+   "headline": "Half of outages cleared in a median of 2 days; the reports often ended before nine in ten were back.",
+   "confidence": "High",
+   "basis": "19 of 20 storms reached half · holds in 6 of 6 checks",
+   "chart": "recovery",
+   "chart_title": "Share of peak cell sites out that were back, by day since each storm's peak, 20 storms, 2017–2026, %",
+   "lead": "The median time for half of a storm's peak outages to clear was 2 days (95% interval 1.98 to 3.0, 20 storms). Only 6 to 11 of 20 storms reached nine in ten back before the reports ended, and in all 22 storms the FCC's last public report still showed sites out, 1,887 in total.",
+   "mechanism": "In Bay County after Hurricane Michael, power-caused outages fell faster than backhaul-caused ones, and backhaul outages \"began to increase in the days following the storm\" as recovery crews cut fiber; the power company told the FCC it had cut newly installed fiber \"four (4) times\" (FCC, 2019).",
+   "watch_out": "Reports end when the FCC deactivates the system, so the last sites coming back are not seen.",
+   "details": "finding-3-details"
+  },
+  {
+   "n": 4,
+   "short": "Power and cell outages move together",
+   "headline": "Cell outages rose and fell with power outages; where the order could be told, cell outages cleared first more often.",
+   "confidence": "Moderate",
+   "basis": "15 of 16 storms with a determined order · holds in 4 of 5 checks",
+   "chart": "timing",
+   "chart_title": "Which fell below 5% first, cell outages or power outages, 509 storm-counties in 19 storms, 2017–2026, storm-counties",
+   "lead": "Cell outages fell below 5% of sites first in 168 storm-counties and power outages below 5% of customers first in 72; both fell in the same report in 124, and the order could not be determined in 145. The two are measured on different scales (sites, electricity meters), so this is not the order in which people got service back.",
+   "mechanism": "Providers deploy generators, which are \"easier to pre-deploy and activate\" (FCC, 2019), and cells on wheels. No published evidence was found that utilities systematically put cell sites at the front of the restoration queue.",
+   "watch_out": "If all 145 undetermined storm-counties were power-first, power-first would lead, 217 to 168.",
+   "details": "finding-4-details"
+  },
+  {
+   "n": 5,
+   "short": "Every storm is different",
+   "headline": "The typical storm peaked near one in ten sites out, but peaks ranged from almost none to over a quarter.",
+   "confidence": "Moderate",
+   "basis": "22 storms · the median ranges from 7.5% to 10.9% across the checks; the spread itself is not in doubt",
+   "chart": "peaks",
+   "chart_title": "Peak share of cell sites out, by storm, 2017–2026, % of sites served (counties in the report)",
+   "lead": "The median storm peaked at 9.8% of sites served out, from 0.06% to 28.7% (Beryl, 6 counties). Helene had the most sites out: 4,562.",
+   "mechanism": "Track, size, strength at landfall and the population in the path differ from storm to storm; Milton fell mostly on counties Helene had just hit.",
+   "watch_out": "The median storm peak ranges from 7.5% to 10.9% across the checks (Helene–Milton overlap; single-report counties).",
+   "details": "finding-5-details",
+   "added_after_plan": true
+  },
+  {
+   "n": 6,
+   "short": "What didn't show up",
+   "headline": "Recovery showed no consistent difference by a county's social vulnerability or by how many mobile providers serve it.",
+   "confidence": "Inconclusive",
+   "basis": "No consistent pattern across storms or checks",
+   "chart": null,
+   "items": [
+    "Social vulnerability: under the main model the most vulnerable quartile's hazard ratio is 1.21 (0.95 to 1.53), and 0.65 (0.38 to 1.12) without any flagged report.",
+    "Mobile providers: in storms from 2022 on, counties served by more mobile providers did not show a consistent difference in how long cell outages took to fall below 5% of sites.",
+    "The FCC's rules: the public reports can't yet show whether the 2024–2025 rules coincided with any change in recovery. Median days for half of peak outages to clear, by rule period: P0, Voluntary DIRS, voluntary Framework: 14 storms, 2 days; P1, MDRI in force, DIRS voluntary: 5 storms, 3 days; P2, MDRI + mandatory DIRS: no storm; P3, Streamlined DIRS (FCC 26-34): 1 storm, 1.96 days. The plan's red flags are triggered, so no statement of change is made. This comparison is descriptive; storms differ too much, and there are too few per period, to attribute any difference to the rules."
+   ],
+   "mechanism": "Providers in a county often depend on the same towers, utility poles, fiber routes, electric feeders and roads, so one cut can take several networks down at once (a common-mode failure; a plausible explanation, not a finding). County data can't show which people lost service.",
+   "watch_out": "No difference found is not the same as no difference: the data can't rule out a slowdown.",
+   "details": "finding-6-details",
+   "added_after_plan": true
+  }
+ ],
+ "charts": {
+  "causes": [
+   {
+    "cause": "power",
+    "pct_of_sites_out": 57.9914
+   },
+   {
+    "cause": "transport",
+    "pct_of_sites_out": 30.1265
+   },
+   {
+    "cause": "damage",
+    "pct_of_sites_out": 6.4068
+   },
+   {
+    "cause": "unattributed",
+    "pct_of_sites_out": 5.8737
+   },
+   {
+    "cause": "overattributed (shown apart, never netted)",
+    "pct_of_sites_out": 0.3985
+   }
+  ],
+  "zones": [
+   {
+    "wind_zone": "inside 64 kt",
+    "peak_pct_out": 32.382,
+    "ci95_low": 26.6281,
+    "ci95_high": 38.7555,
+    "storm_counties": 178
+   },
+   {
+    "wind_zone": "50-64 kt",
+    "peak_pct_out": 16.1868,
+    "ci95_low": 11.1791,
+    "ci95_high": 20.4869,
+    "storm_counties": 370
+   },
+   {
+    "wind_zone": "34-50 kt",
+    "peak_pct_out": 5.2828,
+    "ci95_low": 2.7307,
+    "ci95_high": 7.8437,
+    "storm_counties": 1056
+   },
+   {
+    "wind_zone": "outside 34 kt",
+    "peak_pct_out": 0.7229,
+    "ci95_low": 0.5408,
+    "ci95_high": 1.5154,
+    "storm_counties": 771
+   }
+  ],
+  "recovery": [
+   {
+    "storm": "Harvey",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 1.0,
+    "restored_pct": 9.863
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 2.0,
+    "restored_pct": 18.9041
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 3.0,
+    "restored_pct": 48.2192
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 4.0,
+    "restored_pct": 54.7945
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 5.0,
+    "restored_pct": 66.3014
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 6.0,
+    "restored_pct": 74.7945
+   },
+   {
+    "storm": "Harvey",
+    "days_since_peak": 7.0,
+    "restored_pct": 73.9726
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 1.0,
+    "restored_pct": 8.9353
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 2.0,
+    "restored_pct": 33.0229
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 3.0,
+    "restored_pct": 50.365
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 4.0,
+    "restored_pct": 68.4369
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 5.0,
+    "restored_pct": 78.5804
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 6.0,
+    "restored_pct": 85.3008
+   },
+   {
+    "storm": "Irma",
+    "days_since_peak": 7.0,
+    "restored_pct": 89.0008
+   },
+   {
+    "storm": "Nate",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 1.0,
+    "restored_pct": 33.0203
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 2.0,
+    "restored_pct": 43.8967
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 3.0,
+    "restored_pct": 61.9718
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 4.0,
+    "restored_pct": 79.3427
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 5.0,
+    "restored_pct": 81.7684
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 5.979166667,
+    "restored_pct": 89.2019
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 6.979166667,
+    "restored_pct": 93.349
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 7.979166667,
+    "restored_pct": 93.662
+   },
+   {
+    "storm": "Florence",
+    "days_since_peak": 8.979166667,
+    "restored_pct": 94.0532
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 1.0,
+    "restored_pct": 34.93
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 2.0,
+    "restored_pct": 55.7848
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 3.0,
+    "restored_pct": 64.6279
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 4.0,
+    "restored_pct": 70.4495
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 5.0,
+    "restored_pct": 74.7973
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 6.0,
+    "restored_pct": 81.577
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 7.0,
+    "restored_pct": 84.5247
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 8.0,
+    "restored_pct": 87.1776
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 9.0,
+    "restored_pct": 89.1673
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 10.0,
+    "restored_pct": 89.1673
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 11.0,
+    "restored_pct": 89.8305
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 12.0,
+    "restored_pct": 90.9359
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 13.0,
+    "restored_pct": 95.8732
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 14.0,
+    "restored_pct": 96.2417
+   },
+   {
+    "storm": "Michael",
+    "days_since_peak": 15.0,
+    "restored_pct": 96.3154
+   },
+   {
+    "storm": "Barry",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Barry",
+    "days_since_peak": 1.0,
+    "restored_pct": 72.2222
+   },
+   {
+    "storm": "Dorian",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Dorian",
+    "days_since_peak": 1.0,
+    "restored_pct": 66.9039
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 1.0,
+    "restored_pct": 38.7324
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 2.0,
+    "restored_pct": 44.0141
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 3.0,
+    "restored_pct": 57.1596
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 4.0,
+    "restored_pct": 62.2066
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 5.0,
+    "restored_pct": 65.493
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 6.0,
+    "restored_pct": 73.2394
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 7.0,
+    "restored_pct": 69.7183
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 8.0,
+    "restored_pct": 70.7746
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 9.0,
+    "restored_pct": 71.5962
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 10.0,
+    "restored_pct": 73.7089
+   },
+   {
+    "storm": "Laura",
+    "days_since_peak": 11.0,
+    "restored_pct": 72.4178
+   },
+   {
+    "storm": "Sally",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Sally",
+    "days_since_peak": 1.0,
+    "restored_pct": 69.3833
+   },
+   {
+    "storm": "Sally",
+    "days_since_peak": 2.0,
+    "restored_pct": 85.4626
+   },
+   {
+    "storm": "Sally",
+    "days_since_peak": 3.0,
+    "restored_pct": 91.8502
+   },
+   {
+    "storm": "Sally",
+    "days_since_peak": 4.0,
+    "restored_pct": 94.9339
+   },
+   {
+    "storm": "Delta",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Delta",
+    "days_since_peak": 1.0,
+    "restored_pct": 41.3947
+   },
+   {
+    "storm": "Delta",
+    "days_since_peak": 2.0,
+    "restored_pct": 57.27
+   },
+   {
+    "storm": "Delta",
+    "days_since_peak": 3.0,
+    "restored_pct": 61.8694
+   },
+   {
+    "storm": "Delta",
+    "days_since_peak": 4.0,
+    "restored_pct": 64.6884
+   },
+   {
+    "storm": "Zeta",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Zeta",
+    "days_since_peak": 1.0,
+    "restored_pct": 45.2733
+   },
+   {
+    "storm": "Zeta",
+    "days_since_peak": 2.0,
+    "restored_pct": 51.0611
+   },
+   {
+    "storm": "Zeta",
+    "days_since_peak": 3.041666667,
+    "restored_pct": 54.5338
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 1.0,
+    "restored_pct": 39.1447
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 2.0,
+    "restored_pct": 54.8794
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 3.0,
+    "restored_pct": 58.0592
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 4.0,
+    "restored_pct": 66.557
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 5.0,
+    "restored_pct": 77.0833
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 6.0,
+    "restored_pct": 81.6338
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 7.0,
+    "restored_pct": 84.8136
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 8.0,
+    "restored_pct": 91.0636
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 9.0,
+    "restored_pct": 92.489
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 10.0,
+    "restored_pct": 92.1053
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 11.0,
+    "restored_pct": 93.2566
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 12.0,
+    "restored_pct": 94.0789
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 13.0,
+    "restored_pct": 94.8465
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 14.0,
+    "restored_pct": 95.2303
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 15.0,
+    "restored_pct": 95.011
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 16.0,
+    "restored_pct": 93.5307
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 17.0,
+    "restored_pct": 94.1338
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 18.0,
+    "restored_pct": 94.8465
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 19.0,
+    "restored_pct": 94.9013
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 20.0,
+    "restored_pct": 96.5461
+   },
+   {
+    "storm": "Ida",
+    "days_since_peak": 21.0,
+    "restored_pct": 96.4912
+   },
+   {
+    "storm": "Nicholas",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Nicholas",
+    "days_since_peak": 1.0,
+    "restored_pct": 21.0938
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 1.0,
+    "restored_pct": 29.3814
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 2.0,
+    "restored_pct": 51.6108
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 3.0,
+    "restored_pct": 67.4613
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 4.0,
+    "restored_pct": 76.482
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 5.0,
+    "restored_pct": 80.0902
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 6.0,
+    "restored_pct": 86.2758
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 7.0,
+    "restored_pct": 88.2732
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 8.0,
+    "restored_pct": 89.4974
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 9.0,
+    "restored_pct": 89.884
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 10.0,
+    "restored_pct": 90.2706
+   },
+   {
+    "storm": "Ian",
+    "days_since_peak": 11.0,
+    "restored_pct": 90.2062
+   },
+   {
+    "storm": "Nicole",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Idalia",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Idalia",
+    "days_since_peak": 1.0,
+    "restored_pct": 42.0382
+   },
+   {
+    "storm": "Idalia",
+    "days_since_peak": 2.0,
+    "restored_pct": 46.4968
+   },
+   {
+    "storm": "Idalia",
+    "days_since_peak": 3.0,
+    "restored_pct": 53.5032
+   },
+   {
+    "storm": "Idalia",
+    "days_since_peak": 4.0,
+    "restored_pct": 56.051
+   },
+   {
+    "storm": "Beryl",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Beryl",
+    "days_since_peak": 1.0,
+    "restored_pct": 31.6105
+   },
+   {
+    "storm": "Beryl",
+    "days_since_peak": 2.0,
+    "restored_pct": 49.8876
+   },
+   {
+    "storm": "Beryl",
+    "days_since_peak": 3.0,
+    "restored_pct": 63.1461
+   },
+   {
+    "storm": "Beryl",
+    "days_since_peak": 4.0,
+    "restored_pct": 78.2022
+   },
+   {
+    "storm": "Beryl",
+    "days_since_peak": 5.0,
+    "restored_pct": 83.5955
+   },
+   {
+    "storm": "Debby",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Debby",
+    "days_since_peak": 1.0,
+    "restored_pct": 57.9832
+   },
+   {
+    "storm": "Debby",
+    "days_since_peak": 2.0,
+    "restored_pct": 58.8235
+   },
+   {
+    "storm": "Debby",
+    "days_since_peak": 3.0,
+    "restored_pct": 58.8235
+   },
+   {
+    "storm": "Francine",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Francine",
+    "days_since_peak": 1.0,
+    "restored_pct": 80.7843
+   },
+   {
+    "storm": "Francine",
+    "days_since_peak": 2.0,
+    "restored_pct": 87.0588
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 1.0,
+    "restored_pct": 24.7698
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 2.0,
+    "restored_pct": 44.8488
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 3.0,
+    "restored_pct": 55.5239
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 4.0,
+    "restored_pct": 64.1166
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 5.0,
+    "restored_pct": 72.9724
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 6.0,
+    "restored_pct": 78.6278
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 7.0,
+    "restored_pct": 82.968
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 8.0,
+    "restored_pct": 84.7874
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 9.0,
+    "restored_pct": 86.4972
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 10.0,
+    "restored_pct": 86.7821
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 11.0,
+    "restored_pct": 87.4178
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 12.0,
+    "restored_pct": 88.0754
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 13.0,
+    "restored_pct": 89.018
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 14.0,
+    "restored_pct": 89.4783
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 15.0,
+    "restored_pct": 90.3332
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 16.0,
+    "restored_pct": 89.7194
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 17.0,
+    "restored_pct": 88.7549
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 18.0,
+    "restored_pct": 90.1578
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 19.0,
+    "restored_pct": 90.7058
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 20.0,
+    "restored_pct": 90.947
+   },
+   {
+    "storm": "Helene",
+    "days_since_peak": 21.0,
+    "restored_pct": 91.3196
+   },
+   {
+    "storm": "Milton",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Milton",
+    "days_since_peak": 1.0,
+    "restored_pct": 1.5873
+   },
+   {
+    "storm": "Milton",
+    "days_since_peak": 2.0,
+    "restored_pct": 48.1823
+   },
+   {
+    "storm": "Milton",
+    "days_since_peak": 3.0,
+    "restored_pct": 64.6697
+   },
+   {
+    "storm": "Milton",
+    "days_since_peak": 4.0,
+    "restored_pct": 82.5397
+   },
+   {
+    "storm": "Isaias",
+    "days_since_peak": 0.0,
+    "restored_pct": 0.0
+   },
+   {
+    "storm": "Isaias",
+    "days_since_peak": 0.9583333333,
+    "restored_pct": 36.8421
+   },
+   {
+    "storm": "Isaias",
+    "days_since_peak": 1.958333333,
+    "restored_pct": 88.3573
+   }
+  ],
+  "recovery_marker": {
+   "days": 2.0,
+   "restored_pct": 50
+  },
+  "timing": [
+   {
+    "order": "cell first",
+    "storm_counties": 168
+   },
+   {
+    "order": "power first",
+    "storm_counties": 72
+   },
+   {
+    "order": "same report",
+    "storm_counties": 124
+   },
+   {
+    "order": "undetermined",
+    "storm_counties": 145
+   }
+  ],
+  "peaks": [
+   {
+    "storm": "Beryl",
+    "year": "2024",
+    "peak_pct_out": 28.6727,
+    "peak_sites_out": 1335.0,
+    "counties": 6
+   },
+   {
+    "storm": "Ida",
+    "year": "2021",
+    "peak_pct_out": 28.0961,
+    "peak_sites_out": 1824.0,
+    "counties": 100
+   },
+   {
+    "storm": "Irma",
+    "year": "2017",
+    "peak_pct_out": 27.3962,
+    "peak_sites_out": 3973.0,
+    "counties": 90
+   },
+   {
+    "storm": "Michael",
+    "year": "2018",
+    "peak_pct_out": 18.8159,
+    "peak_sites_out": 1357.0,
+    "counties": 110
+   },
+   {
+    "storm": "Sally",
+    "year": "2020",
+    "peak_pct_out": 17.0741,
+    "peak_sites_out": 454.0,
+    "counties": 31
+   },
+   {
+    "storm": "Isaias",
+    "year": "2026",
+    "peak_pct_out": 15.5467,
+    "peak_sites_out": 627.0,
+    "counties": 44
+   },
+   {
+    "storm": "Milton",
+    "year": "2024",
+    "peak_pct_out": 12.3008,
+    "peak_sites_out": 1953.0,
+    "counties": 52
+   },
+   {
+    "storm": "Helene",
+    "year": "2024",
+    "peak_pct_out": 12.0953,
+    "peak_sites_out": 4562.0,
+    "counties": 322
+   },
+   {
+    "storm": "Ian",
+    "year": "2022",
+    "peak_pct_out": 10.9388,
+    "peak_sites_out": 1552.0,
+    "counties": 101
+   },
+   {
+    "storm": "Florence",
+    "year": "2018",
+    "peak_pct_out": 10.7188,
+    "peak_sites_out": 1278.0,
+    "counties": 102
+   },
+   {
+    "storm": "Zeta",
+    "year": "2020",
+    "peak_pct_out": 10.3165,
+    "peak_sites_out": 1555.0,
+    "counties": 210
+   },
+   {
+    "storm": "Francine",
+    "year": "2024",
+    "peak_pct_out": 9.3372,
+    "peak_sites_out": 255.0,
+    "counties": 45
+   },
+   {
+    "storm": "Delta",
+    "year": "2020",
+    "peak_pct_out": 5.5929,
+    "peak_sites_out": 674.0,
+    "counties": 110
+   },
+   {
+    "storm": "Harvey",
+    "year": "2017",
+    "peak_pct_out": 4.6765,
+    "peak_sites_out": 365.0,
+    "counties": 64
+   },
+   {
+    "storm": "Dorian",
+    "year": "2019",
+    "peak_pct_out": 3.4407,
+    "peak_sites_out": 281.0,
+    "counties": 132
+   },
+   {
+    "storm": "Laura",
+    "year": "2020",
+    "peak_pct_out": 2.652,
+    "peak_sites_out": 852.0,
+    "counties": 542
+   },
+   {
+    "storm": "Nicholas",
+    "year": "2021",
+    "peak_pct_out": 2.402,
+    "peak_sites_out": 128.0,
+    "counties": 15
+   },
+   {
+    "storm": "Idalia",
+    "year": "2023",
+    "peak_pct_out": 1.8989,
+    "peak_sites_out": 157.0,
+    "counties": 64
+   },
+   {
+    "storm": "Barry",
+    "year": "2019",
+    "peak_pct_out": 1.7411,
+    "peak_sites_out": 90.0,
+    "counties": 73
+   },
+   {
+    "storm": "Nicole",
+    "year": "2022",
+    "peak_pct_out": 0.8996,
+    "peak_sites_out": 103.0,
+    "counties": 34
+   },
+   {
+    "storm": "Debby",
+    "year": "2024",
+    "peak_pct_out": 0.8838,
+    "peak_sites_out": 119.0,
+    "counties": 120
+   },
+   {
+    "storm": "Nate",
+    "year": "2017",
+    "peak_pct_out": 0.0608,
+    "peak_sites_out": 1.0,
+    "counties": 8
+   }
+  ]
+ },
+ "rubric": {
+  "levels": [
+   [
+    "High",
+    "●●●●",
+    "The pattern appears in nearly all storms with data (at least 90%) and survives every sensitivity check. Its direction matches published mechanisms. Known data limits are unlikely to change its direction or rough size."
+   ],
+   [
+    "Moderate",
+    "●●●○",
+    "It appears in most storms (at least two thirds) and most checks (at least two thirds). The direction is probably right, but the size could change materially with better data."
+   ],
+   [
+    "Low",
+    "●●○○",
+    "Seen in some storms only (fewer than two thirds), or dependent on one modelling choice or small numbers. A lead to investigate, not a conclusion."
+   ],
+   [
+    "Inconclusive",
+    "○○○○",
+    "The data can't tell a pattern from no pattern. Reported because the absence is informative."
+   ]
+  ],
+  "note": "The label rates confidence in the finding, not the size of the effect.",
+  "nearly_all": 0.9,
+  "most": 0.6666666666666666
+ },
+ "confidence_basis": {
+  "f1": {
+   "storms_with": 17,
+   "storms_n": 17,
+   "passed": 4,
+   "n_checks": 4
+  },
+  "f2": {
+   "storms_with": 22,
+   "storms_n": 22,
+   "passed": 4,
+   "n_checks": 4
+  },
+  "f3": {
+   "storms_with": 19,
+   "storms_n": 20,
+   "passed": 6,
+   "n_checks": 6
+  },
+  "f4": {
+   "storms_with": 15,
+   "storms_n": 16,
+   "passed": 4,
+   "n_checks": 5
+  },
+  "f5": {
+   "checks_within_10pct": 2,
+   "n_checks": 4
+  }
+ },
+ "values": {
+  "n_storms": {
+   "display": "22",
+   "value": 22,
+   "source": "results.json:chapter_1.headlines.n_storms.value",
+   "op": "value"
+  },
+  "year_first": {
+   "display": "2017",
+   "value": 2017,
+   "source": "results.json:chapter_1.headlines.first_report",
+   "op": "year"
+  },
+  "year_last": {
+   "display": "2026",
+   "value": 2026,
+   "source": "results.json:chapter_1.headlines.last_report",
+   "op": "year"
+  },
+  "n_reports_in_scope": {
+   "display": "178",
+   "value": 178,
+   "source": "results.json:chapter_1.headlines.n_reports_in_scope.value",
+   "op": "value"
+  },
+  "n_reports_used": {
+   "display": "174",
+   "value": 174,
+   "source": "results.json:chapter_1.headlines.n_reports_used.value",
+   "op": "value"
+  },
+  "n_counties": {
+   "display": "916",
+   "value": 916,
+   "source": "results.json:chapter_1.headlines.n_counties.value",
+   "op": "value"
+  },
+  "cause_power": {
+   "display": "58.0%",
+   "value": 57.99144038,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.power.value",
+   "op": "value"
+  },
+  "cause_transport": {
+   "display": "30.1%",
+   "value": 30.12654959,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.transport.value",
+   "op": "value"
+  },
+  "cause_damage": {
+   "display": "6.4%",
+   "value": 6.406803424,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.damage.value",
+   "op": "value"
+  },
+  "cause_unattributed": {
+   "display": "5.9%",
+   "value": 5.873671783,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.unattributed.value",
+   "op": "value"
+  },
+  "cause_overattributed": {
+   "display": "0.4%",
+   "value": 0.3984651712,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.overattributed.value",
+   "op": "value"
+  },
+  "cause_power_plus_transport": {
+   "display": "88.1%",
+   "value": 88.11798997,
+   "source": [
+    "results.json:chapter_5.headlines.pooled_all_storms.power.value",
+    "results.json:chapter_5.headlines.pooled_all_storms.transport.value"
+   ],
+   "op": "sum"
+  },
+  "n_storms_causes": {
+   "display": "17",
+   "value": 17,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.power.n",
+   "op": "value"
+  },
+  "year_first_causes": {
+   "display": "2019",
+   "value": 2019,
+   "source": "results.json:chapter_5.storms[*].storm_key",
+   "op": "min_year"
+  },
+  "cause_damage_without_delta_zeta": {
+   "display": "4.2%",
+   "value": 4.209543486034407,
+   "source": "data/derived/cause_shares_sensitivity.csv:panel=without Delta and Zeta:damage",
+   "op": "csv"
+  },
+  "zone_inside_64": {
+   "display": "32.4%",
+   "value": 32.38200516,
+   "source": "results.json:chapter_7.by_wind_zone.inside 64 kt.value",
+   "op": "value"
+  },
+  "zone_inside_64_lo": {
+   "display": "26.6%",
+   "value": 26.62808485,
+   "source": "results.json:chapter_7.by_wind_zone.inside 64 kt.ci_low",
+   "op": "value"
+  },
+  "zone_inside_64_hi": {
+   "display": "38.8%",
+   "value": 38.75551679,
+   "source": "results.json:chapter_7.by_wind_zone.inside 64 kt.ci_high",
+   "op": "value"
+  },
+  "zone_50_64": {
+   "display": "16.2%",
+   "value": 16.18681404,
+   "source": "results.json:chapter_7.by_wind_zone.50-64 kt.value",
+   "op": "value"
+  },
+  "zone_34_50": {
+   "display": "5.3%",
+   "value": 5.28275016,
+   "source": "results.json:chapter_7.by_wind_zone.34-50 kt.value",
+   "op": "value"
+  },
+  "zone_outside_34": {
+   "display": "0.7%",
+   "value": 0.7229128097,
+   "source": "results.json:chapter_7.by_wind_zone.outside 34 kt.value",
+   "op": "value"
+  },
+  "zone_outside_34_lo": {
+   "display": "0.5%",
+   "value": 0.5407535714,
+   "source": "results.json:chapter_7.by_wind_zone.outside 34 kt.ci_low",
+   "op": "value"
+  },
+  "zone_outside_34_hi": {
+   "display": "1.5%",
+   "value": 1.515426225,
+   "source": "results.json:chapter_7.by_wind_zone.outside 34 kt.ci_high",
+   "op": "value"
+  },
+  "zone_outside_34_check_min": {
+   "display": "0.7%",
+   "value": 0.7229128097,
+   "source": [
+    "results.json:chapter_7.by_wind_zone.outside 34 kt.value",
+    "docs/sensitivity_single_report_counties.csv:measure=chapter 7: peak share of sites out, outside 34 kt (%)"
+   ],
+   "op": "min"
+  },
+  "zone_outside_34_check_max": {
+   "display": "0.9%",
+   "value": 0.89,
+   "source": [
+    "results.json:chapter_7.by_wind_zone.outside 34 kt.value",
+    "docs/sensitivity_single_report_counties.csv:measure=chapter 7: peak share of sites out, outside 34 kt (%)"
+   ],
+   "op": "max"
+  },
+  "t50": {
+   "display": "2",
+   "value": 2.0,
+   "source": "results.json:chapter_4.headlines.median_time_to_50pct_restored.value",
+   "op": "value"
+  },
+  "t50_lo": {
+   "display": "1.98",
+   "value": 1.979166667,
+   "source": "results.json:chapter_4.headlines.median_time_to_50pct_restored.ci_low",
+   "op": "value"
+  },
+  "t50_hi": {
+   "display": "3.0",
+   "value": 3.0,
+   "source": "results.json:chapter_4.headlines.median_time_to_50pct_restored.ci_high",
+   "op": "value"
+  },
+  "t50_n": {
+   "display": "20",
+   "value": 20,
+   "source": "results.json:chapter_4.headlines.median_time_to_50pct_restored.n",
+   "op": "value"
+  },
+  "reach90_min": {
+   "display": "6",
+   "value": 6,
+   "source": "results.json:chapter_4.headlines.n_storms_reaching_90pct_restored.min",
+   "op": "value"
+  },
+  "reach90_max": {
+   "display": "11",
+   "value": 11,
+   "source": "results.json:chapter_4.headlines.n_storms_reaching_90pct_restored.max",
+   "op": "value"
+  },
+  "storms_out_at_last_report": {
+   "display": "22",
+   "value": 22,
+   "source": "results.json:v2_1_public_record_misses.headlines.n_storms_with_sites_out_at_last_report",
+   "op": "value"
+  },
+  "sites_out_at_last_reports": {
+   "display": "1,887",
+   "value": 1887.0,
+   "source": "results.json:v2_1_public_record_misses.headlines.sites_out_at_last_reports_all_storms.value",
+   "op": "value"
+  },
+  "cell_first": {
+   "display": "168",
+   "value": 168,
+   "source": "results.json:v2_3_power_cell_timing.headlines.orders.cell_first.count",
+   "op": "value"
+  },
+  "power_first": {
+   "display": "72",
+   "value": 72,
+   "source": "results.json:v2_3_power_cell_timing.headlines.orders.power_first.count",
+   "op": "value"
+  },
+  "same_report": {
+   "display": "124",
+   "value": 124,
+   "source": "results.json:v2_3_power_cell_timing.headlines.orders.same_report.count",
+   "op": "value"
+  },
+  "undetermined": {
+   "display": "145",
+   "value": 145,
+   "source": "results.json:v2_3_power_cell_timing.headlines.orders.undetermined.count",
+   "op": "value"
+  },
+  "timing_n": {
+   "display": "509",
+   "value": 509,
+   "source": "results.json:v2_3_power_cell_timing.headlines.n",
+   "op": "value"
+  },
+  "timing_n_storms": {
+   "display": "19",
+   "value": 19,
+   "source": "results.json:v2_3_power_cell_timing.headlines.n_storms",
+   "op": "value"
+  },
+  "power_first_if_all_undetermined": {
+   "display": "217",
+   "value": 217,
+   "source": [
+    "results.json:v2_3_power_cell_timing.headlines.orders.power_first.count",
+    "results.json:v2_3_power_cell_timing.headlines.orders.undetermined.count"
+   ],
+   "op": "sum"
+  },
+  "median_peak": {
+   "display": "9.8%",
+   "value": 9.826849501,
+   "source": "results.json:chapter_3.headlines.median_peak_pct_out.value",
+   "op": "value"
+  },
+  "min_peak": {
+   "display": "0.06%",
+   "value": 0.06082725061,
+   "source": "results.json:chapter_3.headlines.median_peak_pct_out.min",
+   "op": "value"
+  },
+  "max_peak": {
+   "display": "28.7%",
+   "value": 28.67268041,
+   "source": "results.json:chapter_3.headlines.median_peak_pct_out.max",
+   "op": "value"
+  },
+  "max_peak_counties": {
+   "display": "6",
+   "value": 6,
+   "source": "results.json:chapter_3.headlines.largest_peak_pct_out.n",
+   "op": "value"
+  },
+  "most_sites_out": {
+   "display": "4,562",
+   "value": 4562.0,
+   "source": "results.json:chapter_3.headlines.largest_peak_sites_out.value",
+   "op": "value"
+  },
+  "median_peak_check_min": {
+   "display": "7.5%",
+   "value": 7.47,
+   "source": [
+    "docs/sensitivity_single_report_counties.csv:measure=chapter 3: median storm peak % out (headline)",
+    "data/derived/sensitivity_helene_milton_overlap.csv:measure=chapter 3: median storm peak % out (headline)"
+   ],
+   "op": "min"
+  },
+  "median_peak_check_max": {
+   "display": "10.9%",
+   "value": 10.94,
+   "source": [
+    "docs/sensitivity_single_report_counties.csv:measure=chapter 3: median storm peak % out (headline)",
+    "data/derived/sensitivity_helene_milton_overlap.csv:measure=chapter 3: median storm peak % out (headline)"
+   ],
+   "op": "max"
+  },
+  "svi_hr": {
+   "display": "1.21",
+   "value": 1.208975958,
+   "source": "results.json:chapter_8.headlines.hazard_ratios.svi_Q4 (most).value",
+   "op": "value"
+  },
+  "svi_hr_lo": {
+   "display": "0.95",
+   "value": 0.9531422926,
+   "source": "results.json:chapter_8.headlines.hazard_ratios.svi_Q4 (most).ci_low",
+   "op": "value"
+  },
+  "svi_hr_hi": {
+   "display": "1.53",
+   "value": 1.533478137,
+   "source": "results.json:chapter_8.headlines.hazard_ratios.svi_Q4 (most).ci_high",
+   "op": "value"
+  },
+  "svi_hr_unflagged": {
+   "display": "0.65",
+   "value": 0.650285194,
+   "source": "results.json:chapter_8.sensitivity.without_flagged_reports.hazard_ratios.svi_Q4 (most).value",
+   "op": "value"
+  },
+  "svi_hr_unflagged_lo": {
+   "display": "0.38",
+   "value": 0.3769186931,
+   "source": "results.json:chapter_8.sensitivity.without_flagged_reports.hazard_ratios.svi_Q4 (most).ci_low",
+   "op": "value"
+  },
+  "svi_hr_unflagged_hi": {
+   "display": "1.12",
+   "value": 1.12191526,
+   "source": "results.json:chapter_8.sensitivity.without_flagged_reports.hazard_ratios.svi_Q4 (most).ci_high",
+   "op": "value"
+  },
+  "rule_P0_n": {
+   "display": "14",
+   "value": 14,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P0.n_storms",
+   "op": "value"
+  },
+  "rule_P0_median": {
+   "display": "2",
+   "value": 2.0,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P0.median",
+   "op": "value"
+  },
+  "rule_P1_n": {
+   "display": "5",
+   "value": 5,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P1.n_storms",
+   "op": "value"
+  },
+  "rule_P1_median": {
+   "display": "3",
+   "value": 3.0,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P1.median",
+   "op": "value"
+  },
+  "rule_P2_n": {
+   "display": "0",
+   "value": 0,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P2.n_storms",
+   "op": "value"
+  },
+  "rule_P3_n": {
+   "display": "1",
+   "value": 1,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P3.n_storms",
+   "op": "value"
+  },
+  "rule_P3_median": {
+   "display": "1.96",
+   "value": 1.958333333,
+   "source": "results.json:chapter_9.by_period.time_to_50pct_restored.P3.median",
+   "op": "value"
+  },
+  "tile1_k": {
+   "display": "9",
+   "value": 9,
+   "source": "results.json:chapter_5.headlines.pooled_all_storms.power.value + transport",
+   "op": "round_tenths"
+  },
+  "ten": {
+   "display": "10",
+   "value": 10,
+   "source": "denominator of a k-in-10 share",
+   "op": "constant"
+  },
+  "tile2_inside_whole": {
+   "display": "32",
+   "value": 32,
+   "source": "results.json:chapter_7.by_wind_zone.inside 64 kt.value",
+   "op": "floor"
+  },
+  "tile2_under": {
+   "display": "1",
+   "value": 1,
+   "source": "results.json:chapter_7.by_wind_zone.outside 34 kt.value",
+   "op": "bound_above"
+  },
+  "basis_storms with cause data_17_17": {
+   "display": "17",
+   "value": 17,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_n_17": {
+   "display": "17",
+   "value": 17,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_checks_4_4": {
+   "display": "4",
+   "value": 4,
+   "source": "story.py: count over sensitivity displays (see confidence)",
+   "op": "count"
+  },
+  "basis_checks_n_4": {
+   "display": "4",
+   "value": 4,
+   "source": "story.py: count over sensitivity displays (see confidence)",
+   "op": "count"
+  },
+  "basis_fits with one storm left out_22_22": {
+   "display": "22",
+   "value": 22,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_n_22": {
+   "display": "22",
+   "value": 22,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_storms reached half_20_19": {
+   "display": "19",
+   "value": 19,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_n_20": {
+   "display": "20",
+   "value": 20,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_checks_6_6": {
+   "display": "6",
+   "value": 6,
+   "source": "story.py: count over sensitivity displays (see confidence)",
+   "op": "count"
+  },
+  "basis_checks_n_6": {
+   "display": "6",
+   "value": 6,
+   "source": "story.py: count over sensitivity displays (see confidence)",
+   "op": "count"
+  },
+  "basis_storms with a determined order_16_15": {
+   "display": "15",
+   "value": 15,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_n_16": {
+   "display": "16",
+   "value": 16,
+   "source": "story.py: count over per-storm results (see confidence)",
+   "op": "count"
+  },
+  "basis_checks_5_4": {
+   "display": "4",
+   "value": 4,
+   "source": "story.py: count over sensitivity displays (see confidence)",
+   "op": "count"
+  },
+  "basis_checks_n_5": {
+   "display": "5",
+   "value": 5,
+   "source": "story.py: count over sensitivity displays (see confidence)",
+   "op": "count"
+  }
+ }
+}
