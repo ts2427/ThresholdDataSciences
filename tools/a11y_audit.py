@@ -31,7 +31,22 @@ def sitemap_pages():
     return [re.sub(r"^https?://[^/]+", "", u) or "/" for u in locs]
 
 
+def tab_states(pages):
+    """Each tabbed page once per tab (2026-11-28): page#tab-id, so every tab state is audited with its panel shown."""
+    out = []
+    for path in pages:
+        f = DIST / path.strip("/") / "index.html" if path != "/" else DIST / "index.html"
+        if not f.exists():
+            continue
+        page = f.read_text(encoding="utf-8")
+        bar = re.search(r'<div class="tab-bar[^"]*" role="tablist".*?</div>', page, re.S)
+        if bar:
+            out += [f"{path}#{t}" for t in re.findall(r'aria-controls="([^"]+)"', bar.group(0))]
+    return out
+
+
 PAGES = sitemap_pages()
+PAGES += tab_states(PAGES)
 
 
 def serve():
@@ -61,6 +76,8 @@ def main():
     try:
         for path in PAGES:
             driver.get(f"http://127.0.0.1:{PORT}{path}")
+            # M26 (2026-11-28): audit with every <details> open, so collapsed content is checked too
+            driver.execute_script("document.querySelectorAll('details').forEach(function (d) { d.open = true; });")
             driver.execute_script(axe_src)
             result = driver.execute_async_script(
                 "var done = arguments[arguments.length - 1];"

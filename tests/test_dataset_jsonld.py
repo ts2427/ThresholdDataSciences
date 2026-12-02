@@ -18,25 +18,53 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "site.yaml", "templates", "static", "content", "demos/results/osha_audit.json"]
+NEEDED = ["build.py", "figures.py", "page_guard.py", "tabs.py", "site.yaml", "templates", "static", "content", "demos/results/osha_audit.json"]
 CONCEPT_DOI = "10.5281/zenodo.24477809"
 
 
-@pytest.fixture(scope="module")
-def built(tmp_path_factory):
+TEST_VERSION_DOI = "10.5281/zenodo.99999999"  # a stand-in, only in the temporary copy's site.yaml
+
+
+def build_site(tmp_path_factory, version_doi=None):
     work = tmp_path_factory.mktemp("site")
     for name in NEEDED:
         src, dst = ROOT / name, work / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         (shutil.copytree if src.is_dir() else shutil.copy2)(src, dst)
+    if version_doi:
+        y = (work / "site.yaml").read_text(encoding="utf-8")
+        # whatever site.yaml holds (empty, or the real DOI once set), the copy gets the stand-in (2026-12-01)
+        y2 = re.sub(r'^hurricane_version_doi: "[^"]*"', f'hurricane_version_doi: "{version_doi}"', y, count=1, flags=re.M)
+        assert y2 != y or version_doi in y, "site.yaml has no hurricane_version_doi line"
+        (work / "site.yaml").write_text(y2, encoding="utf-8")
     subprocess.run([BUILD_PYTHON, "build.py"], cwd=work, check=True, capture_output=True)
     html = (work / "dist" / "analysis" / "when-the-network-goes-dark" / "index.html").read_text(encoding="utf-8")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
         data = json.loads(block)
         for item in data.get("@graph", [data]):
             if item.get("@type") == "Dataset":
-                return work, item
+                return work, item, html
     pytest.fail("no Dataset in the page's JSON-LD")
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    work, item, _ = build_site(tmp_path_factory)
+    return work, item
+
+
+def test_version_doi_from_site_yaml(tmp_path_factory):
+    """Round 2 (2026-11-28): the version DOI is set only in site.yaml after Zenodo mints it. Unset, the page cites the
+    concept DOI with the version; set, the page, the How to cite box and the JSON-LD show it."""
+    _, d, html = build_site(tmp_path_factory, TEST_VERSION_DOI)
+    assert TEST_VERSION_DOI in {i["value"] for i in d["identifier"]}
+    assert f"https://doi.org/{TEST_VERSION_DOI}" in d["sameAs"]
+    assert f'Its own DOI is <a href="https://doi.org/{TEST_VERSION_DOI}">' in html
+    assert "@@VERSIONDOI@@" not in html
+
+
+def version_doi_set() -> bool:
+    return bool(re.search(r'^hurricane_version_doi: "[^"]+"', (ROOT / "site.yaml").read_text(encoding="utf-8"), re.M))
 
 
 def test_required(built):
@@ -48,7 +76,7 @@ def test_required(built):
 def test_identity_and_licence(built):
     _, d = built
     dois = {i["value"] for i in d["identifier"] if i.get("propertyID") == "DOI"}
-    assert CONCEPT_DOI in dois and len(dois) == 2  # concept and this version
+    assert CONCEPT_DOI in dois and len(dois) == (2 if version_doi_set() else 1)  # concept, and the version's once set
     assert d["url"] == f"https://doi.org/{CONCEPT_DOI}"
     assert re.fullmatch(r"https://creativecommons\.org/licenses/by/4\.0/?", d["license"])  # a specific version
     assert d["isAccessibleForFree"] is True and re.fullmatch(r"\d+\.\d+\.\d+", d["version"])
@@ -72,7 +100,7 @@ def test_distribution(built):
     work, d = built
     assert all(x["@type"] == "DataDownload" and x["contentUrl"] and x["encodingFormat"] for x in d["distribution"])
     formats = {x["encodingFormat"] for x in d["distribution"]}
-    assert {"application/zip", "text/csv"} <= formats
+    assert "text/csv" in formats  # the archive's zip has a URL only once its Zenodo record exists (round 2)
     csv = next(x for x in d["distribution"] if x["encodingFormat"] == "text/csv")
     path = csv["contentUrl"].replace("https://thresholddatasciences.com", "")
     assert (work / "dist" / path.lstrip("/")).is_file()

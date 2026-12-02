@@ -26,6 +26,8 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import figures as figlib
+import page_guard
+import tabs
 
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
@@ -102,6 +104,7 @@ def rfc822(d):
 
 def write(relpath, content):
     out = DIST / relpath
+    page_guard.check(relpath, content)  # 2026-11-28: the hurricane page names no AI, employer or provider
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(content, encoding="utf-8")
     print("wrote", relpath)
@@ -175,10 +178,10 @@ def dataset_node(view):
         "description": d["description"],
         "keywords": d["keywords"],
         "url": f"https://doi.org/{d['concept_doi']}",
-        "sameAs": [f"https://doi.org/{d['version_doi']}", d["repository"]],
-        "identifier": [
-            {"@type": "PropertyValue", "propertyID": "DOI", "value": d["version_doi"],
-             "url": f"https://doi.org/{d['version_doi']}", "description": f"version {d['version']}"},
+        "sameAs": ([f"https://doi.org/{d['version_doi']}"] if d.get("version_doi") else []) + [d["repository"]],
+        "identifier": ([{"@type": "PropertyValue", "propertyID": "DOI", "value": d["version_doi"],
+                         "url": f"https://doi.org/{d['version_doi']}", "description": f"version {d['version']}"}]
+                       if d.get("version_doi") else []) + [
             {"@type": "PropertyValue", "propertyID": "DOI", "value": d["concept_doi"],
              "url": f"https://doi.org/{d['concept_doi']}", "description": "all versions"},
         ],
@@ -191,9 +194,9 @@ def dataset_node(view):
         "spatialCoverage": [{"@type": "Place", "name": f"{s}, United States"} for s in d["spatial_coverage"]],
         "variableMeasured": [{"@type": "PropertyValue", "name": v["name"], "description": v["description"],
                               **({"unitText": v["unit"]} if v["unit"] else {})} for v in d["variables"]],
-        "distribution": [{"@type": "DataDownload", "encodingFormat": d["distribution"]["format"],
-                          "contentUrl": d["distribution"]["url"],
-                          "contentSize": f"{d['distribution']['bytes']} bytes"}]
+        "distribution": ([{"@type": "DataDownload", "encodingFormat": d["distribution"]["format"],
+                           "contentUrl": d["distribution"]["url"],
+                           "contentSize": f"{d['distribution']['bytes']} bytes"}] if d.get("distribution") else [])
                         + ([{"@type": "DataDownload", "name": d["panel_csv"]["name"],
                              "encodingFormat": d["panel_csv"]["format"],
                              "contentUrl": f"{base}{d['panel_csv']['path']}",
@@ -292,6 +295,16 @@ _figure_count = 0
 _public_csvs = set()       # data_public CSVs to copy into dist/static/data/
 
 
+def _focusable_table(html_block, title):
+    """M26 (review, 2026-11-28): a figure's data table scrolls inside a region keyboard users can reach, named after
+    the figure, as the body tables are. Added here, not in figures.py, so every chart renders byte for byte as before
+    (tests/test_existing_figures_unchanged.py)."""
+    old = '<details class="fig-data"><summary>View data table</summary><div class="table-scroll">'
+    new = ('<details class="fig-data"><summary>View data table</summary><div class="table-scroll" tabindex="0" '
+           f'role="region" aria-label="Data table: {html.escape(title)}">')
+    return html_block.replace(old, new)
+
+
 def _process_figures(meta, body, path):
     """Render each front-matter figure to inline SVG and place it in the
     body — at its [figure:fig-id] marker if present, else appended.
@@ -305,7 +318,7 @@ def _process_figures(meta, body, path):
         if not fig.get("verified"):
             _unverified_figures.append(f"{path.name}: {fig.get('id', '?')}")
             continue
-        html_block = figlib.render_figure(fig, DATA_DIR)
+        html_block = _focusable_table(figlib.render_figure(fig, DATA_DIR), fig.get("title", ""))
         _figure_count += 1
         if fig.get("data_public"):
             _public_csvs.add(fig["data"])
@@ -371,6 +384,27 @@ def page_toc(body: str) -> list:
     return toc
 
 
+VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # written by the hurricane project's step 11 where the version DOI belongs
+
+
+def _version_doi(meta):
+    """Round 2 (2026-11-28): a data release's version DOI is minted by Zenodo only when the release is published, so
+    it lives here (site.yaml: hurricane_version_doi), never in the data repository. When it is set the page shows it;
+    otherwise the page cites the concept DOI with the version number, as the archive does."""
+    d = meta["dataset"]
+    doi = (SITE.get("hurricane_version_doi") or "").strip() or None
+    d["version_doi"] = doi
+    if doi:
+        concept = f"https://doi.org/{d['concept_doi']}"
+        d["citations"]["version"] = d["citations"]["version"].replace(concept, f"https://doi.org/{doi}")
+        sentence = (f' Its own DOI is <a href="https://doi.org/{html.escape(doi)}">doi:{html.escape(doi)}</a>.')
+    else:
+        sentence = ""
+    meta["body"] = meta["body"].replace(VERSION_DOI_TOKEN, sentence)
+    if VERSION_DOI_TOKEN in meta["body"]:
+        raise SystemExit("version DOI token left on the page")
+
+
 def load_analysis():
     pieces, draft_slugs = [], []
     for path in sorted((CONTENT / "analysis").glob("*.md")):
@@ -381,7 +415,13 @@ def load_analysis():
         meta["slug"] = path.stem
         meta["url"] = f"/analysis/{meta['slug']}/"
         meta["body"] = _process_figures(meta, body, path)
-        if meta.get("toc"):
+        if meta.get("dataset"):
+            _version_doi(meta)
+        if meta["slug"] in tabs.TAB_PAGES:  # 2026-11-28: the page's sections regrouped into tabs (tabs.py)
+            meta["body"] = tabs.tabify(meta["body"])
+            meta["tabs"] = [{"id": t, "title": title} for t, title in tabs.TABS]
+            meta["toc"] = tabs.toc(meta["body"])
+        elif meta.get("toc"):
             meta["toc"] = page_toc(meta["body"])
         meta["display_date"] = fmt_date(meta["date"])
         meta["iso_date"] = iso_date(meta["date"])
