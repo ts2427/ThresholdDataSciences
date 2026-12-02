@@ -43,10 +43,11 @@ author:
 # included in the JSON-LD Organization schema.
 # "When the Network Goes Dark": the data release's version DOI, set only after Zenodo mints it at the release
 # (docs/update_procedure.md in the data repository). Empty: the page cites the concept DOI with the version number.
-hurricane_version_doi: "10.5281/zenodo.24734060"
+hurricane_version_doi: "10.5281/zenodo.24757924"
 # The version that DOI was minted for (4.0.1, 2026-12-01). The page's data version can be newer than its DOI between a
 # presentation-only release and Zenodo minting its own DOI; the citation then names this version, never the page's.
-hurricane_version_doi_version: "4.0.0"
+# 4.0.1's own DOI (record 24757924, read from Zenodo's API on 2026-12-02: version 4.0.1, resource type Dataset).
+hurricane_version_doi_version: "4.0.1"
 
 contact_email: "timothy@thresholddatasciences.com"
 
