@@ -1,0 +1,29 @@
+{# Download and cite (the story page's #cite, and the Methods page's first section) #}
+<div class="cite-item">
+  <p class="cite-label">Cite this version (data and code, version {{ r.cite_doi_version }})</p>
+  <p class="cite-text" id="cite-version{{ cite_suffix }}">{{ r.cite_version }}</p>
+  <button type="button" class="copy-cite" data-target="cite-version{{ cite_suffix }}" hidden>Copy citation</button>
+</div>
+<div class="cite-item">
+  <p class="cite-label">Cite all versions</p>
+  <p class="cite-text" id="cite-all{{ cite_suffix }}">{{ r.cite_all }}</p>
+  <button type="button" class="copy-cite" data-target="cite-all{{ cite_suffix }}" hidden>Copy citation</button>
+</div>
+<p class="cite-formats">Citation files: <a href="/static/data/hurricane-citation.bib" download>BibTeX</a> ·
+  <a href="/static/data/hurricane-citation.ris" download>RIS</a></p>
+<div class="cite-item">
+  <p class="cite-label">Cite this page (the report, not the data)</p>
+  <p class="cite-text" id="cite-page{{ cite_suffix }}">{{ r.cite_page }}</p>
+  <button type="button" class="copy-cite" data-target="cite-page{{ cite_suffix }}" hidden>Copy citation</button>
+</div>
+<p class="upstream">If you reuse these data, also credit the original sources: FCC DIRS, DOE/ORNL EAGLE-I, NOAA HURDAT2,
+  CDC/ATSDR SVI.</p>
+<p class="cite-label">Downloads</p>
+<ul class="downloads">
+  <li><a href="https://doi.org/{{ r.cite_doi }}">The full dataset, data and code (Zenodo)</a></li>
+  <li><a href="/static/data/hurricane-dirs-county-day.csv">The county-report panel (CSV)</a></li>
+  {% for name, label in r.chart_csvs %}
+  <li><a href="/static/data/hurricane-story-{{ name }}.csv">{{ label }} (CSV)</a></li>
+  {% endfor %}
+</ul>
+<p class="live-status visually-hidden" role="status" aria-live="polite"></p>

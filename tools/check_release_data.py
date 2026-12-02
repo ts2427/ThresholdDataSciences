@@ -12,20 +12,25 @@ into a temporary folder, with line-ending conversion off, so it sees the committ
      release's: the hash in the data release's datapackage.json, the release file's own bytes, and the site's record;
   2. the site's release record (content/data/hurricane-release.json, written by the page build) names this data
      release's version, and the results.json it was built from has the release's SHA-256 (datapackage.json and bytes);
-  3. every chart data file (content/data/hurricane-*.csv, the county lookup and the map) has the SHA-256 the record
-     gives, and no chart data file is missing from the record.
+  3. every chart data file (content/data/hurricane-*.csv, the county lookup and the map, and since 4.0.1 the story
+     page's data and chart CSVs) has the SHA-256 the record gives, and no chart data file is missing from the record;
+  4. (4.0.1, the three report pages) the story page's data names this release, every story value taken from
+     results.json equals the release's results.json at that path, the five story chart CSVs are on the branch, and
+     the report's repository links (report.py DATA_REF) point at this release's tag.
 Exit 0 only if every check passes.
 """
 import argparse
 import csv
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 RECORD = "content/data/hurricane-release.json"
+STORY = "content/data/hurricane-story.json"  # 4.0.1: the story page's text and values
 EXTRA_CHART_DATA = ("static/data/hurricane-county-lookup.json", "static/data/hurricane-map.json")
 
 
@@ -85,10 +90,38 @@ def run(site: Path, data: Path, rows: int) -> list:
     listed = rec.get("chart_data_sha256", {})
     on_branch = {p.relative_to(site).as_posix() for p in (site / "content" / "data").glob("hurricane-*.csv")}
     on_branch |= {p for p in EXTRA_CHART_DATA if (site / p).exists()}
+    on_branch |= {p.relative_to(site).as_posix() for p in (site / "static" / "data").glob("hurricane-story-*.csv")}
+    on_branch |= {p for p in (STORY,) if (site / p).exists()}
     check("every chart data file is in the record", bool(listed) and on_branch <= set(listed),
           ", ".join(sorted(on_branch - set(listed))) or f"{len(on_branch)} files")
     bad = [p for p, h in listed.items() if not (site / p).exists() or sha256(site / p) != h]
     check("chart data SHA-256 = record", bool(listed) and not bad, ", ".join(bad) or f"{len(listed)} files")
+
+    # 4. the three report pages (4.0.1): the story's values are the release's, and every page links to its tag
+    story_path = site / STORY
+    story = json.loads(story_path.read_text(encoding="utf-8")) if story_path.exists() else {}
+    check("story page data names this data release", story.get("version") == pkg.get("version"),
+          f"{story.get('version')} vs datapackage {pkg.get('version')}")
+    res = json.loads((data / "data" / "analysis" / "results.json").read_text(encoding="utf-8"))
+    wrong = []
+    for key, v in story.get("values", {}).items():
+        if v.get("op") == "value" and str(v.get("source", "")).startswith("results.json:"):
+            x = res
+            try:
+                for k in v["source"][len("results.json:"):].split("."):
+                    x = x[int(k)] if isinstance(x, list) else x[k]
+            except (KeyError, IndexError, ValueError):
+                x = "missing"
+            if x != v.get("value"):
+                wrong.append(key)
+    n_vals = sum(1 for v in story.get("values", {}).values() if v.get("op") == "value")
+    check("story values = the release's results.json", bool(story) and not wrong,
+          ", ".join(wrong) or f"{n_vals} values")
+    stories = sorted(p.name for p in (site / "static" / "data").glob("hurricane-story-*.csv"))
+    check("story chart data on the branch", len(stories) == 5, ", ".join(stories) or "none")
+    ref = re.search(r'^DATA_REF = "([^"]+)"', (site / "report.py").read_text(encoding="utf-8"), re.M)         if (site / "report.py").exists() else None
+    check("report pages link to this release's tag", bool(ref) and ref.group(1) == f"v{pkg.get('version')}",
+          ref.group(1) if ref else "report.py missing")
     return results
 
 

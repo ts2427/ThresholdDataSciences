@@ -76,4 +76,11 @@
     </p>
   </div>
 </section>
+{% if report_reuse %}
+{# 4.0.1: moved here from the "When the Network Goes Dark" report, which no longer carries a services pitch #}
+<section class="shell measure prose report-reuse" aria-labelledby="if-this-were-your-data">
+  {{ report_reuse | safe }}
+  <p><a href="/analysis/when-the-network-goes-dark/">The report this describes: When the Network Goes Dark</a></p>
+</section>
+{% endif %}
 {% endblock %}

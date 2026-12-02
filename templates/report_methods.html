@@ -1,0 +1,18 @@
+{% extends "report.html" %}
+{% block report_body %}
+<div class="methods-layout">
+  <nav class="methods-toc" aria-label="On this page">
+    <p class="methods-toc-title">On this page</p>
+    <ul>
+      {% for e in toc %}<li><a href="#{{ e.id }}">{{ e.text }}</a></li>{% endfor %}
+    </ul>
+    <p class="expand-controls" hidden>
+      <button type="button" class="expand-all">Expand all</button>
+      <button type="button" class="collapse-all">Collapse all</button>
+    </p>
+  </nav>
+  <div class="report-col prose report-methods">
+    {{ body | safe }}
+  </div>
+</div>
+{% endblock %}

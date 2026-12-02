@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{# The "When the Network Goes Dark" data report (4.0.1): three static pages under one header and one local nav.
+   Neither the header nor the nav is sticky. The site-wide consulting button is left out on these pages only. #}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta_desc %}{{ page_desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block header_cta %}{% endblock %}
+{% block robots %}<link rel="stylesheet" href="/static/css/report.css">
+  {% for m in citation_meta %}<meta name="{{ m[0] }}" content="{{ m[1] }}">
+  {% endfor %}{% endblock %}
+
+{% block content %}
+<article class="report" id="top">
+  <header class="report-head">
+    <div class="report-col">
+      <p class="report-eyebrow">Data report · Version {{ r.version }} · Published
+        <time datetime="{{ r.published }}">{{ r.published_long }}</time> · Last updated
+        <time datetime="{{ r.updated }}">{{ r.updated_long }}</time></p>
+      <h1 class="report-title">When the Network Goes Dark</h1>
+      <p class="report-subtitle">{{ r.subtitle }}</p>
+      <p class="report-author">Timothy D. Spivey · Independent researcher{% if site.author.orcid %} ·
+        <a href="{{ site.author.orcid }}">ORCID</a>{% endif %}</p>
+      <ul class="report-links">
+        <li><a href="{{ r.pages.story }}#cite">Cite</a></li>
+        <li><a href="https://doi.org/{{ r.cite_doi }}">Download data</a></li>
+        <li><a href="{{ r.pages.methods }}#versions-and-corrections">Corrections</a></li>
+      </ul>
+    </div>
+    <nav class="report-nav" aria-label="Report sections">
+      <ul class="report-col">
+        {% for key, label in r.nav %}
+        <li><a href="{{ r.pages[key] }}"{% if key == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  {% block report_body %}{% endblock %}
+
+  <footer class="report-footer" aria-label="About this report">
+    <div class="report-col">
+      <p><strong>Suggested citation.</strong> {{ r.cite_version }}</p>
+      <p><strong>Cite all versions.</strong> {{ r.cite_all }}
+        <a href="/static/data/hurricane-citation.bib" download>BibTeX</a> ·
+        <a href="/static/data/hurricane-citation.ris" download>RIS</a></p>
+      <p><strong>Licence.</strong> CC BY 4.0. Reusers must also credit the original data sources.</p>
+      <p><strong>Version.</strong> Version {{ r.version }} · Published {{ r.published_short }} · Last updated
+        {{ r.updated_short }} · <a href="{{ r.changelog }}">Changelog</a> ·
+        <a href="{{ r.pages.methods }}#versions-and-corrections">Corrections</a></p>
+      <p><strong>Funding and review.</strong> Unfunded work on public data. The views are the author's alone. Not peer
+        reviewed; data, code and validation checks are public at
+        <a href="https://doi.org/{{ r.concept_doi }}">doi:{{ r.concept_doi }}</a>; corrections are logged in
+        <a href="{{ r.errata }}">ERRATA</a>.</p>
+      <p><strong>Competing interests.</strong> The author runs Threshold Data Sciences, a consulting firm; no client
+        funded, commissioned or reviewed this work.</p>
+      <p><a href="/contact/">Contact</a> · <a href="{{ r.pages.methods }}#accessibility-statement">Accessibility</a> ·
+        Produced by <a href="/">Threshold Data Sciences</a></p>
+    </div>
+  </footer>
+</article>
+<script src="/static/js/report.js" defer></script>
+{% endblock %}

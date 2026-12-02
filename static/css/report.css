@@ -1,0 +1,127 @@
+/* "When the Network Goes Dark" data report (4.0.1): three pages, one header, one local nav. Loaded only by the
+   report's pages (templates/report.html), so no other page changes. Neither the header nor the nav is sticky; the
+   Methods contents list sits in its own column. Uses the site's colour variables (style.css); the site has no dark
+   mode. */
+.report { font-size: 1.125rem; line-height: 1.55; background: var(--paper); padding-bottom: 1px; }
+.report-col { max-width: 680px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem;
+  box-sizing: content-box; overflow-wrap: anywhere; }
+.report p { margin: 0 0 1.5rem; }
+.report h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; margin: 0 0 1rem; }
+.report h3 { font-size: 1.25rem; font-weight: 600; margin: 2rem 0 .75rem; }
+.report h4 { font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 .5rem; }
+.report-head { padding: 2.5rem 0 0; border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem; }
+.report-eyebrow { font-size: .9375rem; color: var(--muted); margin: 0 0 .75rem !important; }
+.report-title { font-family: var(--serif); font-size: 2.375rem; font-weight: 600; line-height: 1.15; margin: 0 0 .75rem; }
+.report-subtitle { font-size: 1.25rem; line-height: 1.4; margin: 0 0 .75rem !important; }
+.report-author { font-size: 1rem; color: var(--muted); margin: 0 0 .5rem !important; }
+.report-links { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem;
+  font-size: 1rem; }
+.report-links a { display: inline-block; padding: .2rem 0; min-height: 24px; }
+.report-nav ul { list-style: none; margin-top: 0; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0 .25rem; }
+.report-nav a { display: inline-block; padding: .6rem .9rem .5rem; color: var(--ink); text-decoration: none;
+  border-bottom: 2px solid transparent; font-weight: 400; min-height: 24px; }
+.report-nav a:hover { text-decoration: underline; }
+.report-nav a[aria-current="page"] { border-bottom-color: var(--ink); font-weight: 600; }
+/* 600 px and below (Tim, 2026-12-01): the three links stay on one row; the nav scrolls sideways if it must, never the
+   page */
+@media (max-width: 37.5rem) {
+  .report-nav ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 0; scrollbar-width: thin; }
+  .report-nav li { flex: 0 0 auto; }
+  .report-nav a { padding: .6rem .7rem .5rem; }
+}
+
+/* the story */
+.report-summary { font-size: 1.25rem; line-height: 1.5; }
+.asks-question { font-weight: 600; }
+.asks-list { padding-left: 1.5rem; margin: 0 0 2rem; }
+.asks-list li { margin-bottom: .5rem; }
+.asks-list a { display: inline-block; min-height: 24px; }
+.tiles { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+.tile { background: var(--field); padding: 1rem 1.1rem; }
+.report .tile-heading { font-size: 1rem; margin: 0 0 .25rem; }
+.report .tile-figure { font-size: 1.875rem; font-weight: 600; line-height: 1.2; margin: 0 0 .25rem; }
+.report .tile-label { font-size: .9375rem; line-height: 1.4; margin: 0; }
+.tile-def { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+  border: 1px solid var(--ink); border-radius: 50%; font-size: .8125rem; text-decoration: none; margin-left: .25rem;
+  vertical-align: middle; }
+.caveat { display: flex; gap: .75rem; align-items: flex-start; border-left: 4px solid var(--ink);
+  background: var(--field); padding: 1rem 1.1rem; margin: 0 0 2rem; }
+.report .caveat p { margin: 0; }
+.caveat-icon { flex: 0 0 auto; margin-top: .2rem; color: var(--ink); }
+.how-made { background: var(--field); padding: 1.1rem 1.25rem .1rem; margin: 0 0 3rem; }
+.report .how-made h2 { font-size: 1.125rem; }
+.finding { border-top: 1px solid var(--rule); padding-top: 3rem; margin-top: 3rem; }
+.report .finding-label { font-size: .9375rem; color: var(--muted); margin: 0 0 .5rem; display: flex; align-items: center;
+  gap: .5rem; }
+.copy-link { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px;
+  color: var(--ink); }
+.report .confidence { font-size: 1rem; }
+.confidence strong, .confidence .meter { background: #F2F2F2; color: #1A1A1A; padding: .1rem .4rem; }
+.confidence .meter { letter-spacing: .1em; }
+.finding-items { padding-left: 1.25rem; }
+.finding-items li { margin-bottom: .75rem; }
+.report .mechanism, .report .watch-out { font-size: 1rem; }
+.report-figure { margin: 0 0 1.5rem; }
+.report .report-figure .chart-title { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem; }
+.report-figure svg { display: block; max-width: 100%; height: auto; }
+.report-figure figcaption { font-size: .8125rem; color: var(--muted); margin-top: .5rem; }
+.chart-narrow { display: none !important; }
+@media (max-width: 37.4rem) { .chart-wide { display: none !important; } .chart-narrow { display: block !important; } }
+.cite-box { border-top: 1px solid var(--rule); padding-top: 3rem; margin-top: 3rem; }
+.report .cite-label { font-weight: 600; margin-bottom: .25rem; }
+.report .cite-text { font-size: 1rem; font-family: var(--sans); }
+.copy-cite, .expand-controls button { min-height: 24px; min-width: 24px; font: inherit; font-size: .9375rem;
+  padding: .2rem .6rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.report .copy-cite { margin: -1rem 0 1.5rem; }
+.sort-button { min-height: 24px; font: inherit; font-weight: 600; text-align: left; text-decoration: underline;
+  background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+.downloads { padding-left: 1.25rem; }
+.details-link a, .finding-details > .xref a { display: inline-block; padding: .15rem 0; min-height: 24px; }
+.moved { display: none; }
+.report .moved:target { display: block; background: var(--field); border-left: 4px solid var(--ink);
+  padding: .75rem 1rem; }
+
+/* explore */
+/* row headers (storm and county names) in normal capitalisation; the site's .prose th sets column headings in capitals */
+.report tbody th[scope="row"] { text-transform: none; font-family: var(--sans); letter-spacing: normal;
+  font-size: inherit; font-weight: 600; }
+.map-more { margin: 0 0 1.5rem; }
+.map-more > summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.report .sites-note { font-weight: 600; }
+.storm-grid img { width: 100%; height: auto; }
+.state-tables details { margin-bottom: .5rem; }
+.state-filter input { font: inherit; padding: .3rem .5rem; min-height: 24px; border: 1px solid var(--ink); }
+.report .storm-map-slider input[type="range"] { height: 24px; }
+
+/* methods */
+.methods-toc { max-width: 680px; margin: 0 auto 2rem; padding: 0 1.25rem; box-sizing: content-box; font-size: 1rem; }
+.methods-toc ul { padding-left: 1.25rem; margin: 0 0 .75rem; }
+.methods-toc a { display: inline-block; min-height: 24px; padding: .1rem 0; }
+.report .methods-toc-title { font-weight: 600; margin: 0 0 .5rem; }
+@media (min-width: 68.75rem) {
+  .methods-layout { display: grid; grid-template-columns: 15rem minmax(0, 680px); gap: 2.5rem; justify-content: center;
+    padding: 0 1.25rem; }
+  .methods-toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto;
+    margin: 0; padding: 0; }
+  .methods-layout .report-col { margin: 0; padding: 0; }
+}
+.methods-section { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 2rem; }
+.report .back-to-top { font-size: .9375rem; }
+.finding-details { border: 1px solid var(--rule); padding: .5rem 1rem; margin: 0 0 1rem; }
+.finding-details > summary, .section-collapse > summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.added-after-plan { display: inline-block; font-size: .8125rem; font-weight: 600; background: #F2F2F2; color: #1A1A1A;
+  padding: 0 .4rem; margin-left: .25rem; }
+.glossary dt { font-weight: 600; margin-top: 1rem; }
+.glossary dd { margin: .25rem 0 0; }
+.plan-questions li { margin-bottom: .5rem; }
+
+.report-footer { border-top: 1px solid var(--rule); margin-top: 4rem; padding: 2rem 0 1rem; font-size: .9375rem; }
+.report .report-footer p { margin-bottom: .75rem; }
+
+@media print {
+  .report-nav, .copy-link, .copy-cite, .expand-controls, .moved-stubs, .methods-toc { display: none !important; }
+  .report details > *, .report details::details-content { display: block !important; content-visibility: visible; }
+  .chart-narrow { display: none !important; }
+  .chart-wide { display: block !important; }
+}

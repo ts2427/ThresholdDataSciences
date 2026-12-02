@@ -67,7 +67,9 @@ def main():
 
     opts = Options()
     opts.add_argument("--headless=new")
-    opts.add_argument("--window-size=1280,900")
+    # 4.0.1: run at any width (python tools/a11y_audit.py 390); the report pages are audited at 1440 and 390
+    width = int(sys.argv[1]) if len(sys.argv) > 1 else 1280
+    opts.add_argument(f"--window-size={width},900")
     # Second safeguard after the production-only tag: Google's analytics hosts never resolve in tests.
     opts.add_argument("--host-resolver-rules=" + ", ".join(f"MAP {h} 0.0.0.0" for h in GOOGLE_HOSTS))
     driver = webdriver.Chrome(options=opts)
@@ -105,7 +107,7 @@ def main():
         httpd.shutdown()
 
     print(f"\n{'FAIL' if total else 'PASS'}: {total} violation(s) across "
-          f"{len(PAGES)} pages (axe-core, WCAG 2.0/2.1/2.2 A+AA + best-practice).")
+          f"{len(PAGES)} pages at {width} px (axe-core, WCAG 2.0/2.1/2.2 A+AA + best-practice).")
     sys.exit(1 if total else 0)
 
 

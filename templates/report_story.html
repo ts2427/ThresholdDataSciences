@@ -1,0 +1,74 @@
+{% extends "report.html" %}
+{% block report_body %}
+<div class="report-col report-story" data-moved="{{ redirect_json }}">
+  {{ moved_stubs | safe }}
+
+  <section class="summary" aria-labelledby="summary-h">
+    <h2 id="summary-h" class="visually-hidden">Summary</h2>
+    <p class="report-summary">{{ s.summary }}</p>
+  </section>
+
+  <section class="asks" aria-labelledby="asks-h">
+    <h2 id="asks-h">What this report asks</h2>
+    <p class="asks-question">{{ s.asks.question }}</p>
+    <ol class="asks-list">
+      {% for q, ns in s.asks["items"] %}
+      <li>{{ q }} {% for n in ns %}<a href="#finding-{{ n }}">Finding {{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="tiles-wrap" aria-labelledby="tiles-h">
+    <h2 id="tiles-h" class="visually-hidden">Headline figures</h2>
+    <ul class="tiles">
+      {% for t in s.tiles %}
+      <li class="tile">
+        <h3 class="tile-heading">{{ t.heading }}</h3>
+        <p class="tile-figure">{{ t.figure }}</p>
+        <p class="tile-label">{{ t.label }}
+          <a class="tile-def" href="{{ r.pages.methods }}#{{ t.definition }}"><span aria-hidden="true">?</span><span class="visually-hidden">Definition: {{ t.heading }}</span></a></p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <aside class="caveat" aria-label="Essential caveat">
+    <svg class="caveat-icon" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="5" width="2" height="7" fill="currentColor"/><rect x="9" y="13.5" width="2" height="2" fill="currentColor"/></svg>
+    <p>{{ s.caveat }} <a href="{{ r.pages.methods }}#limitations">Limitations →</a></p>
+  </aside>
+
+  <section class="how-made" aria-labelledby="how-made-h">
+    <h2 id="how-made-h">How this was made</h2>
+    <p>{{ s.how_made }} <a href="{{ r.pages.methods }}">Data &amp; methods →</a></p>
+  </section>
+
+  {% for f in s.findings %}
+  <article id="finding-{{ f.n }}" aria-labelledby="f{{ f.n }}-h" class="finding">
+    <p class="finding-label">Finding {{ f.n }}
+      <a class="copy-link" href="#finding-{{ f.n }}" data-copy="{{ r.base_url }}{{ r.pages.story }}#finding-{{ f.n }}"
+         aria-label="Copy link to finding {{ f.n }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></p>
+    <h2 id="f{{ f.n }}-h">{{ f.headline }}</h2>
+    <p class="confidence">Confidence: <strong>{{ f.confidence }}</strong>
+      <span aria-hidden="true" class="meter">{{ meters[f.confidence] }}</span>
+      · {{ f.basis }} · <a href="{{ r.pages.methods }}#confidence">What this means</a></p>
+    {% if f.lead %}<p class="finding-lead">{{ f.lead }}</p>{% endif %}
+    {% if f.get("items") %}<ul class="finding-items">{% for it in f.get("items") %}<li>{{ it }}</li>{% endfor %}</ul>{% endif %}
+    {% if f.chart %}{{ charts[f.chart] | safe }}{% endif %}
+    <p class="mechanism"><strong>Likely mechanism (published research):</strong> {{ f.mechanism }}</p>
+    {% if f.watch_out %}<p class="watch-out"><strong>Watch out:</strong> {{ f.watch_out }}</p>{% endif %}
+    <p class="details-link"><a href="{{ r.pages.methods }}#finding-{{ f.n }}-details">Details: full results and checks →</a></p>
+  </article>
+  {% endfor %}
+
+  <section class="cite-box" id="cite" aria-labelledby="cite-h">
+    <h2 id="cite-h">Download and cite</h2>
+    {% include "_report_cite.html" %}
+  </section>
+
+  <section class="related" aria-labelledby="related-h">
+    <h2 id="related-h" class="visually-hidden">Related work and contact</h2>
+    <p>Related work: <a href="{{ r.pages.methods }}#related-work">studies of outages, power and recovery →</a></p>
+    <p>Questions, corrections or media: <a href="/contact/">contact page</a>.</p>
+  </section>
+</div>
+{% endblock %}

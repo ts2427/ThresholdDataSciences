@@ -18,7 +18,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "tabs.py", "site.yaml", "templates", "static", "content", "demos/results/osha_audit.json"]
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site.yaml", "templates", "static", "content", "demos/results/osha_audit.json"]
 CONCEPT_DOI = "10.5281/zenodo.24477809"
 
 
@@ -56,10 +56,15 @@ def built(tmp_path_factory):
 def test_version_doi_from_site_yaml(tmp_path_factory):
     """Round 2 (2026-11-28): the version DOI is set only in site.yaml after Zenodo mints it. Unset, the page cites the
     concept DOI with the version; set, the page, the How to cite box and the JSON-LD show it."""
-    _, d, html = build_site(tmp_path_factory, TEST_VERSION_DOI)
+    work_dir, d, html = build_site(tmp_path_factory, TEST_VERSION_DOI)
     assert TEST_VERSION_DOI in {i["value"] for i in d["identifier"]}
     assert f"https://doi.org/{TEST_VERSION_DOI}" in d["sameAs"]
-    assert f'Its own DOI is <a href="https://doi.org/{TEST_VERSION_DOI}">' in html
+    # 4.0.1: the sentence is in the Methods page's Reproduce paragraph; when the DOI belongs to an earlier version than
+    # the page's data version (site.yaml: hurricane_version_doi_version), it names that version
+    methods = (work_dir / "dist" / "analysis" / "when-the-network-goes-dark" / "methods" / "index.html").read_text(
+        encoding="utf-8")
+    assert re.search(r"(Its|Version [\d.]+'s) own DOI is <a href=\"https://doi.org/" + re.escape(TEST_VERSION_DOI),
+                     methods)
     assert "@@VERSIONDOI@@" not in html
 
 
