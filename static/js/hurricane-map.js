@@ -160,7 +160,7 @@
       stormSel.textContent = "";
       data.storms.forEach(function (s) {
         var o = document.createElement("option");
-        o.value = s.key; o.textContent = s.name + " (" + s.period + ", " + s.reports[0].date.slice(0, 4) + ")";
+        o.value = s.key; o.textContent = s.name + " (" + s.reports[0].date.slice(0, 4) + ")";  // 4.0.1: no period code (Tim)
         stormSel.appendChild(o);
       });
       [stormSel, slider, play].forEach(function (e) { e.disabled = false; });

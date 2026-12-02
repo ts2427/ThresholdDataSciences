@@ -335,11 +335,11 @@
    "short": "Towers stand; they go quiet",
    "headline": "Most cell sites reported out had lost power or their network link, not their tower.",
    "confidence": "High",
-   "basis": "17 of 17 storms with cause data · holds in 4 of 4 checks",
+   "basis": "power or backhaul is most of the outages, by storm with cause data (17 of 17) · 4 of 4 checks",
    "chart": "causes",
    "chart_title": "Share of cell sites out by cause the provider reported, 17 storms with cause data, 2019–2026, % of site outages (site-reports pooled)",
    "lead": "Power accounted for 58.0% of reported site outages, transport (backhaul) for 30.1% and damage to the site for 6.4%; 5.9% were unattributed (no cause given), and 0.4% were over-attributed (more causes than sites, shown apart and never netted).",
-   "mechanism": "Most cell sites have batteries that \"can power the cell sites for four to eight hours\", and the use of fixed generators \"varies by company and by site\" (FCC, 2025a); after Hurricane Michael, \"aerial fiber was most susceptible to damage during the hurricane\" (FCC, 2019).",
+   "mechanism": "Most cell sites have batteries that \"can power the cell sites for four to eight hours\", and the use of fixed generators \"varies by company and by site\" (FCC, 2025a); after Hurricane Michael, the FCC's report, citing one provider's comments, says \"aerial fiber was most susceptible to damage during the hurricane\" (FCC, 2019).",
    "watch_out": "Causes are the providers' own codes; without Delta and Zeta, damage falls from 6.4% to 4.2%.",
    "details": "finding-1-details"
   },
@@ -348,11 +348,11 @@
    "short": "The strongest winds do the damage",
    "headline": "Inside a storm's hurricane-force winds, about a third of sites were out at peak; outside its storm-force winds, under 1%.",
    "confidence": "High",
-   "basis": "22 of 22 fits with one storm left out · holds in 4 of 4 checks",
+   "basis": "holds with any one storm left out (22 of 22) · 4 of 4 checks",
    "chart": "zones",
    "chart_title": "Peak share of cell sites out by wind zone, 22 storms, 2017–2026, % of sites served, with 95% intervals",
    "lead": "At their peak report, 32.4% of sites served were out inside the 64-knot radius (26.6% to 38.8%), 16.2% between 50 and 64 knots, 5.3% between 34 and 50 knots, and 0.7% outside the 34-knot radius (0.5% to 1.5%).",
-   "mechanism": "After Hurricane Michael the FCC found that \"aerial fiber was most susceptible to damage during the hurricane (e.g., wind damage, trees on wires)\" (FCC, 2019); after Katrina, \"the duration of power outages far outlasted most generator fuel reserves\" (FCC, 2007). Wind is not the only hazard: Helene \"drove more than 400 miles inland\" (Andrews, 2026).",
+   "mechanism": "After Hurricane Michael the FCC's report, citing one provider's comments, says \"aerial fiber was most susceptible to damage during the hurricane (e.g., wind damage, trees on wires)\" (FCC, 2019); after Katrina, \"the duration of power outages far outlasted most generator fuel reserves\" (FCC, 2007). Wind is not the only hazard: Helene \"drove more than 400 miles inland\" (Andrews, 2026).",
    "watch_out": "The wind radius is a storm's maximum extent in each quadrant, not a wind measured in each county; the outside share stays between 0.7% and 0.9% across the checks.",
    "details": "finding-2-details"
   },
@@ -361,7 +361,7 @@
    "short": "A fast start and a long tail",
    "headline": "Half of outages cleared in a median of 2 days; the reports often ended before nine in ten were back.",
    "confidence": "High",
-   "basis": "19 of 20 storms reached half · holds in 6 of 6 checks",
+   "basis": "half back within the reports, by storm (19 of 20) · 6 of 6 checks",
    "chart": "recovery",
    "chart_title": "Share of peak cell sites out that were back, by day since each storm's peak, 20 storms, 2017–2026, %",
    "lead": "The median time for half of a storm's peak outages to clear was 2 days (95% interval 1.98 to 3.0, 20 storms). Only 6 to 11 of 20 storms reached nine in ten back before the reports ended, and in all 22 storms the FCC's last public report still showed sites out, 1,887 in total.",
@@ -374,11 +374,11 @@
    "short": "Power and cell outages move together",
    "headline": "Cell outages rose and fell with power outages; where the order could be told, cell outages cleared first more often.",
    "confidence": "Moderate",
-   "basis": "15 of 16 storms with a determined order · holds in 4 of 5 checks",
+   "basis": "cell outages cleared first at least as often, by storm (15 of 16) · 4 of 5 checks",
    "chart": "timing",
    "chart_title": "Which fell below 5% first, cell outages or power outages, 509 storm-counties in 19 storms, 2017–2026, storm-counties",
    "lead": "Cell outages fell below 5% of sites first in 168 storm-counties and power outages below 5% of customers first in 72; both fell in the same report in 124, and the order could not be determined in 145. The two are measured on different scales (sites, electricity meters), so this is not the order in which people got service back.",
-   "mechanism": "Providers deploy generators, which are \"easier to pre-deploy and activate\" (FCC, 2019), and cells on wheels. No published evidence was found that utilities systematically put cell sites at the front of the restoration queue.",
+   "mechanism": "Generators are \"easier to pre-deploy and activate\", the FCC's report says, citing one provider's filing (FCC, 2019); providers also deploy cells on wheels. No published evidence was found that utilities systematically put cell sites at the front of the restoration queue.",
    "watch_out": "If all 145 undetermined storm-counties were power-first, power-first would lead, 217 to 168.",
    "details": "finding-4-details"
   },
@@ -1898,7 +1898,7 @@
    "source": "results.json:chapter_7.by_wind_zone.outside 34 kt.value",
    "op": "bound_above"
   },
-  "basis_storms with cause data_17_17": {
+  "basis_17_17": {
    "display": "17",
    "value": 17,
    "source": "story.py: count over per-storm results (see confidence)",
@@ -1922,7 +1922,7 @@
    "source": "story.py: count over sensitivity displays (see confidence)",
    "op": "count"
   },
-  "basis_fits with one storm left out_22_22": {
+  "basis_22_22": {
    "display": "22",
    "value": 22,
    "source": "story.py: count over per-storm results (see confidence)",
@@ -1934,7 +1934,7 @@
    "source": "story.py: count over per-storm results (see confidence)",
    "op": "count"
   },
-  "basis_storms reached half_20_19": {
+  "basis_20_19": {
    "display": "19",
    "value": 19,
    "source": "story.py: count over per-storm results (see confidence)",
@@ -1958,7 +1958,7 @@
    "source": "story.py: count over sensitivity displays (see confidence)",
    "op": "count"
   },
-  "basis_storms with a determined order_16_15": {
+  "basis_16_15": {
    "display": "15",
    "value": 15,
    "source": "story.py: count over per-storm results (see confidence)",

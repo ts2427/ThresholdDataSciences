@@ -442,8 +442,13 @@ def explore_body(p: dict, grid_svg: str, state_tables: str, peaks_table: str) ->
                 'lightest to darkest, 0%, under 5%, 5–15%, 15–30%, 30–50% and 50% or more of sites out. '
                 'Data: <a href="/static/data/hurricane-dirs-county-day.csv">county-report panel (CSV)</a>.'
                 '</figcaption></figure></noscript>')
+    # 4.0.1 review (Tim): one "How to read this map" line, and the long explanation, moved whole, in a collapsed section
     m = re.search(r"</h2>", map_block)
-    map_block = map_block[:m.end()] + how + map_block[m.end():]
+    i = map_block.index('<div class="storm-map"')
+    more = map_block[m.end():i].strip()
+    map_block = (map_block[:m.end()] + how
+                 + f'<details class="map-more"><summary>More about this map</summary>{more}</details>'
+                 + map_block[i:])
     map_block = map_block.replace('<script src="/static/js/hurricane-map.js" defer></script>',
                                   '<script src="/static/js/hurricane-map.js" defer></script>\n' + noscript)
     lookup = p["look-up-a-county"].replace(

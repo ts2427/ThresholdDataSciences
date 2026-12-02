@@ -158,3 +158,24 @@ def test_targets_are_at_least_24_px(base, js_on, key):
         });
         return out;""")
     assert small == [], small[:8]
+
+
+@pytest.mark.parametrize("width", [320, 390, 600])
+def test_report_nav_stays_on_one_row(base, width):
+    """4.0.1 review (Tim): at 600 px and below the three links stay on one row (the nav may scroll, the page may not),
+    and each stays at least 24 px."""
+    d = make_driver(True, width)
+    try:
+        d.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {"width": width, "height": 800, "deviceScaleFactor": 1,
+                                                                   "mobile": True})
+        d.get(f"{base}{report.PAGES['story']}")
+        tops, sizes = d.execute_script("""
+            var a = document.querySelectorAll('.report-nav a');
+            return [Array.prototype.map.call(a, function (e) { return Math.round(e.getBoundingClientRect().top); }),
+                    Array.prototype.map.call(a, function (e) { var r = e.getBoundingClientRect();
+                      return [r.width, r.height]; })];""")
+        assert len(set(tops)) == 1, (width, tops)
+        assert all(w >= 24 and h >= 24 for w, h in sizes), sizes
+        assert d.execute_script("return document.documentElement.scrollWidth") <= width
+    finally:
+        d.quit()

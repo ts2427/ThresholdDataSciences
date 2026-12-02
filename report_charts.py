@@ -204,7 +204,7 @@ def causes(rows: list, width: int = W) -> tuple:
             c.text(width, y, pct(vals[k]), 13, "end")
         c.text(0, 56 + 4 * 24 + 8, f"Over-attributed: {pct(over)}, shown apart", 12, fill=MUTED)
         return c, desc
-    c = Chart("causes", 172)
+    c = Chart("causes", 236)
     x0, width, y = 0, W, 20
     total = sum(vals[k] for k, _, _ in order)
     x = x0
@@ -220,12 +220,15 @@ def causes(rows: list, width: int = W) -> tuple:
     for mid, xs, w, label, v, colour in big:
         c.text(xs + 4, y + 66, label, 14, "start", 600)
         c.text(xs + 4, y + 86, pct(v), 14)
-    for i, (mid, xs, w, label, v, colour) in enumerate(small):  # one line each at the right, keyed by colour
-        ly = y + 66 + 22 * i
-        c.line(mid, y + 40, mid, y + 47, INK, 1)
-        c.text(W - 22, ly, f"{label} {pct(v)}", 14, "end", 600)
-        c.rect(W - 14, ly - 12, 13, 13, colour)
-    c.text(0, y + 138, f"Over-attributed (more causes given than sites out): {pct(over)}, shown apart and never "
+    # small segments: an elbow leader from each one's middle down to its own row, then left to its label; rows sit
+    # below the large labels, and no leader crosses any text (Tim, 2026-12-01)
+    elbow = min(m[1] for m in small) - 50 if small else W
+    for i, (mid, xs, w, label, v, colour) in enumerate(small):
+        ly = y + 122 + 28 * i
+        c.line(mid, y + 40, mid, ly - 5, INK, 1)
+        c.line(mid, ly - 5, elbow, ly - 5, INK, 1)
+        c.text(elbow - 6, ly, f"{label} {pct(v)}", 14, "end", 600)
+    c.text(0, y + 122 + 28 * len(small) + 20, f"Over-attributed (more causes given than sites out): {pct(over)}, shown apart and never "
                        "netted.", 13, fill=MUTED)
     return c, desc
 
@@ -353,6 +356,24 @@ def peaks(rows: list, most_sites_storm: str, width: int = W) -> tuple:
     return c, desc
 
 
+def peaks_share(rows: list, most_sites_storm: str) -> "Chart":
+    """Finding 5's share image: the same bars in two columns of 11, so the labels stay legible at 1200 x 630."""
+    rows = sorted(rows, key=lambda r: -float(r["peak_pct_out"]))
+    half = (len(rows) + 1) // 2
+    row_h, col_w = 17, W // 2
+    c = Chart("peaks-share", 10 + row_h * half)
+    vmax = max(float(r["peak_pct_out"]) for r in rows)
+    for i, r in enumerate(rows):
+        x0, y = (i // half) * col_w, 4 + (i % half) * row_h
+        hl = r["storm"] == most_sites_storm
+        v = float(r["peak_pct_out"])
+        c.text(x0 + 118, y + 11, f"{r['storm']} {r['year']}", 11, "end", weight=600 if hl else 400)
+        w = max(1.0, (col_w - 170) * v / vmax)
+        c.rect(x0 + 124, y + 3, w, 10, BLUE if hl else tint(BLUE), None if hl else BLUE)
+        c.text(x0 + 128 + w, y + 11, pct(v), 11, weight=600 if hl else 400)
+    return c
+
+
 NARROW = 340
 
 
@@ -372,7 +393,8 @@ def build_all(data_dir: Path, story: dict) -> dict:
 
 # ----------------------------------------------------------------------------------------------- share images ----
 
-def share_card(path: Path, eyebrow: str, headline: str, chart_png: Path = None, footer: str = "") -> None:
+def share_card(path: Path, eyebrow: str, headline: str, chart_png: Path = None, footer: str = "",
+               body: str = "") -> None:
     """1200 x 630: the headline, the chart (if any), the source and the DOI."""
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (1200, 630), PAPER)
@@ -393,6 +415,19 @@ def share_card(path: Path, eyebrow: str, headline: str, chart_png: Path = None, 
     for ln in lines[:4]:
         d.text((m, y), ln, font=font, fill=INK, anchor="ls")
         y += 50
+    if body:
+        bfont = _font(400, 30)
+        line = ""
+        y += 20
+        for word in body.split():
+            trial = f"{line} {word}".strip()
+            if d.textlength(trial, font=bfont) <= 1200 - 2 * m or not line:
+                line = trial
+            else:
+                d.text((m, y), line, font=bfont, fill=INK, anchor="ls")
+                y += 42
+                line = word
+        d.text((m, y), line, font=bfont, fill=INK, anchor="ls")
     if chart_png and chart_png.exists():
         ch = Image.open(chart_png).convert("RGB")
         box_w, box_h = 1200 - 2 * m, 560 - y - 10

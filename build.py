@@ -383,9 +383,15 @@ def render_report(piece, deferred):
                   canonical=pages["story"], url=url, image=img, target=f"{pages['story']}#finding-{f['n']}",
                   image_alt=f"Finding {f['n']}: {f['headline']}"))
         png = DIST / "static" / "img" / "report" / f"hurricane-story-{f['chart']}.png" if f.get("chart") else None
-        deferred.append(lambda f=f, png=png, img=img: report_charts.share_card(
+        if f.get("chart") == "peaks":  # 22 bars: a two-column version keeps the labels legible on the card
+            png = DIST / "static" / "img" / "report" / "hurricane-story-peaks-share.png"
+            most = re.search(r"\b([A-Z][a-z]+) had the most sites out", f["lead"]).group(1)
+            deferred.append(lambda png=png, most=most: report_charts.peaks_share(
+                report_charts.load(data_dir, "peaks"), most).png(png))
+        body = "" if f.get("chart") else f"Confidence: {f['confidence']} · {f['basis']}."
+        deferred.append(lambda f=f, png=png, img=img, body=body: report_charts.share_card(
             DIST / img.lstrip("/"), f"WHEN THE NETWORK GOES DARK · FINDING {f['n']}", f["headline"], png,
-            f"Source: FCC DIRS, with processing by Timothy D. Spivey · doi:{cite_doi}"))
+            f"Source: FCC DIRS, with processing by Timothy D. Spivey · doi:{cite_doi}", body))
     for key, title in (("explore", "Explore the data: storm map, county lookup, peak by storm"),
                        ("methods", "Data & methods: how the reports were compiled and checked")):
         deferred.append(lambda key=key, title=title: report_charts.share_card(
