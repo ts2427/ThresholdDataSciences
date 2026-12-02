@@ -43,7 +43,7 @@ author:
 # included in the JSON-LD Organization schema.
 # "When the Network Goes Dark": the data release's version DOI, set only after Zenodo mints it at the release
 # (docs/update_procedure.md in the data repository). Empty: the page cites the concept DOI with the version number.
-hurricane_version_doi: ""
+hurricane_version_doi: "10.5281/zenodo.24734060"
 
 contact_email: "timothy@thresholddatasciences.com"
 

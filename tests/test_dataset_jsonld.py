@@ -33,8 +33,10 @@ def build_site(tmp_path_factory, version_doi=None):
         (shutil.copytree if src.is_dir() else shutil.copy2)(src, dst)
     if version_doi:
         y = (work / "site.yaml").read_text(encoding="utf-8")
-        (work / "site.yaml").write_text(y.replace('hurricane_version_doi: ""', f'hurricane_version_doi: "{version_doi}"'),
-                                        encoding="utf-8")
+        # whatever site.yaml holds (empty, or the real DOI once set), the copy gets the stand-in (2026-12-01)
+        y2 = re.sub(r'^hurricane_version_doi: "[^"]*"', f'hurricane_version_doi: "{version_doi}"', y, count=1, flags=re.M)
+        assert y2 != y or version_doi in y, "site.yaml has no hurricane_version_doi line"
+        (work / "site.yaml").write_text(y2, encoding="utf-8")
     subprocess.run([BUILD_PYTHON, "build.py"], cwd=work, check=True, capture_output=True)
     html = (work / "dist" / "analysis" / "when-the-network-goes-dark" / "index.html").read_text(encoding="utf-8")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):

@@ -2,7 +2,7 @@
 draft: false
 title: "When the Network Goes Dark"
 date: "2026-11-22"
-updated: "2026-11-29"
+updated: "2026-11-28"
 summary: "FCC reports on cell sites out in 22 Gulf hurricanes, 2017–2026: half back within 2 days of the peak. Sites out are not people without service."
 cite_inline: true
 toc: true
@@ -1064,11 +1064,11 @@ The full decision log, with who proposed and who decided each step, is in the da
 
 ## Storm coverage and known gaps {#storm-coverage-and-known-gaps}
 
-The FCC's listing and the stored files give 52 events. Of these, 22 are in this dataset; 14 are other hazards, out of scope here; 10 are pending: their FCC pages or reports have not been read; 4 are candidate modules; 2 cannot be obtained.
+The FCC's listing and the stored files give 52 events. Of these, 22 are in this dataset; 20 are other hazards, out of scope here; 5 are pending: their FCC pages or reports have not been read; 4 are candidate modules; 1 cannot be obtained.
 
 - **Candidate modules:** Hurricane Maria (2017), Tropical Storm Isaias (2020), Tropical Storm Laura - Puerto Rico, USVI Impact (2020) and Hurricane Fiona (2022). Each would be added beside the existing files, so no published value would change.
-- **Pending:** Hurricane Matthew (2016), Hurricane Lane (2018), Tropical Storm Henri (2021), Hurricane Lee (2023), Tropical Storm Hilary (2023), Tropical Storm Ernesto (2024), Hurricane Lowell (2026), Super Typhoon Bavi (2026), Super Typhoon Sinlaku (2026) and Hurricane Sandy (2012).
-- **Cannot be obtained:** Super Typhoon Mawar (2023): public reports stopped at the Guam governor's request; Hurricane Katrina (2005): before DIRS existed: FCC 24-5 (para. 6) says DIRS was established in 2007 "in response to Hurricane Katrina"; the listing's entry is the Katrina Panel.
+- **Pending:** Hurricane Matthew (2016), Tropical Storm Henri (2021), Hurricane Lee (2023), Tropical Storm Ernesto (2024) and Hurricane Sandy (2012).
+- **Cannot be obtained:** Hurricane Katrina (2005): before DIRS existed: FCC 24-5 (para. 6) says DIRS was established in 2007 "in response to Hurricane Katrina"; the listing's entry is the Katrina Panel.
 
 The gap audit records, for each of 9 gaps, what was searched, what was found and not found, and what has not been searched yet: Site-level backup power and backhaul, The battery-to-outage transition, How social vulnerability is measured, Hazard beyond the wind radii, After DIRS is deactivated, Coverage of other storms, California's backup-power mandate, Delta and Zeta cause coding and External review.
 
