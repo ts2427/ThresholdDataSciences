@@ -1,0 +1,2801 @@
+1	"Same report" means within one report interval, not at the same moment.
+1	"Still out in the FCC's last report" counts sites at the moment the public reporting stopped; it does not say how long they stayed out afterwards.
+2	#
+2	% out
+1	(2003).
+1	(2007).
+2	(2009).
+1	(2011).
+1	(2013).
+1	(2014).
+1	(2017).
+1	(2017–2026).
+1	(2018) studied power restoration timelines and vulnerability in Florida after Irma.
+3	(2018).
+1	(2018). 2017 Atlantic hurricane season impact on communications: Report and recommendations (DOC-353805A1). https://docs.fcc.gov/public/attachments/DOC-353805A1.pdf
+3	(2019).
+4	(2021).
+3	(2022).
+1	(2022, April 1).
+1	(2022–2026).
+3	(2023).
+1	(2023). 2022 cartographic boundary file, counties, 1:500,000 (Isaias map) [Data set]. https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_us_county_500k.zip
+5	(2024).
+2	(2025).
+1	(2025a, January 16).
+1	(2025b).
+1	(2026) dataset is used only as a check and is not redistributed.
+1	(2026) extracted Helene from the same reports independently: their peak (4,562 sites out, 28 September 2024) and the sites in the reporting area (37,717, 12.1% out) match ours exactly.
+1	(2026) find power dominant when pooled but transport ahead of power in mountainous North Carolina (52.2% against 47.3%, an ordering they report is not robust to how unattributed outages are allocated) and in Tennessee (69.9%), where "fibre follows a small number of valley routes".
+1	(2026), who use 23 days of cause data from 24 reports where this page uses 24, this page's Helene shares are damage 1.1%, power 63.1% and transport 35.8%, against their 1.1%, 63.2% and 35.7%.
+12	(2026).
+1	(2026, April 29).
+2	(2026, July 7).
+1	(CSV) .
+1	(n.d.). grid-to-lifeline-site: Interactive companion site, cross-infrastructure dependency and resilience across nine Florida hurricanes [Source code].
+1	-1
+1	-11.1
+1	-11.5
+1	-24.1
+1	-9.6
+27	0
+6	0 of 1
+13	0 of 11
+3	0 of 12
+6	0 of 13
+4	0 of 15
+5	0 of 15 (0%)
+7	0 of 16
+17	0 of 2
+1	0 of 20 (0%)
+5	0 of 22
+5	0 of 22 (0%)
+3	0 of 24
+3	0 of 24 (0%)
+6	0 of 27 (0%)
+12	0 of 3
+6	0 of 3 (0%)
+3	0 of 31 (0%)
+5	0 of 4
+3	0 of 43 (0%)
+19	0 of 5
+10	0 of 6
+4	0 of 6 (0%)
+6	0 of 7
+5	0 of 7 (0%)
+1	0 of 8
+1	0-50 km
+153	0.0
+1	0.013 to 0.617
+2	0.08
+16	0.1
+14	0.2
+10	0.3
+1	0.33 (0.06 to 0.54)
+1	0.36
+1	0.39 (0.20 to 0.55)
+7	0.4
+1	0.40 (0.26 to 0.52)
+1	0.41 (0.30 to 0.51)
+1	0.44 (0.21 to 0.62)
+1	0.46 (−0.16 to 0.86)
+2	0.48
+1	0.48 (0.28 to 0.64)
+9	0.5
+1	0.5%
+1	0.55 (0.42 to 0.65)
+1	0.58
+1	0.58 (0.45 to 0.69)
+4	0.59
+1	0.59 (0.50 to 0.66)
+16	0.6
+1	0.61
+1	0.619 to 0.789
+1	0.63 (0.52 to 0.94)
+1	0.65 (0.38 to 1.12)
+1	0.65 (0.46 to 0.77)
+1	0.66 (0.52 to 0.76)
+1	0.66 (0.58 to 0.73)
+2	0.67
+1	0.67 (0.54 to 0.76)
+1	0.68 (0.52 to 0.77)
+1	0.69 (0.62 to 0.75)
+11	0.7
+1	0.70 (0.59 to 0.79)
+2	0.76
+1	0.76 (0.60 to 0.84)
+1	0.790 to 0.902
+3	0.8
+1	0.87 (0.81 to 0.91)
+20	0.9
+1	0.9%
+1	0.903 to 1.000
+2	0.91
+2	0.95
+2	0.96
+1	0.99 to 1.28 (points)
+1	01001
+1	01003
+1	01005
+1	01011
+1	01013
+1	01021
+1	01023
+1	01025
+1	01031
+1	01035
+1	01039
+1	01041
+1	01045
+1	01047
+1	01051
+1	01053
+1	01061
+1	01063
+1	01065
+1	01067
+1	01069
+1	01081
+1	01085
+1	01087
+1	01091
+1	01097
+1	01099
+1	01101
+1	01105
+1	01109
+1	01113
+1	01119
+1	01123
+1	01129
+1	01131
+1	0h
+42	1
+1	1 (0 to 3)
+1	1 (100.0%)
+1	1 of 15
+1	1 of 31 (3%)
+1	1 of 4
+3	1 of 5
+2	1 of 6
+2	1 of 6 (17%)
+1	1 of 7 (14%)
+1	1 of 8
+1	1,102
+1	1,117
+1	1,172
+1	1,173
+1	1,199,087
+1	1,273,354
+2	1,278
+1	1,278 (844 to 1,769)
+2	1,335
+1	1,335 (207 to 3,273)
+2	1,357
+1	1,357 (837 to 2,043)
+2	1,396
+2	1,424
+1	1,428
+2	1,552
+1	1,552 (913 to 2,316)
+2	1,555
+1	1,555 (936 to 2,340)
+1	1,589
+1	1,644
+2	1,824
+1	1,824 (1,115 to 2,622)
+2	1,953
+1	1,953 (1,072 to 3,089)
+1	1,990
+1	1.
+49	1.0
+2	1.03
+1	1.07 (0.80 to 1.43)
+2	1.08
+13	1.1
+1	1.1%
+2	1.11
+1	1.12 (0.89 to 1.41)
+2	1.14
+1	1.16 (0.91 to 1.47)
+2	1.17
+1	1.19 (0.94 to 1.51)
+8	1.2
+1	1.21 (0.88 to 1.66)
+1	1.21 (0.95 to 1.53)
+1	1.22 (0.97 to 1.55)
+1	1.23 (0.97 to 1.57)
+6	1.3
+1	1.31 (1.02 to 1.68)
+1	1.35 (1.08 to 1.68)
+2	1.36
+13	1.4
+1	1.4%
+2	1.43
+1	1.44 (0.97 to 2.14)
+2	1.48
+10	1.5
+4	1.59
+11	1.6
+1	1.6%
+1	1.6% is the Sep 4 report's printed figure.
+2	1.67
+1	1.68 (0.91 to 3.10)
+18	1.7
+2	1.71
+2	1.72
+1	1.74
+2	1.76
+13	1.8
+2	1.82
+9	1.9
+2	1.91
+2	1.95
+2	1.96
+24	10
+1	10 of 22
+1	10 of 22 (45%)
+1	10 of 30
+1	10 to 11 providers: 0.98 (0.69 to 1.39); 12 or more providers: 0.65 (0.45 to 0.95)
+1	10.
+11	10.0
+2	10.08
+1	10.1
+2	10.14
+2	10.15
+3	10.2
+6	10.3
+2	10.36
+1	10.4
+2	10.43
+1	10.5
+1	10.5%
+4	10.59
+2	10.6
+6	10.7
+1	10.7%
+3	10.8
+6	10.9
+2	100
+1	100-200 km
+2	100.0%
+2	101
+1	101 (78.9%)
+1	102
+1	102 (65 to 140)
+4	103
+1	103 (100.0%)
+1	103 (52 to 183)
+1	105
+1	109
+14	11
+1	11 of 13
+1	11 of 44
+1	11 of 73
+1	11,162
+1	11,450
+1	11,923
+1	11.
+13	11.0
+1	11.0%
+2	11.08
+2	11.14
+2	11.15
+2	11.2
+2	11.36
+1	11.4
+2	11.43
+2	11.5
+1	11.5%
+4	11.59
+1	11.6
+2	11.8
+2	110
+1	112 (39.9%)
+1	113
+2	114
+4	115
+1	116 (31.8%)
+2	118
+2	119
+1	119 (78 to 171)
+21	12
+1	12 of 15
+1	12,051
+1	12.
+8	12.0
+1	12.0%
+2	12.08
+6	12.1
+1	12.1 (0.9 to 28.7)
+1	12.2
+5	12.3
+2	12.36
+2	12.4
+2	12.43
+2	12.5
+4	12.59
+1	12.6
+1	12.7
+3	12.8
+2	12.9
+2	120
+1	12001
+1	12003
+1	12005
+1	12007
+1	12013
+1	12017
+1	12019
+1	12023
+1	12029
+1	12031
+1	12033
+1	12037
+1	12039
+1	12041
+1	12045
+1	12047
+1	12059
+1	12063
+1	12065
+1	12067
+1	12069
+1	12073
+1	12075
+1	12077
+1	12079
+1	12083
+1	12089
+1	12091
+1	12107
+1	12109
+1	12113
+1	12119
+1	12121
+1	12123
+1	12125
+1	12127
+1	12129
+1	12131
+1	12133
+1	124
+1	126
+1	127
+3	128
+1	128 (25 to 311)
+1	12h
+11	13
+3	13 of 13
+1	13 of 15
+1	13 of 31 (42%)
+2	13,145
+2	13,465
+8	13.0
+2	13.08
+1	13.1
+1	13.1%
+1	13.2%
+2	13.3
+2	13.36
+1	13.4%
+2	13.43
+2	13.59
+1	13.7
+2	13.8
+3	13.9
+3	130
+1	13001
+1	13003
+1	13005
+1	13007
+1	13017
+1	13019
+1	13021
+1	13023
+1	13025
+1	13027
+1	13029
+1	13031
+1	13037
+1	13039
+1	13043
+1	13049
+1	13053
+1	13061
+1	13065
+1	13069
+1	13071
+1	13075
+1	13079
+1	13081
+1	13087
+1	13091
+1	13093
+1	13095
+1	13099
+1	13101
+1	13107
+1	13109
+1	13127
+1	13131
+1	13145
+1	13153
+1	13155
+1	13161
+1	13165
+1	13167
+1	13173
+1	13175
+1	13177
+1	13179
+1	13183
+1	13185
+1	13191
+1	13193
+1	13197
+1	132
+1	13201
+1	13205
+1	13209
+1	13215
+1	13225
+1	13229
+1	13235
+1	13239
+1	13243
+1	13249
+1	13251
+1	13253
+1	13259
+1	13261
+1	13263
+1	13267
+1	13269
+1	13271
+1	13273
+1	13275
+1	13277
+1	13279
+1	13283
+1	13287
+1	13289
+1	13293
+1	13299
+1	13305
+1	13307
+1	13309
+1	13315
+1	13319
+1	13321
+2	135
+1	135,980
+11	14
+1	14% / 68% / 90%
+2	14,188
+1	14,502
+9	14.0
+1	14.1% (6.8% to 19.7%)
+1	14.2
+2	14.3
+2	14.36
+1	14.4
+1	14.4%
+2	14.43
+1	14.5
+2	14.59
+2	14.6
+1	14.8
+1	140
+2	143
+1	145
+12	15
+1	15 of 15
+2	15 of 15 (100%)
+1	15 of 20
+1	15 of 75
+1	15,073
+1	15,877
+1	15,878
+6	15.0
+1	15.1
+1	15.3
+2	15.36
+1	15.4
+2	15.43
+6	15.5
+1	15.5 (Isaias)
+1	15.5%
+2	15.59
+1	15.6
+1	15.7
+1	15.8
+2	15.9
+1	150000
+2	151
+1	156
+1	156,147
+2	157
+1	157 (98 to 227)
+1	158 (10.2%)
+8	16
+5	16.0
+3	16.2
+2	16.36
+1	16.4
+2	16.43
+2	16.59
+1	16.6%
+2	16.7
+1	16.8
+1	16.9
+1	162
+1	168
+8	17
+1	17 of 22
+1	17 of 22 (77%)
+5	17.0
+5	17.1
+2	17.36
+1	17.5
+1	17.5%
+2	17.59
+2	17.6
+1	17.7
+1	174
+11	18
+4	18.0
+2	18.1
+2	18.36
+1	18.4
+1	18.5
+2	18.59
+1	18.6%
+7	18.8
+2	18.9
+1	181
+2	183
+2	187
+2	189
+4	19
+1	19 of 48
+4	19.0
+2	19.1
+1	19.2
+3	19.3
+2	19.36
+1	19.5
+2	19.59
+2	19.6
+1	19.8
+2	193
+5	195
+2	196
+2	198
+60	2
+1	2 (1 to 4; 1 censored)
+1	2 (Isaias)
+1	2 of 15
+1	2 of 15 (13%)
+11	2 of 2
+1	2 of 22
+1	2 of 22 (9%)
+1	2 of 24
+1	2 of 31 (6%)
+1	2 of 43 (5%)
+2	2 of 5
+1	2 of 7
+1	2 or fewer
+1	2,099 (58 to 13,145)
+3	2,382
+1	2,659
+2	2,731
+2	2,774
+1	2.
+51	2.0
+1	2.0%
+1	2.01
+4	2.03
+2	2.05
+2	2.08
+15	2.1
+4	2.14
+2	2.17
+7	2.2
+8	2.3
+2	2.36
+9	2.4
+2	2.43
+2	2.48
+8	2.5
+4	2.59
+3	2.6
+2	2.67
+7	2.7
+2	2.72
+2	2.76
+5	2.8
+2	2.82
+3	2.9
+2	2.91
+2	2.95
+9	20
+1	20 of 34
+4	20.0
+1	20.0%
+1	20.1
+2	20.36
+2	20.59
+2	20.7
+1	20.9
+4	2017
+1	2017-08-25
+1	2017-08-26 to 2017-09-05
+1	2017-08-29
+1	2017-09-02
+2	2017-09-05
+1	2017-09-06
+2	2017-09-07
+1	2017-09-09
+3	2017-09-11
+1	2017-09-11 to 2017-09-18
+1	2017-09-14
+1	2017-09-17
+1	2017-09-18
+1	2017-10-08
+2	2017-10-09
+1	2017-10-09 to 2017-10-09
+1	2017: 3 storms, 24 reports (0 excluded).
+3	2018
+1	2018-09-12
+1	2018-09-14 to 2018-09-24
+1	2018-09-15
+1	2018-09-24
+1	2018-10-09
+1	2018-10-11
+1	2018-10-11 to 2018-10-26
+1	2018-10-15
+1	2018-10-26
+1	2018: 2 storms, 27 reports (0 excluded).
+3	2019
+1	2019-07-12
+1	2019-07-14
+1	2019-07-14 to 2019-07-15
+1	2019-07-15
+1	2019-08-27
+1	2019-09-03 to 2019-09-07
+1	2019-09-06
+1	2019-09-07
+1	2019: 2 storms, 7 reports (0 excluded).
+5	2020
+1	2020-08-24
+1	2020-08-25 to 2020-09-08
+1	2020-08-28
+1	2020-09-08
+1	2020-09-14
+1	2020-09-15 to 2020-09-21
+1	2020-09-17
+1	2020-09-21
+1	2020-10-08
+1	2020-10-10
+1	2020-10-10 to 2020-10-14
+1	2020-10-14
+1	2020-10-28
+1	2020-10-29
+1	2020-10-29 to 2020-11-01
+1	2020-11-01
+1	2020: 4 storms, 31 reports (0 excluded).
+3	2021
+1	2021-08-29
+1	2021-08-30
+1	2021-08-30 to 2021-09-20
+1	2021-09-14
+1	2021-09-15
+1	2021-09-15 to 2021-09-16
+1	2021-09-16
+1	2021-09-20
+1	2021: 2 storms, 22 reports (0 excluded).
+3	2022
+1	2022-09-27
+1	2022-09-28 to 2022-10-10
+1	2022-09-29
+1	2022-09-29 (day 1.6)
+1	2022-10-10
+1	2022-11-09
+1	2022-11-10 (day 1.7)
+1	2022-11-10 to 2022-11-11
+2	2022-11-11
+1	2022: 2 storms, 15 reports (0 excluded).
+2	2023
+1	2023-08-29
+1	2023-08-30 to 2023-09-04
+1	2023-08-31
+1	2023-08-31 (day 1.7)
+1	2023-09-04
+1	2023: 1 storm, 6 reports (0 excluded).
+6	2024
+1	2024-07-08
+1	2024-07-09
+1	2024-07-09 (day 1.5)
+1	2024-07-09 to 2024-07-14
+1	2024-07-14
+1	2024-08-04
+1	2024-08-05 to 2024-08-09
+1	2024-08-06
+1	2024-08-06 (day 2.0)
+1	2024-08-09
+1	2024-09-11
+1	2024-09-12
+1	2024-09-12 (day 0.9)
+1	2024-09-12 to 2024-09-14
+1	2024-09-14
+1	2024-09-25
+1	2024-09-26 to 2024-10-19
+1	2024-09-28
+1	2024-09-28 (day 2.6)
+1	2024-10-07
+1	2024-10-10
+1	2024-10-10 to 2024-10-14
+1	2024-10-11 (day 1.9)
+1	2024-10-14
+1	2024-10-19
+1	2024: 5 storms, 43 reports (0 excluded).
+2	2026
+1	2026-10-08
+4	2026-10-10
+1	2026-10-10 to 2026-10-12
+3	2026-10-11
+1	2026-10-11 (day 1.9)
+4	2026-10-12
+1	2026: 1 storm, 3 reports (0 excluded).
+2	207
+2	208
+1	209
+12	21
+1	21 of 24
+2	21,799
+6	21.0
+6	21.1
+2	21.36
+2	21.59
+1	21.8%
+1	210
+1	215
+1	219
+1	219 (16.4%)
+14	22
+1	22 of 22
+1	22 of 22 (100%)
+1	22 of 64
+1	22% / 64% / 87%
+1	22,422
+2	22.0
+3	22.1
+2	22.36
+3	22.5
+2	22.59
+1	22.7
+1	221
+3	224
+1	228
+1	228 (9)
+8	23
+1	23 (5.1%)
+1	23.1
+2	23.2
+2	23.59
+1	23.8
+1	23.9
+10	237
+10	238
+1	238 (35.3%)
+15	24
+3	24 of 24
+1	24 of 31 (77%)
+1	24% / 72% / 92%
+1	24.2
+1	24.4% (21.0% to 29.6%)
+2	24.6
+1	24.6%
+2	24.8
+1	24h
+8	25
+1	25 (27.8%)
+1	25% / 66% / 85%
+1	25.1%
+2	25.2
+2	25.3
+3	25.5
+2	25.6
+1	25.8
+2	253
+2	255
+1	255 (139 to 384)
+1	257
+6	26
+1	26.0
+1	26.1
+1	26.4
+1	26.5
+1	26.9
+1	263
+5	27
+1	27.0
+3	27.1
+1	27.1%
+2	27.2
+2	27.3
+4	27.4
+2	27.40
+4	27.5
+1	27.8%
+1	27.9
+1	275
+9	28
+1	28.0
+4	28.1
+2	28.2
+1	28.3
+1	28.4
+1	28.5% (15.8% to 46.3%)
+5	28.7
+1	28.8
+1	28.9%
+1	28023
+1	28029
+1	28031
+1	28035
+1	28039
+1	28041
+1	28045
+1	28047
+1	28049
+1	28059
+1	28061
+1	28065
+1	28067
+1	28069
+1	28073
+1	28075
+1	28077
+1	28079
+1	28085
+1	28089
+1	28091
+1	28099
+2	281
+1	281 (134 to 507)
+1	28101
+1	28109
+1	28111
+1	28121
+1	28123
+1	28127
+1	28129
+1	28131
+1	28147
+1	28153
+1	28163
+1	283,593
+1	283593
+1	288 (33.8%)
+2	29
+2	29.1
+1	29.3
+1	29.32
+4	29.4
+1	29.9%
+1	297
+64	3
+1	3 (1 to 3)
+1	3 of 12
+1	3 of 24 (13%)
+10	3 of 3
+3	3 of 3 (100%)
+1	3 of 31 (10%)
+2	3 of 4
+3	3 of 5
+1	3 of 759 sites out (0.40%)
+1	3 providers: 0.86 (0.56 to 1.34); 4 or more providers: 1.27 (0.76 to 2.12)
+1	3 providers: 1.09 (0.90 to 1.32); 4 or more providers: 1.37 (1.03 to 1.81)
+2	3,142
+1	3,142 (183 to 21,799)
+2	3,533
+2	3,725
+2	3,973
+1	3,973 (2,349 to 6,013)
+2	3.
+37	3.0
+4	3.03
+2	3.04
+2	3.05
+2	3.08
+6	3.1
+4	3.14
+2	3.17
+8	3.2
+6	3.3
+1	3.3%
+2	3.36
+9	3.4
+2	3.43
+2	3.48
+6	3.5
+4	3.59
+4	3.6
+2	3.67
+8	3.7
+1	3.7%
+2	3.76
+11	3.8
+9	3.9
+2	3.95
+1	3.96
+1	30.1
+1	30.2
+2	30.3
+1	30.9
+1	304,992
+6	31
+1	31 of 31 (100%)
+1	31 of 52
+1	31.1%
+1	31.2
+1	31.4
+2	31.6
+1	31.7
+3	32
+1	32,127
+5	32.4
+1	32.4%
+1	32.7
+1	32.8
+1	321 (16)
+1	322
+1	33 (12.9%)
+4	33.0
+1	33.0% (22.4% to 41.9%)
+1	33.1
+1	33.2
+2	33.3
+1	33.3%
+1	33.4
+1	33.5
+1	33.9
+1	334,791
+3	34
+1	34-50 kt
+1	34.0
+1	34.2
+1	34.4%
+2	34.9
+1	341
+1	341 (17.5%)
+1	35
+1	35.1
+1	35.2%
+1	35.4
+1	35.8
+1	353
+1	36.2
+2	36.4
+3	36.8
+2	36.9
+2	361
+1	361 (18)
+1	362,327
+2	365
+1	365 (193 to 742)
+1	369
+3	37
+2	37,717
+1	37.1
+1	37.2
+1	37.3
+1	37.4
+2	37.5
+2	37.7
+1	37.8
+10	38
+2	38.1
+3	38.7
+1	386
+2	39
+3	39.1
+1	39.2
+1	39.3
+2	39.4
+2	39.9
+1	396 (8.7%)
+54	4
+2	4 of 13
+1	4 of 4
+1	4 of 5
+1	4 of 6
+1	4 of 6 (67%)
+1	4 or more
+1	4,033
+1	4,088
+2	4,562
+1	4,562 (3,593 to 5,651)
+2	4,656
+2	4,706
+2	4,744
+2	4,771
+2	4.
+33	4.0
+4	4.03
+2	4.04
+2	4.08
+6	4.1
+4	4.14
+2	4.17
+6	4.2
+1	4.2%
+5	4.3
+2	4.36
+8	4.4
+1	4.4%
+2	4.43
+2	4.48
+8	4.5
+2	4.5%
+4	4.59
+10	4.6
+1	4.6 (3.6 to 6.5 days)
+1	4.6 (4.0 to 4.8)
+1	4.6 (4.6 to 5.6 days)
+1	4.6%
+2	4.67
+11	4.7
+1	4.7 (4.1 to 5.4)
+2	4.76
+6	4.8
+1	4.8 (4.6 to 5.6)
+3	4.9
+2	4.95
+1	40
+1	40 of 43 (93%)
+1	40.4
+2	41
+1	41 of 67
+1	41.1
+1	41.3
+1	41.4
+1	41.6
+4	42
+1	42.0
+1	42.5
+1	423
+11	43
+2	43 of 43 (100%)
+1	43.3
+2	43.9
+1	431
+1	437
+6	44
+1	44.0
+1	44.1
+4	44.8
+10	45
+1	45,760
+1	45.0
+2	45.3
+1	45.6
+1	45.7
+1	45.9
+2	454
+1	454 (148 to 870)
+5	46
+2	46.1
+1	46.4
+1	46.5
+1	46.7
+1	465 (11.7%)
+1	469
+1	47.2
+1	47.5
+2	48
+4	48.2
+2	48.4
+1	48.5
+1	48.9
+1	48.96
+2	481
+3	49
+1	49.2
+1	49.7
+1	49.8
+2	49.9
+1	490
+40	5
+1	5 of 11
+2	5 of 24
+1	5 of 27 (19%)
+11	5 of 5
+1	5 of 7
+1	5 of 7 (71%)
+1	5 providers: 1.12 (0.79 to 1.59); 6 or more providers: 0.93 (0.65 to 1.32)
+1	5 to 6 providers: 0.99 (0.68 to 1.44); 7 or more providers: 0.65 (0.45 to 0.95)
+1	5,169
+1	5,329
+2	5.
+24	5.0
+1	5.0 (4.2 to 5.4)
+4	5.03
+2	5.08
+6	5.1
+1	5.1 (0.1 to 28.1)
+1	5.1%
+4	5.14
+2	5.17
+5	5.2
+4	5.3
+1	5.3%
+2	5.36
+3	5.4
+2	5.43
+2	5.48
+10	5.5
+4	5.59
+8	5.6
+1	5.6 (4.6 to 7.6 days)
+2	5.67
+3	5.7
+6	5.8
+5	5.9
+2	5.98
+1	50
+1	50 (3.7%)
+1	50-100 km
+1	50-64 kt
+3	50.4
+1	50.4%
+1	509 (19)
+4	51
+2	51.0
+2	51.1
+1	51.3
+1	51.4
+2	51.6
+5	52
+1	52.3
+3	52.4
+1	52.9
+1	525,966
+1	527
+4	53
+1	53.0
+1	53.1
+1	53.5
+1	53.6
+1	53.77
+3	534
+3	54
+1	54.4
+3	54.5
+2	54.6
+1	54.7
+2	54.8
+3	54.9
+1	542
+4	55
+1	55,372
+2	55.2
+1	55.2% is the Sep 7 report's total for Puerto Rico and the USVI together (397 of 719 sites).
+1	55.5
+2	55.8
+3	56
+3	56.1
+11	57
+1	57,715
+1	57.0
+2	57.2
+1	57.3
+1	57.6
+1	57.9
+4	58
+4	58.0
+3	58.1
+2	58.4
+1	58.5
+2	58.6
+4	58.8
+4	59
+2	59.5
+27	6
+1	6 of 12
+1	6 of 15
+1	6 of 21
+7	6 of 6
+2	6 of 6 (100%)
+1	6 of 7 (86%)
+1	6 of 9
+1	6,492
+2	6,704
+1	6.
+18	6.0
+2	6.03
+2	6.08
+2	6.1
+2	6.14
+2	6.17
+5	6.2
+4	6.3
+2	6.36
+4	6.4
+2	6.43
+2	6.48
+3	6.5
+4	6.59
+3	6.6
+5	6.7
+1	6.8
+1	6.9
+2	6.98
+3	60
+1	60.2
+1	60.3
+1	60.6
+1	602
+2	61
+1	61.0
+2	61.2
+1	61.3
+1	61.4
+2	61.9
+2	62.0
+2	62.1
+1	62.2
+1	62.3
+1	62.6
+3	627
+1	627 (303 to 1,025)
+2	63
+2	63.1
+1	63.8
+1	63.9
+6	64
+1	64 (3.5%)
+1	64.1
+1	64.3
+1	64.5
+2	64.6
+5	64.7
+1	64.9
+5	65
+1	65.0
+1	65.2
+1	65.4
+1	65.5
+3	66
+1	66.2
+1	66.3
+2	66.6
+3	66.9
+1	67.2
+1	67.5
+2	67.6
+1	67.8
+2	674
+1	674 (478 to 928)
+3	68
+1	68.0
+1	68.2
+1	68.3
+2	68.4
+1	68.9
+2	69
+1	69 (43.9%)
+1	69.2
+1	69.4
+1	69.6
+1	69.7
+1	69.8
+1	69.9
+1	6h
+35	7
+1	7 of 43 (16%)
+1	7 of 7
+1	7 of 7 (100%)
+1	7,212
+1	7,597,945
+1	7,805
+2	7.
+23	7.0
+2	7.03
+2	7.08
+2	7.1
+1	7.1%
+2	7.14
+2	7.17
+6	7.2
+4	7.3
+2	7.36
+1	7.4
+2	7.43
+2	7.5
+4	7.59
+2	7.6
+4	7.7
+4	7.8
+1	7.9
+1	7.9%
+2	7.98
+1	70
+1	70.1
+2	70.4
+2	70.5
+1	70.6
+1	70.8
+1	71.2
+1	71.3
+1	71.4
+1	71.6
+1	71.7
+1	71.9
+1	716
+1	72
+6	72.2
+3	72.4
+2	725
+1	725 (Isaias)
+2	73
+1	73.0
+2	73.1
+1	73.2
+2	73.4
+1	73.6
+1	73.7
+1	73.8
+1	73.9
+4	74.0
+3	74.8
+1	75
+1	75 (12.0%)
+1	75.0
+1	75.1
+1	75.2
+1	75.9
+2	76
+1	76 (5.9%)
+2	76.0
+1	76.4
+1	76.5
+2	76.6
+1	76.8
+2	77
+2	77.0
+1	77.1
+1	77.2
+1	77.3
+1	77.4
+2	77.7
+2	77.9
+3	78
+2	78.2
+1	78.5
+3	78.6
+1	78.9
+1	78.9%
+4	79
+1	79.1
+2	79.3
+1	79.4
+1	79.6
+1	79.8
+1	79.9
+26	8
+2	8 of 12
+1	8 of 16
+1	8 of 23 (35%)
+1	8 of 24 (33%)
+1	8 of 43 (19%)
+1	8,167
+2	8,268
+2	8.
+11	8.0
+2	8.03
+2	8.08
+3	8.1
+2	8.14
+2	8.15
+2	8.2
+2	8.36
+2	8.4
+2	8.43
+2	8.5
+4	8.59
+1	8.6
+1	8.7
+4	8.8
+2	8.9
+2	8.98
+2	80.1
+1	80.2
+2	80.3
+1	80.4
+2	80.5
+2	80.8
+1	80.9
+1	803,501
+1	81
+5	81.1
+1	81.3
+2	81.4
+3	81.6
+1	81.7
+1	81.8
+1	81.9
+1	82.0
+5	82.5
+1	82.6
+1	82.8
+1	82.9
+1	83 (69.7%)
+2	83.0
+1	83.2
+1	83.3
+1	83.5
+4	83.6
+1	83.7
+1	83.8
+1	84.0
+1	84.1
+1	84.2
+1	84.3
+4	84.5
+3	84.8
+1	84.9
+2	85
+2	85.0
+1	85.1
+2	85.3
+2	85.4
+1	85.5
+3	85.6
+1	85.7
+1	85.9
+2	852
+1	852 (521 to 1,291)
+1	86.0
+1	86.2
+1	86.3
+1	86.5
+2	86.6
+3	86.7
+2	86.8
+1	87
+3	87.0
+3	87.1
+2	87.2
+1	87.3
+3	87.4
+3	87.5
+4	87.7
+1	87.8
+1	874 (56.2%)
+2	88.1
+2	88.3
+5	88.4
+2	88.5
+1	88.6
+1	88.7
+2	88.8
+1	88.9
+3	89
+7	89.0
+2	89.1
+3	89.2
+3	89.3
+5	89.5
+1	89.6
+2	89.7
+2	89.8
+1	89.9
+15	9
+1	9 of 13
+1	9 of 15 (60%)
+2	9.
+13	9.0
+2	9.03
+2	9.08
+2	9.1
+2	9.14
+2	9.15
+1	9.2
+5	9.3
+2	9.36
+2	9.4
+2	9.43
+4	9.59
+6	9.8
+2	9.9
+6	90
+1	90 (52 to 134)
+1	90 (70 to 120)
+2	90.0
+3	90.1
+5	90.2
+2	90.3
+1	90.5
+2	90.6
+3	90.7
+4	90.9
+4	91
+4	91.1
+6	91.3
+2	91.4
+2	91.5
+1	91.7
+3	91.8
+2	91.9
+2	92
+1	92.0
+2	92.1
+3	92.2
+1	92.3
+2	92.4
+1	92.5
+2	92.6
+1	92.7
+2	92.8
+4	92.9
+2	93.0
+1	93.2
+3	93.3
+2	93.4
+1	93.5
+1	93.7
+2	94
+2	94.0
+7	94.1
+1	94.2
+1	94.4
+1	94.5
+5	94.8
+7	94.9
+1	95
+1	95.0
+2	95.1
+2	95.2
+1	95.3
+2	95.4
+5	95.5
+3	95.6
+3	95.8
+2	95.9
+3	96.1
+3	96.2
+4	96.3
+5	96.5
+2	96.6
+3	96.7
+2	96.8
+2	96.9
+1	97
+1	97 (Isaias)
+1	97.0
+1	97.1
+1	97.2
+6	97.5
+1	97.7
+1	97.8
+2	97.9
+1	98.2
+2	98.3
+2	98.5
+4	98.6
+3	98.7
+2	98.9
+1	99.0
+4	99.1
+1	99.2
+1	99.3
+2	99.5
+1	A binomial model of each county's peak share of sites out on wind zone, distance to the track and the storm's intensity at the nearest track point, with storm-clustered intervals.
+1	A change in reporting can look like recovery: in Michael's 21 counties listed in every one of its reports, sites served fell from 2,563 to 2,276 (11%) between the reports of 2018-10-23 and 2018-10-24, the same day sites out fell from 118 to 51.
+1	A county or storm reaches a threshold at the first report from which it stays past it in every later report that includes it; the true time lies after the report before.
+1	A county that leaves the reports while still out is censored, not recovered.
+1	A dataset of recorded electricity outages by United States county 2014–2022.
+1	A discrete-time hazard with a complementary log-log link over the intervals between a county's reports (interval censoring), with exposure, storm fixed effects and county-clustered intervals: 2,998 intervals, 631 events, 479 counties, 18 storms (two storms whose fixed effect cannot be estimated stay in the raw tables).
+1	A framework to quantitatively assess and enhance the seismic resilience of communities.
+1	A grid of storms by days since their 34-knot winds arrived.
+1	A map of the Florida Panhandle, southern Alabama and nearby counties.
+1	A median cannot be given for every period for time to 90% (leaving counties still out) and time to 90% (leaving counties restored).
+1	A plausible explanation, not a finding: providers in a county often depend on the same towers, utility poles, fiber routes, electric feeders and roads, so a storm that cuts one of them can cut several networks at once (a common-mode failure).
+1	A quantitative spatial approach to estimate cellular network coverage during natural hazards using publicly available data.
+1	A ratio above 1 means faster recovery than the least vulnerable quartile, and below 1 means slower.
+1	A shortfall in causes means some sites out have no cause given.
+1	A stronger, more resilient New York , Chapter 9: Telecommunications. https://www.nyc.gov/assets/sirr/downloads/pdf/Ch_9_Telecommunications_FINAL_singles.pdf
+1	A time is the first report from which the share restored stays past the threshold in every later report; the true time falls after the report before.
+2	A., & Rahimi, N.
+1	A., & Wang, S.
+1	A., & von Winterfeldt, D.
+1	A., Kapur, K.
+1	ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10 (3), 04024046. https://doi.org/10.1061/AJRUA6.RUENG-1285 Ten hurricanes in eight states at county level, to predict outages; I found no public data release.
+1	Across 178 reports for 22 storms, the FCC printed cause columns in 127 of 178 (71%) reports with county rows.
+1	Across the map's 11,136 county-reports (all but the combined Marco–Laura report), 50.4%
+1	Activations end sooner, or with more sites still out, in one period: not triggered.
+3	Admin.
+1	After Hurricane Katrina the FCC adopted a rule in 2007 requiring backup power, "eight hours for cell sites"; the wireless industry asked the FCC to reconsider and petitioned for review in court (an industry position: CTIA's petition, cited in FCC, 2021).
+1	After Hurricane Michael the FCC found that third-party crews clearing debris or restoring power lines and utility poles damaged communications assets, bringing restored service down again (FCC, 2019).
+3	Alabama
+1	Alachua, FL
+1	American Community Survey 5-year estimates, 2018–2022 , and 2020 county Gazetteer [Data sets]. https://api.census.gov This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.
+1	American Society of Civil Engineers. https://doi.org/10.1061/9780784482018.097 Models power and telecommunications for two 2017 storms; this work records what the reports show for every storm in scope.
+1	An availability model checked against field data from Katrina, Ike and Sandy found the expected availability of telecommunications sites' standby power "below accepted standards in the telecom industry" (Krishnamurthy & Kwasinski, 2014; on lessons from on-site damage assessments, Kwasinski, 2011).
+1	An excess is consistent with sites counted under more than one cause; the FCC says this can happen in some of its other reports, but none of the reports with an excess says so.
+1	Analysis plan.
+1	Anatomy of a storm: Isaias, October 2026
+1	Anatomy of a storm: Isaias, October 2026 , 2.
+1	Anatomy of a storm: Isaias, October 2026 , 3.
+2	Andrews, J.
+1	Anonymous.
+1	Appling, GA
+1	As a check, converted to the attributed-only base of Olukola et al.
+1	Association only: these counts describe reported coverage before the storm, not which networks were out or how they were restored.
+1	Associations only: these results describe how long counties in each SVI quartile took to fall below 5% of sites out.
+1	Associations, not causes: each point repeats a finding stated, with its uncertainty, in its chapter.
+1	At least one of the plan's red flags is triggered, so this chapter makes no statement about whether recovery changed after the rules.
+1	At the scale of the FCC's chart (Figure 2, an image) 99.6% would read as fully restored; the panel is not changed.
+1	At their peaks, between 0.1% and 28.7% of the cell sites in storms' reporting areas were out; the median across 22 storms is 9.8% (95% interval 3.0 to 12.3).
+1	Atkinson, GA
+1	Audit trail
+1	Autauga, AL
+2	Back to the findings: 1.
+1	Back to the findings: 11.
+1	Back to the findings: 12.
+1	Back to the findings: 2.
+1	Back to the findings: 3.
+1	Back to the findings: 4.
+1	Back to the findings: 5.
+1	Back to the findings: 7.
+1	Back to the findings: 8.
+1	Back to the findings: 9.
+2	Backup column
+1	Bacon, GA
+1	Baker, FL
+1	Baker, GA
+1	Baldwin, AL
+1	Barbour, AL
+20	Barry
+1	Bay, FL
+1	Before it was committed, some figures from the Isaias, Michael, Helene, Debby, Ian and Fiona reports had been seen; after it was committed and before chapter 3 was computed, every report's parsed county rows and totals, each storm's day-by-day overall % out and the validation summaries were seen.
+1	Below 5% by day 3 / 7 / 14
+1	Ben Hill, GA
+1	Benton Institute for Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm
+1	Benton Institute for Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm A related effort: a census-tract index of broadband outage risk (HABRI) for North Carolina and Tennessee, built from public pre-storm data and checked against Helene, including the county outage reports providers filed with the FCC; it estimates risk, where this work records the outages the FCC reported.
+1	Berrien, GA
+41	Beryl
+1	Beryl's peak share comes from 6 counties.
+2	Bhaduri, B.
+1	Bibb, GA
+1	Blank cells: no FCC report that day.
+1	Bleckley, GA
+1	Both may follow the storm's path and strength, so the correlation does not show how much one drives the other.
+1	Both thresholds at 10%
+1	Bradford, FL
+1	Brantley, GA
+1	Brelsford, C., Tennille, S., Myers, A., Chinthavali, S., Tansakul, V., Denman, M., Coletti, M., Grant, J., Lee, S., Allen, K., Johnson, E., Huihui, J., Hamaker, A., Newby, S., Medlen, K., Maguire, D., Dunivan Stahl, C., Moehl, J., Redmon, D., . . .
+1	Brelsford, C., Tennille, S., Myers, A., Chinthavali, S., Tansakul, V., Denman, M., Coletti, M., Grant, J., Lee, S., Allen, K., Johnson, E., Huihui, J., Hamaker, A., Newby, S., Medlen, K., Maguire, D., Dunivan Stahl, C., Moehl, J., Redmond, D.
+1	Broadband Data Collection: Provider summary by geography type (releases of June 30, 2022, 2023, 2024 and 2026; provider counts, chapter 9) [Data set]. https://broadbandmap.fcc.gov/data-download Public Data API specification, revision 1.7 (June 8, 2026).
+1	Brooks, GA
+1	Bruneau, M., Chang, S.
+1	Bryan, GA
+1	Built in the browser from the published data, with its code and data
+1	Bulloch, GA
+1	Bullock, AL
+1	But it publishes them one PDF at a time, storm by storm, in formats that change from year to year, so nobody can easily see the whole picture.
+2	Butler, AL
+1	By Timothy D.
+1	By rule period, shown and not compared: P0: 345 storm-counties in 14 storms; power first 12.5%, same report 23.5%, cell first 33.9%, undetermined 30.1%; P1: 164 storm-counties in 5 storms; power first 17.7%, same report 26.2%, cell first 31.1%, undetermined 25.0%.
+1	By storm (counts; the shares are in results.json ):
+1	By year (the storm's DIRS activation year).
+1	C., & Christie, R.
+1	C., & Peskin, A.
+1	C., Duan, C., & Ji, C.
+1	C., O'Rourke, T.
+1	CDC/ATSDR SVI 2022, Census ACS 2022 and the Census 2022 cartographic boundary file (map only; https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_us_county_500k.zip , downloaded 2026-11-23) are public with attribution.
+1	CDC/ATSDR Social Vulnerability Index 2022 Database U.S. https://www.atsdr.cdc.gov/placeandhealth/svi/data_documentation_download.html Accessed on November 22, 2026.
+1	CTIA—The Wireless Association v.
+1	Cable and wireline subscribers out (report area)
+1	Cable and wireline subscribers out are printed for the whole report area, with no county detail.
+1	Calhoun, FL
+1	Calhoun, GA
+1	Calibration on storms held out of the fit one at a time: slope 0.88 (0.52 to 1.25; 1 is ideal), calibration-in-the-large −0.01 (−0.34 to 0.33; 0 is ideal), mean absolute error 8.6 percentage points.
+1	California Public Utilities Commission.
+1	California adopted a 72-hour backup-power requirement for wireless sites in its Tier 2 and Tier 3 High Fire-Threat Districts in 2020 (Decision 20-07-011, as described in Public Advocates Office, 2022); the CPUC's Public Advocates Office, a party to the proceeding, argued in April 2022 comments that the facilities-based wireless providers it reviewed had not met it by the July 16, 2021 deadline (Public Advocates Office, 2022).
+1	Camden, GA
+1	Candidate modules: Hurricane Maria (2017), Tropical Storm Isaias (2020), Tropical Storm Laura - Puerto Rico, USVI Impact (2020) and Hurricane Fiona (2022).
+1	Candler, GA
+1	Cangialosi, J.
+1	Cannot be obtained: Hurricane Katrina (2005): before DIRS existed: FCC 24-5 (para. 6) says DIRS was established in 2007 "in response to Hurricane Katrina"; the listing's entry is the Katrina Panel.
+2	Cause columns
+1	Cause columns appear in 127 of 178 reports, and backup-power counts for 11 of 22 storms.
+1	Cause columns in 0 of 24; causes short of sites out: not applicable (no cause columns); causes above sites out: not applicable (no cause columns); headline mismatch in 8 of 23; a state total missing in 0 of 24; table counties not in the county list in 3 of 24; counties outside the notice area in 8 of 24; backup-power column in 0 of 20.
+1	Cause columns in 0 of 27; causes short of sites out: not applicable (no cause columns); causes above sites out: not applicable (no cause columns); headline mismatch in 0 of 27; a state total missing in 0 of 27; table counties not in the county list in 5 of 27; counties outside the notice area in 0 of 27; backup-power column in 0 of 27.
+1	Cause columns in 15 of 15; causes short of sites out in 2 of 15; causes above sites out in 0 of 15; headline mismatch in 0 of 15; a state total missing in 0 of 15; table counties not in the county list in 9 of 15; counties outside the notice area in 0 of 15; backup-power column in 15 of 15.
+1	Cause columns in 22 of 22; causes short of sites out in 10 of 22; causes above sites out in 17 of 22; headline mismatch in 0 of 22; a state total missing in 0 of 22; table counties not in the county list in 2 of 22; counties outside the notice area in 0 of 22; backup-power column in 0 of 22.
+1	Cause columns in 3 of 3; causes short of sites out in 3 of 3; causes above sites out in 0 of 3; headline mismatch in 0 of 3; a state total missing in 0 of 3; table counties not in the county list in 0 of 3; counties outside the notice area in 0 of 3; backup-power column in 3 of 3.
+1	Cause columns in 31 of 31; causes short of sites out in 24 of 31; causes above sites out in 13 of 31; headline mismatch in 0 of 31; a state total missing in 0 of 31; table counties not in the county list in 2 of 31; counties outside the notice area in 1 of 31; backup-power column in 3 of 31.
+1	Cause columns in 43 of 43; causes short of sites out in 40 of 43; causes above sites out in 7 of 43; headline mismatch in 2 of 43; a state total missing in 0 of 43; table counties not in the county list in 8 of 43; counties outside the notice area in 0 of 43; backup-power column in 43 of 43.
+1	Cause columns in 6 of 6; causes short of sites out in 4 of 6; causes above sites out in 0 of 6; headline mismatch in 1 of 6; a state total missing in 0 of 6; table counties not in the county list in 1 of 6; counties outside the notice area in 0 of 6; backup-power column in 6 of 6.
+1	Cause columns in 7 of 7; causes short of sites out in 6 of 7; causes above sites out in 1 of 7; headline mismatch in 0 of 7; a state total missing in 0 of 7; table counties not in the county list in 5 of 7; counties outside the notice area in 0 of 7; backup-power column in 0 of 7.
+1	Cause-field limitations.
+2	Causes above
+1	Causes are reported by the providers themselves: each report "incorporates network outage data submitted by communications providers" to DIRS.
+1	Causes exceed sites out (checked exception)
+1	Causes exceed sites out (confirmed in the PDF)
+1	Causes exceeding sites out are read as consistent with sites out for more than one cause, and are not treated as an FCC error.
+2	Causes short
+1	Causes short of sites out (some sites with no cause)
+1	Cell fell below 5% first
+1	Cell first
+1	Cell outages line up about as closely with power outages 6 hours earlier (median correlation 0.60) as with power outages at the same time (0.61), and less closely with power outages 24 hours earlier (0.36).
+1	Cell outages line up with power outages up to about 12 hours earlier Median across 20 storms of the within-storm rank correlation between % of customers (meters) without power and % of cell sites out, by how many hours before the report the power value is taken.
+1	Cellular network outage reporting and restoration during disasters (CRS Report R48776).
+2	Censored
+1	Census Bureau cartographic boundary file (2022, 1:500,000).
+2	Census Bureau.
+1	Census Bureau; the map's code, shapes and data are all served from this site.
+1	Centers for Disease Control and Prevention/Agency for Toxic Substances and Disease Registry/Geospatial Research, Analysis, and Services Program.
+1	Challenges in measuring the Internet for the public interest.
+1	Chapters tagged Exploratory were added after the first results were published, under a written addendum to the plan set before any of their numbers were computed.
+1	Charlton, GA
+1	Chattahoochee, GA
+1	Checked 2026-11-22.
+1	Checked against the FCC's own 2017 Atlantic Hurricane Season Impact on Communications report: 60 of 70 comparable figures agree.
+1	Chilton, AL
+1	Choctaw, AL
+1	Choose a storm and move through its FCC reports to see each county's share of cell sites out.
+1	Choose any of the 916 counties in the FCC's reports to see each storm's share of the county's cell sites out, report
+1	Cir. 2008).
+1	Cir. 2008). https://media.cadc.uscourts.gov/opinions/docs/2008/07/07-1475-1126058.pdf
+1	Circuit Court dismissed the petitions for review as moot and vacated the challenged rules", and it "ultimately deleted its backup power requirements in 2011" (FCC, 2021).
+1	Circuit did not rule on the merits: because none of the rule's requirements would take effect unless and until the Office of Management and Budget approved its information collections, it held that "the case is unripe" and would "hold it in abeyance pending OMB's decision" ( CTIA v.
+1	Citrus, FL
+1	City of New York.
+14	Claim.
+1	Clarke, AL
+1	Clarke, MS
+1	Clay, FL
+1	Clay, GA
+1	Clinch, GA
+1	Code r. 25-6.030 (effective February 18, 2020), https://flrules.org/gateway/RuleNo.asp?id=25-6.030
+1	Code r. 25-6.044 (effective August 17, 2006), https://flrules.org/gateway/RuleNo.asp?id=25-6.044; Storm protection plan , Fla.
+1	Code § 25.497 (effective May 13, 2018). https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.497/25.497.pdf
+1	Coffee, AL
+1	Coffee, GA
+1	Coleman, N., Esmalian, A., Lee, C.-C., Gonzales, E., Koirala, P., & Mostafavi, A.
+1	Colquitt, GA
+1	Columbia, FL
+1	Communications status reports for areas impacted by [each storm] [Data set].
+2	Conecuh, AL
+1	Congressional Research Service. https://www.congress.gov/crs-product/IF12779 A brief for Congress on Helene's restoration; not a dataset.
+1	Congressional Research Service. https://www.congress.gov/crs-product/R48776 A report to Congress on outage reporting; not a dataset.
+1	Context tables.
+1	Continuity of service , Fla.
+1	Cook, GA
+1	Copiah, MS
+1	Cortes, M., Arora, P., Ceferino, L., Ibrahim, H., Istrati, D., Reed, D., Roueche, D., Safiey, A., Tomiczek, T., Zisis, I., Alam, M., Kijewski-Correa, T., Prevatt, D., & Robertson, I.
+1	Counties
+1	Counties are mapped to FIPS codes with a checked exception list.
+1	Counties are shaded by their peak share of cell sites out; the darkest lie near the track, on the coast and inland.
+1	Counties hit by the same storm share its wind, flooding, power grid and networks, so their outcomes are correlated, and these intervals may be somewhat narrow.
+1	Counties inside 64 kt
+1	Counties inside a storm's 64-knot winds (within the NHC's 64-knot wind radius for the county's quadrant at some point on the track) had a peak of 32.4% of cell sites out (95% interval 26.6 to 38.8); outside its 34-knot winds, about 0.7% of sites out (95% interval 0.5% to 1.5%; 0.7% to 0.9% in the sensitivity checks: docs/sensitivity_single_report_counties.csv in the data repository).
+1	Counties leaving the reports are censored, not recovered, and the county bootstrap treats counties within a storm as independent, so some intervals may be narrow.
+1	Counties shaded darker had
+1	Counties still out, of those listed
+1	Counties that leave the reports while still out are censored; if leaving the reports differs by SVI quartile, the comparison can shift (see the best and worst cases).
+1	Counties that left while out counted as never reaching 5% (plan item 3)
+1	Counties that left while out counted as reaching 5% at their next report (plan item 3)
+1	Counting each site once for every report in which it is out, sites out for power (no power at the site; the reports do not say whether grid or backup failed) account for 58.0% of cell sites out in the FCC's cause columns (95% interval 51.4 to 63.9), loss of transport (backhaul) 30.1%, and damage to the site 6.4% (95% interval 2.4 to 14.8), pooled over the 17 storms whose reports print causes (2019 on). 5.9% have no cause given, and causes exceed sites out by 0.4%, consistent with some sites counted under more than one cause.
+1	Counts come first: a share can rise when the reporting area narrows even as the count falls.
+1	County
+1	County listed twice in the report's list
+1	County name spelling variant
+1	County not in the list (checked exception)
+1	County rows in the table but not in the report's list
+1	County rows must sum to the report's printed totals; a report that fails after one round of parser fixes is excluded with its reason.
+1	County rows outside the FCC notice's area
+1	County-reports
+1	Coverage & gaps
+1	Coverage changes during a storm: counties join and leave the reporting area, and the FCC narrows the area as outages fall.
+1	Coverage is flagged on every result: "low coverage" means the state's EAGLE-I covered share was below 0.75 that year, and 2017, 2023 and 2024 have no published coverage.
+2	Covington, AL
+1	Covington, MS
+1	Crawford, GA
+1	Crenshaw, AL
+1	Crisp, GA
+1	Critical load industrial customers, critical load public safety customers, critical care residential customers, and chronic condition residential customers , 16 Tex.
+4	D.
+2	D., Konan, E.
+1	D., Reinhorn, A.
+1	DIRS activation
+1	Dale, AL
+1	Dallas, AL
+1	Damage
+1	Damage %
+1	Darker cells mean a larger share of cell sites out in that day's report; the outlined cell, Laura day -1, is the combined Marco–Laura report, before Laura's winds arrived; rows end where the FCC's reports for that storm end.
+1	Dashed: they are counted as restored.
+1	Data & methods
+1	Data and code:
+1	Data and licenses.
+1	Data-driven telecommunication outage prediction during hurricane events.
+1	Datasheet.
+1	Day 0 was redefined twice after results were seen (methods).
+1	Days are counted from the first time Isaias's 34-kt winds reach a study-state county in its reports.
+2	Days count from day 0: the first time the storm's 34-knot (tropical-storm-force) winds reach any study-state county in its reports, from the NHC best-track wind radii.
+1	Days since 34-kt winds arrived
+3	Days to 50%
+1	Days to 90% (leaving counties restored)
+1	Days to 90% (leaving counties still out)
+2	Days to 90% (restored)
+2	Days to 90% (still out)
+1	Days until a county stayed below 5% of sites out, by SVI quartile Kaplan-Meier median days since the storm's 34-knot winds arrived, with 95% county-bootstrap intervals.
+34	Debby
+1	Decatur, GA
+1	Decile of predicted share
+35	Delta
+1	Delta: its one report with backup power prints it for 19 of 110 counties, so it is left out of comparisons.
+1	Demonstration · Public data · Not client work
+1	DesignSafe-CI. https://doi.org/10.17603/ds2-kc9k-s242 One storm, from virtual (not field) reconnaissance across power, telecommunications and transportation; this work is cell sites only, across storms.
+1	Did the rules help?
+1	Did the rules help? .
+2	Digital Beat .
+1	Disaster Information Reporting System (DIRS) modernization report and order (Fact sheet and draft). https://docs.fcc.gov/public/attachments/DOC-421207A1.pdf
+1	Disaster Information Reporting System. https://www.fcc.gov/disaster-information-reporting-system-dirs-0
+1	Disclosure.
+1	Display
+1	Dixie, FL
+1	Dodge, GA
+1	Dooly, GA
+29	Dorian
+1	Dots on the dashed line would be perfectly calibrated.
+1	Dougherty, GA
+1	Download the data
+13	Download the data (CSV)
+1	Download the underlying data (CSV) : the cleaned county-report panel, CC BY 4.0.
+1	Drawn in your browser from the published data for all 22 storms, with county shapes from the
+1	Dropping Isaias leaves P3 with no storm.
+1	Dropping any one storm reverses the order of the periods: triggered.
+1	Dropping one storm at a time (plan item 1)
+1	Du, A.
+1	During major storms the FCC tracks cell-site outages and publishes a daily report.
+1	Duval, FL
+1	E., Eguchi, R.
+1	EAGLE-I 'customers' are electricity meters, not people or households.
+1	EAGLE-I coverage flags
+2	EAGLE-I covers 2014-2025, so storms in 2026 (Isaias) have no power match or overlay until a 2026 release exists.
+1	EAGLE-I denominators.
+1	EAGLE-I ends in 2025, so Isaias is not shown.
+1	EAGLE-I is CC BY 4.0 ( doi:10.1038/s41597-024-03095-5 ; dataset doi:10.6084/m9.figshare.24237376 ; 2025 release doi:10.13139/ORNLNCCS/3012826 ); its "customers" are electricity meters.
+1	EAGLE-I's modeled customer count is below EAGLE-I's own recorded outages in 249 of 2,331 storm-counties (for example, Henderson County, North Carolina: 24 modeled customers, 131,460 customers out, 49,494 households).
+1	Each FCC report is read from its text file or, when that is incomplete, its PDF, and every county row is checked against a second reading of the PDF.
+1	Each cell is reports with the feature, of the reports it applies to, and the share.
+1	Each chapter's results in results.json include the plan's sensitivity displays: dropping one storm at a time; holding each county's sites served at its peak value; best and worst cases for censored counties; with and without low-coverage EAGLE-I counties; with and without flagged reports, and without reports with a serious flag; without the report kept by the state_total_missing rule; and EAGLE-I with a missing record treated as zero.
+1	Each check is the one described in the methods (validation); the counts come from its outputs, with no new data. 2 reports are shared by two storms and count for both; 4 reports with county rows only outside the ten study states are counted in every check except the backup column, which covers reports in the panel.
+1	Each finding's uncertainty and limits are given in its chapter.
+1	Each report's flags and reasons are in the snapshot's data/analysis/validation/validation_dirs.csv .
+1	Each storm uses the latest release on or before its day 0.
+1	Each storm's peak share of cell sites out; the table, the counts and their limits are in Findings .
+1	Each would be added beside the existing files, so no published value would change.
+1	Early, GA
+1	Earthquake Spectra, 19 (4), 733–752. https://doi.org/10.1193/1.1623497
+1	Eastern): This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.
+1	Echols, GA
+1	Effects of notable natural disasters from 2005 to 2011 on telecommunications infrastructure: Lessons from on-site damage assessments.
+1	Elmore, AL
+1	Emanuel, GA
+1	Empirically validated availability model of information and communication technologies facilities under hurricane conditions.
+1	Energy inequality in climate hazards: Empirical evidence of social and spatial disparities in managed and hazard-induced power outages.
+1	Engineering frameworks count "reduced time to recovery" among the measures of resilience (Bruneau et al., 2003), and have characterised power and telecommunications networks after Hurricane Katrina (Reed, Kapur & Christie, 2009); site-days lost here is a measure of that kind.
+2	Escambia, AL
+2	Escambia, FL
+1	Evans, GA
+2	Every FCC report from 2018 on says: "The number of cell site outages in a specific area does not necessarily correspond to the availability of wireless service to consumers in that area." The 2017 reports carry no such caveat, but the same limit applies.
+1	Every county row was checked by script against a second, separately coded extraction of the original reports, and against the reports' printed totals.
+1	Every figure, with its page: docs/external_validation.md .
+1	Every figure: docs/external_validation.md .
+1	Every in-scope report was checked against its own printed totals: 130 flagged, 44 ok, 4 known FCC inconsistencies.
+1	Every input, the code and the analysis-ready panel are in the data repository ( ts2427/when-the-network-goes-dark-data ).
+1	Every later Irma report lists all 78 municipios and 3 USVI counties (81).
+1	Every later change, including two changes to how days are counted, is logged with its date.
+1	Every main storm's release is within 12 months before its day 0, so the planned 'release within 12 months' display would equal the main analysis.
+1	Every number is generated by code, and each chapter states its limits.
+1	Every number on this page is generated by the code in the data repository from public data.
+1	Every other storm prints the column for all its counties, so its share is unchanged.
+1	Every share is a share of all sites out, not only of those with a cause.
+2	Every storm has 34-knot radii at that time, so none uses the fallback (its first landfall in the study states).
+1	Every storm's reports, day by day Each row is a storm, in date order; each cell is one FCC report, by calendar days since the storm's 34-knot winds first reached a study-state county (day 0; see the methods), shaded by the share of sites served that were out.
+1	Everything here is descriptive: it shows what happened together, not what caused what.
+1	Examining spatial and socioeconomic disparities in internet resilience during extreme weather events: A case study of Hurricane Harvey and Winter Storm Uri.
+2	Excluded
+1	Excluded reports
+1	Excluded reports:
+14	Exhibit.
+2	Explanation
+5	Exploratory
+6	Exploratory.
+2	Exposure
+1	Exposure .
+1	Exposure is associated with much larger outages: counties inside a storm's 64-knot winds peaked at 32.4% of sites out, against 0.7% outside its 34-knot winds.
+1	Exposure model (chapter 7), checked for calibration.
+1	Exposure model: predicted against observed, on held-out storms Each dot is a tenth of the storm-counties, ordered by predicted peak share: mean predicted against observed peak share of sites out, percent, with each storm held out of the fit.
+1	External check against the FCC's 2017 season report.
+1	External check.
+1	External checks added later: Michael, Helene, Irma and Ida.
+1	FCC , 530 F.3d 984, D.C.
+1	FCC 21-99 cites Ida's report of August 31, 2021 for 699 sites out for power against 354 for damage and transport: those are the report's Louisiana totals, and our county rows sum to the same.
+1	FCC 26-34 also ended the DIRS final report, a filing that, like every DIRS filing, is presumptively confidential (FCC 26-34, citing 47 CFR 0.457(d)(1)(vi) and 4.2); the public reports never included it, so ending it does not change what this page can see.
+1	FCC Broadband Data Collection public data (National Broadband Map, https://broadbandmap.fcc.gov/data-download ) were obtained through the FCC's Public Data API under the FCC API terms of service accepted for the account, and are used for provider counts only; no provider is named and the files are not redistributed.
+1	FCC DIRS reports and NHC tracks are public.
+1	FEMA OpenFEMA Disaster Declarations Summaries v2 (https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries), accessed 2026-11-23 01:14:00–01:14:43 UTC (November 22, 2026, 8:14 p.m.
+1	Factors this data doesn't measure, any of which could bear on the order: portable cell sites brought in after the storm, generators placed at cell sites, service carried by other networks (roaming), the order in which crews restore lines and repairs to the network connections that link sites (backhaul).
+1	Federal Communications Commission, 530 F.3d 984 (D.C.
+3	Federal Communications Commission, Public Safety and Homeland Security Bureau.
+10	Federal Communications Commission.
+1	Federal Emergency Management Agency.
+1	Federal Register 2026-13155, 91 FR 39516.
+1	Feeny, N., White, A., & Guikema, S.
+1	Findings
+1	First corrected day 0 (landfall or closest approach)
+1	First crossing below 5% instead of staying below
+1	First crossing instead of staying below
+1	Fixed broadband is shown only as sensitivity displays; rows marked "near-universal providers excluded" leave out near-universal providers (likely satellite or national fixed-wireless; this file doesn't identify technology).
+1	Fixed, any service
+1	Fixed, any service, near-universal providers excluded
+1	Fixed, at least half of locations
+1	Fixed, at least half of locations, near-universal providers excluded, count as a number
+1	Flag
+1	Flags on the reports used (174 reports in the panel; the chapter on how complete the reports are counts all 178), by type (a report can carry several):
+1	Flooding, road access and fiber cuts are possible unmeasured factors; this design cannot tell whether they, or something else, account for the gaps.
+62	Florence
+3	Florida
+1	Florida Public Service Commission.
+2	For Nate and Nicole, the last report is also the peak.
+1	For carriers: In the 17 storms whose reports print causes (2019 on), most sites out are attributed to lost power and lost backhaul, not damage to the site itself: power accounts for 58.0% of reported site outages (site-reports, pooled), transport (backhaul) for 30.1%, and site damage for 6.4% (95% interval 2.4 to 14.8).
+1	For context only, Delta made landfall "only about 10 n mi east of where Hurricane Laura's eye struck the coast" (Cangialosi & Berg, 2021).
+1	For emergency managers: The first half of recovery is fast, and the last stretch is often not visible.
+1	For internet service, a study of Harris County, Texas, found vulnerable communities faced worse disruptions in Harvey and Uri (Gupta et al., 2024, abstract), and a Florida household survey finds losing power and cell phone or internet service to be significant predictors of recovery (Mitsova et al., 2019, abstract).
+1	For regulators: The public record often ends before recovery is complete, and what it prints varies.
+1	For researchers: The panel supports descriptive work, within known limits.
+1	For the other 145 storm-counties (28.5%, 95% interval 15.8% to 46.3%), the order can't be determined because a county left the reports, or its power record ended, first.
+1	Forrest, MS
+26	Francine
+1	Franklin, FL
+2	Gadsden, FL
+1	Gallagher, J.
+1	Ganz, S.
+1	Gap audit.
+1	Geneva, AL
+1	George, MS
+1	Gilchrist, FL
+1	GitHub.
+1	Glynn, GA
+2	Government Accountability Office.
+1	Grady, GA
+1	Greene, AL
+1	Greene, MS
+1	Groups were fixed from the counts alone, before any recovery data was joined: whole values as close to thirds as ties allow, no group under 20% of storm-counties.
+1	Gulf, FL
+1	Gupta, Y., Liu, Z., & Mostafavi, A.
+2	H.
+1	H04
+1	H20
+1	H25
+1	HURDAT2: Atlantic hurricane database, 1851–2025 , and GIS best track for AL092026 [Data sets]. https://www.nhc.noaa.gov/data/
+1	Hale, AL
+1	Half of the cell sites out at a storm's peak were back within a median of 2 days, but only 6 to 11 of 20 storms reached 90% restored before the FCC's reports ended.
+1	Half of the sites out at a storm's peak were back within a median of 2 days (95% interval 2 to 3, with the one censored storm placed above every observed time; 1 of 20 storms never reached half while their reports ran).
+1	Hamilton, FL
+1	Hancock, MS
+1	Harris, GA
+1	Harrison, MS
+58	Harvey
+1	Harvey, 2017-09-04 (DOC-346482A1): the printed Texas total of sites served is 4,200, while its county rows, each confirmed in the PDF, add up to 4,199; the rows are used.
+1	Harvey, 2017-09-05 (DOC-346499A1): the printed Texas total of sites served is 4,200, while its county rows, each confirmed in the PDF, add up to 4,199; the rows are used.
+1	Harvey, Irma, Nate, Florence and Michael print no cause columns; they are left out, not counted as zero.
+1	Hazard ratio (95% interval; above 1 = sooner)
+1	Hazard ratio, most vulnerable quartile
+1	Hazard ratios (95% interval)
+2	Headline mismatch
+1	Held out of the fit, with misses of 5 percentage points or more listed, storms' pooled peak shares were higher than predicted for Ida (28.8% observed, 9.4% predicted), Helene (13.5% observed, 8.3% predicted) and Irma (27.0% observed, 17.9% predicted); and lower than predicted for Idalia (2.3% observed, 8.2% predicted), Nicholas (2.4% observed, 15.1% predicted), Nate (0.1% observed, 8.8% predicted) and Nicole (1.2% observed, 10.0% predicted).
+127	Helene
+1	Helene had the most sites out, 4,562. 1
+1	Helene, 2024-10-01 (DOC-406055A1): the headline states 21.7% of sites out against 14.49% computed from its own totals; the computed share is used.
+1	Helene, 2024-10-03 (DOC-406144A1): the printed Florida total of sites out due to transport is 1, while its county rows, each confirmed in the PDF, add up to 0; the rows are used.
+1	Henry, AL
+1	Here a storm's peak share pools each county's own peak report, so it can differ from the single-report peak in chapter 2.
+1	Hinds, MS
+1	Holding wind zone, distance, track intensity and the storm fixed, the hazard ratios for reaching below 5% (above 1 is sooner) are 0.96 (0.75 to 1.23) for the second quartile, 1.23 (0.97 to 1.57) for the third and 1.21 (0.95 to 1.53) for the most vulnerable.
+2	Holmes, FL
+1	Houston, AL
+1	Houston, GA
+1	Hover over or tap a county
+1	How complete the reports are
+1	How complete the reports are .
+1	How fast does it come back?
+2	How fast it comes back
+1	How fast it comes back , 10.
+1	How fast it comes back , 8.
+1	How much goes dark
+1	How much goes dark , 6.
+1	How much goes dark .
+1	How much was back by each storm's last report, under both bounds Share of the sites out at the peak that were back by the storm's last report, percent.
+1	How to cite
+1	How to cite ↓
+1	How to read it
+1	Hurricane Delta (AL262020) (Tropical cyclone report).
+1	I found no published evidence that utilities systematically put cell sites at the front of the restoration queue: Texas's critical-load rule gives listed customers notice of interruptions and says designation "does not guarantee the uninterrupted supply of electricity" (Public Utility Commission of Texas, 2018), and Florida's continuity-of-service rule asks utilities to restore service "within the shortest time practicable" without setting an order (Florida Public Service Commission, r. 25-6.044).
+1	I found no published rule for counting a site with several causes; reports for Idalia (2023) and Beryl (2024) say "The number of total cell sites out may differ from the sum of numbers of cell sites out by cause.
+1	I found no published study of the FCC's cell-site outages by social vulnerability.
+1	I put them side by side: 174 of the 178 FCC reports in scope, from 22 hurricanes, 2017–2026, linked to power-outage, storm-track and social-vulnerability data.
+1	I tested whether outages left from Laura and Sally explain the damage codes.
+1	I01
+1	I05
+1	I20
+1	I32
+1	I37
+1	I39
+1	I45
+1	IEEE Systems Journal, 3 (2), 174–180. https://doi.org/10.1109/JSYST.2009.2017396
+1	IEEE Systems Journal, 3 (3), 277–287. https://doi.org/10.1109/JSYST.2009.2026783
+1	IEEE. https://doi.org/10.1109/INTLEC.2011.6099777
+1	IEEE. https://doi.org/10.1109/INTLEC.2014.6972189
+74	Ian
+120	Ida
+1	Ida, Nicholas share 2 reports, so the "Reports used" column counts those reports for both storms.
+1	Ida: sites served over its always-listed counties moves by 12%; Helene: sites served over its always-listed counties moves by 31%; Michael: sites served over its always-listed counties moves by 13%; Zeta: sites served over its always-listed counties moves by 15%.
+39	Idalia
+1	If every undetermined storm-county had been power-first, power outages would lead 217 to 168, so the order is not settled by this data.
+1	If this were your data
+1	In 2011 IEEE 33rd International Telecommunications Energy Conference (INTELEC) (pp. 1–9).
+1	In 2014 IEEE 36th International Telecommunications Energy Conference (INTELEC) (pp. 1–8).
+1	In Forensic Engineering 2018 (pp. 1008–1016).
+1	In July 2008 the D.C.
+2	In all 22 storms, the FCC's last public report still showed cell sites out: 1,887 in total.
+1	In all 22 storms, the last report still showed sites out (1,887 in total).
+2	In storms from 2022 on, counties served by more mobile providers did not show a consistent difference in how long cell outages took to fall below 5% of sites.
+1	In the 17 storms whose reports print causes (2019 on), lost power and lost network connections, not damage to the sites themselves (6.4% of sites out, 95% interval 2.4 to 14.8), account for most reported site outages (site-reports, pooled), and county-reports where a larger share of electricity customers had no power tend to have a larger share of cell sites out.
+1	In the data repository: the changelog , the errata , and the versioning rules in docs/update_procedure.md .
+1	In the data repository: the reconciliation pass rates and the validation counts in DATASHEET.md ; the external headline check in data/derived/external_headline_check.csv .
+1	In the data repository: the storm coverage summary in docs/STORM_COVERAGE.md , every event in docs/storm_inventory.csv , and the search log in docs/gap_audit_2026-11-28.md .
+1	In the median storm, half the sites out at the peak report were back by the second daily report after it; the largest storms took two to three days.
+1	In the other 10, the season report differs from the FCC's daily reports themselves (details in the methods and the data repository).
+1	In the other 10, the season report differs from the daily reports themselves ("Ours" is computed from the daily report's county rows); no data were changed because of the check.
+1	Including storms before 2022 (network data from after the storm)
+3	Intervals from the county bootstrap treat counties within a storm as independent, so they may be somewhat narrow.
+1	Intervals marked county bootstrap treat counties hit by the same storm as independent, so they may be somewhat narrow.
+1	Intervals.
+49	Irma
+1	Irwin, GA
+19	Isaias
+1	Isaias's first report counted 627 of 4,033 cell sites out (15.5%) across its reporting area; by its last report, 75 (1.8%) were out.
+1	Isaias: peak share of cell sites out by county, with the storm's track Each county's highest share of sites out across Isaias's reports, percent.
+1	Isaias: the 15 counties with the highest peak share of sites out Each county's highest share of cell sites out across Isaias's reports, percent; the 15 highest.
+1	It did not print them for Harvey, Irma, Nate, Florence, Michael, Barry, Dorian, Sally, Zeta, Ida and Nicholas.
+1	It is 149,909 in the first report (Aug 26) and peaks at 283,593 on Aug 29, so the FCC report's 'about 150,000' matches the first report, not the most at any point.
+2	It is counted in the peak and wind columns only.
+1	It is kept where only same-time comparisons are made (the power-cell correlations).
+1	It is left out of anything that places it on Laura's timeline (peak timing, recovery, waiting times, rule periods, the power overlay chart), with one exception: the coverage heatmap shows it as a marked (outlined) cell.
+1	It shows each storm and each period's median and range, and lists the flags.
+1	It stays in the published panel, flagged pre_onset_likely_marco.
+1	It's written for emergency managers, utilities, carriers, regulators, and anyone who has lost signal in a storm.
+1	Its counts agree with the FCC's own 2017 season report in 60 of 70 comparable figures.
+1	Its own DOI is doi:10.5281/zenodo.24734060 . python run_all.py rebuilds the panel and results.json from the archived inputs, and a test checks the rebuilt files against the published ones byte for byte.
+1	J.
+2	Jackson, FL
+1	Jackson, MS
+1	Jasper, MS
+1	Jeff Davis, GA
+1	Jefferson Davis, MS
+2	Jefferson, FL
+1	Jenkins, GA
+1	Johns, FL
+1	Johnson, GA
+1	Jones, MS
+1	Journal of Information Policy, 12 , 195–233. https://doi.org/10.5325/jinfopoli.12.2022.0003 Describes the access limits on NORS/DIRS data that make an open panel useful.
+1	Journal of Infrastructure Preservation and Resilience, 7 , 14. https://doi.org/10.1186/s43065-026-00176-0 Simulates where cell coverage is likely to be lost (Ann Arbor, Michigan, under high winds); this work uses observed outages.
+1	Kemper, MS
+1	Kind
+1	Known FCC inconsistency in a printed state total (rows confirmed)
+1	Known FCC inconsistency in the headline
+1	Krishnamurthy, V., & Kwasinski, A.
+1	Kwasinski, A.
+1	Kwasinski, A., Weaver, W.
+1	L., & Krein, P.
+1	Lafayette, FL
+1	Lake, FL
+1	Lamar, MS
+1	Lanier, GA
+1	Last report
+1	Late dark cells can reflect a reporting area narrowed to a few hard-hit counties (Laura).
+1	Lauderdale, MS
+77	Laura
+1	Laura's correlation includes its report of 2020-08-25, the combined Marco–Laura report: same-time co-movement of power and cell outages doesn't depend on which storm caused the outage.
+1	Laura's report of 2020-08-25 (the combined Marco–Laura report) is left off Laura's line.
+1	Laura's report of 2020-08-25 (the combined Marco–Laura report) is not a step on Laura's slider.
+1	Laura's report of 2020-08-25 is the FCC's combined report for Marco and Laura, keyed to Laura; it falls 0.9 days before Laura's 34-knot winds reached a study-state county, so its outages are likely Marco's.
+1	Laura's report of 2020-08-25, kept off Laura's timeline (the combined Marco–Laura report), also prints backup power for 52 counties, with 0 sites on backup power.
+1	Laura: apart from the combined Marco–Laura report, its one report with backup power prints it for 3 of 38 counties, so it is left out of comparisons.
+1	Laurens, GA
+1	Lawrence, MS
+1	Leake, MS
+1	Lee, AL
+1	Lee, GA
+1	Leon, FL
+1	Letter from Chairwoman Jessica Rosenworcel to Representative Morgan Griffith on communications after Hurricane Helene . https://docs.fcc.gov/public/attachments/DOC-409030A2.pdf
+1	Levy, FL
+1	Liberty, FL
+1	Liberty, GA
+1	Limitations (Data & methods): Cause-field limitations .
+1	Limitations (Data & methods): EAGLE-I denominators .
+1	Limitations (Data & methods): Exposure model (chapter 7), checked for calibration .
+1	Limitations (Data & methods): Mobile and fixed providers (chapter 9) .
+1	Limitations (Data & methods): Sensitivity displays .
+1	Limitations (Data & methods): Times and censoring , Intervals .
+1	Limitations (Data & methods): Times and censoring .
+1	Limitations (Data & methods): Validation .
+1	Limitations (Data & methods): Waiting-time model (chapter 8) , Intervals .
+1	Limitations (Data & methods): What the FCC's numbers measure , Reading the reports .
+1	Limitations (Data & methods): What the FCC's numbers measure , Times and censoring .
+1	Limitations (Data & methods): What the FCC's numbers measure .
+1	Lincoln, MS
+1	Listed county printed with no sites (no data row)
+1	Loading counties…
+1	Loading…
+1	Long, GA
+1	Look up a county
+1	Lost power at the site is the largest cause the FCC records Shares of cell sites out, pooled over 17 storms with cause columns, percent.
+1	Lowndes, AL
+1	Lowndes, GA
+1	M., Shinozuka, M., Tierney, K., Wallace, W.
+1	M5a
+1	MDRI is the FCC's Mandatory Disaster Response Initiative (FCC 22-50).
+1	Macon, AL
+1	Macon, GA
+1	Madison, FL
+1	Madison, MS
+1	Main model
+1	Mandatory DIRS (FCC 24-5 and DA 25-74) from February 20, 2025 (Federal Register 2025-00495); FCC 26-34 adopted May 20, 2026 (Federal Register 2026-13155, 91 FR 39516, June 30, 2026).
+1	Map: where cell sites were out, report by report
+1	Marengo, AL
+1	Marion, FL
+1	Marion, GA
+1	Marion, MS
+1	McIntosh, GA
+1	Mean predicted %
+1	Median days (95% interval)
+1	Median days to stay below 5% (95% interval)
+1	Medians, with the range of observed values in parentheses; censored storms are counted separately, and a median is given only when censoring cannot change it.
+1	Methodology for assessing the resilience of networked infrastructure.
+1	Methods
+89	Michael
+1	Michael report
+1	Michael report figure
+1	Michael's reports print 261 sites served in Jefferson County, Florida, against a median of 40 in later storms' reports: an apparent FCC denominator error, kept as printed.
+1	Miller, GA
+36	Milton
+3	Mississippi
+1	Mitchell, GA
+1	Mitsova, D., Escaleras, M., Sapat, A., Esnard, A.-M., & Lamadrid, A.
+1	Mitsova, D., Esnard, A.-M., Sapat, A., & Lai, B.
+1	Mobile and fixed providers (chapter 9).
+2	Mobile providers
+1	Mobile providers .
+1	Mobile providers covering at least half the county's area
+2	Mobile, AL
+1	Mobile, any coverage, count as a number
+1	Mobile-provider counts show no consistent difference.
+2	Monroe, AL
+1	Montgomery, AL
+1	Montgomery, GA
+1	Most cell sites have batteries that "can power the cell sites for four to eight hours", and the use of fixed generators "varies by company and by site" (FCC, 2025a; on batteries, also City of New York, 2013), so a grid outage that lasts longer can take a standing site off the air.
+1	Most sites on backup power in one report
+1	Muscogee, GA
+1	NOAA National Centers for Environmental Information.
+1	Nassau, FL
+9	Nate
+2	Nate (note)
+1	Nate: its last report is its peak, so the share still out is 100% by construction.
+4	Nate: no report after its peak, so no recovery could be observed.
+1	National Hurricane Center.
+1	National Hurricane Center. https://www.nhc.noaa.gov/data/tcr/AL262020_Delta.pdf
+1	National SVI quartile cut points
+1	Natural Hazards, 94 (2), 689–709. https://doi.org/10.1007/s11069-018-3413-x
+1	Neshoba, MS
+1	Newton, MS
+20	Nicholas
+1	Nicholas: its 2 reports are shared with Ida, so its record is short.
+14	Nicole
+2	Nicole (note)
+1	Nicole: its last report is its peak, so the share still out is 100% by construction.
+4	Nicole: no report after its peak, so no recovery could be observed.
+1	No cause given %
+1	No headline % printed (rows confirmed, totals reconcile; computed used)
+1	No provider is named.
+1	No report is excluded.
+1	No result on this page uses them, and none has been set against the cell-site outages. data/analysis/context/ .
+1	None: every report in scope passes validation.
+1	Not explained, as I37.
+3	Not explained.
+2	Not in county list
+4	Not shown.
+1	Note on counts.
+11	Note.
+1	November 22, 2026
+1	November 28, 2026
+1	Numerical modeling of power delivery and telecommunications infrastructure for Hurricanes Harvey and Irma.
+1	OMB then "rejected the proposed information collection that was a prerequisite to the rules taking effect"; in the FCC's words, the Commission "stated its intent to revise the backup power requirements, and the D.C.
+1	Observed %
+1	October 2018 Hurricane Michael's impact on communications: Preparation, effect, and recovery (PS Docket No. 18-339). https://docs.fcc.gov/public/attachments/DOC-357387A1.pdf
+1	October 2018 Hurricane Michael's impact on communications: Preparation, effect, and recovery (PS Docket No. 18-339; DOC-357387A1). https://docs.fcc.gov/public/attachments/DOC-357387A1.pdf
+1	Odds ratios: inside 64-knot winds 43.4 (20.0 to 94.1), 50-64 knots 21.2 (12.0 to 37.5), 34-50 knots 7.0 (4.2 to 11.5), log distance 0.87 (0.68 to 1.10), per 10 knots 1.08 (0.91 to 1.28).
+1	Of 178 reports in scope, none is excluded (every one passes validation) and 4 have county rows only outside the ten study states (Irma, 2017-09-07 to 2017-09-10: Puerto Rico and the U.S.
+1	Of these, 22 are in this dataset; 20 are other hazards, out of scope here; 5 are pending: their FCC pages or reports have not been read; 4 are candidate modules; 1 cannot be obtained.
+2	Okaloosa, FL
+1	Olukola et al.
+2	Olukola, O., Addeh, O.
+1	One grouping suggests a faster fall for counties with four or more providers, but that association does not hold when the count is used directly or when flagged reports are left out, and some other coverage measures point the other way.
+1	Only 6 to 11 of 20 storms reached 90% restored before their reports ended: 6 if counties that leave the reports are counted as still out, 11 if they are counted as restored.
+1	Only counts are kept: no provider is named or identified.
+1	Only transport is defined in the reports, in a footnote: "These are cell sites that are out due to issues with the (typically wireline) networks that route communications traffic to and from the cell sites" (Hurricane Ida report, August 31, 2021, DOC-375367A1); damage and power are not defined.
+1	OpenFEMA Disaster Declarations Summaries v2 [Data set]. https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries Context tables: Registration Intake and Individuals Household Program v2 , https://www.fema.gov/api/open/v2/RegistrationIntakeIndividualsHouseholdPrograms , and Housing Assistance Program Data - Renters v2 , https://www.fema.gov/api/open/v2/HousingAssistanceRenters .
+1	Opening comments of the Public Advocates Office on Administrative Law Judge's ruling requesting comment on closing Rulemaking 18-03-011 . https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M465/K594/465594846.PDF
+1	Order
+1	Order instituting rulemaking to update communications emergency preparedness and network resiliency program (R.25-07-014; issued August 1, 2025). https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M575/K209/575209768.PDF
+1	Original day 0 (first landfall)
+1	Our Oct 15 report has 3 of Alabama's 759 sites out (0.40%, 99.6% in service); Alabama's last site out is reported through Oct 18 (1 site), and Alabama leaves the reports from Oct 19.
+1	Our rows agree with the report's printed total for Puerto Rico and the USVI together, 31.1% (576 of 1,850).
+2	Ours
+1	Outlined cell: Laura's report of 2020-08-25, the combined Marco–Laura report, before Laura's winds arrived (shown here as the one exception to keeping it off Laura's timeline; see Laura's note in chapter 2).
+2	Outside notice area
+1	Outside the strongest winds those failures are plausibly fewer, which would fit the smaller share there; this dataset does not test it.
+1	Over-attributed %
+1	Over-attributed (beside, not netted)
+1	Over-attribution is shown beside the others and never netted against unattributed sites.
+1	Overview
+1	P., & Berg, R.
+1	P., . . .
+662	P0
+2	P0: neither rule (DIRS activated before May 1, 2024)
+224	P1
+2	P1: MDRI in force, DIRS voluntary (May 1, 2024 to February 19, 2025)
+2	P2: MDRI and mandatory DIRS (February 20, 2025 to June 29, 2026)
+12	P3
+2	P3: MDRI and mandatory DIRS as modified by FCC 26-34 (from June 30, 2026)
+1	PNAS Nexus, 2 (10), pgad295. https://doi.org/10.1093/pnasnexus/pgad295
+1	Panels in date order; rule periods marked in orange.
+1	Part I: What happens when the network goes dark
+1	Part II: Why it goes dark
+1	Part III: Who waits longest
+1	Part IV: What the public record can and can't tell us
+1	Peach, GA
+2	Peak % out
+1	Peak report
+1	Peak share of cell sites out, by distance to the track Sum of county peak sites out over sum of sites served, percent, by distance from the county's internal point to the storm track.
+1	Peak share of cell sites out, by storm Share of sites served that were out in each storm's report with the most sites out, percent, with 95% county-resampling ranges (a county bootstrap of the printed total).
+1	Peak share of cell sites out, by wind zone Sum of county peak sites out over sum of sites served, percent, by the strongest wind radius the county fell inside.
+1	Peak sites out
+1	Peaks are shares of each storm's own reporting area, which ranges from a few counties to hundreds, so a small share can hide a large count and the reverse.
+1	Pearl River, MS
+1	Pending: Hurricane Matthew (2016), Tropical Storm Henri (2021), Hurricane Lee (2023), Tropical Storm Ernesto (2024) and Hurricane Sandy (2012).
+2	Period
+1	Perry, AL
+1	Perry, MS
+1	Peskin, A.
+1	Pierce, GA
+1	Pike, AL
+1	Play
+1	Points are the FCC's reports;
+1	Possibly Florida and the USVI together: the Sep 17 report prints 4.0% for Florida (584 of 14,730 sites), while Florida and the USVI together give 4.29% (637 of 14,836).
+1	Power
+1	Power %
+1	Power fell below 5% first
+1	Power first
+1	Power outages and cell outages, storm by storm Share of electricity customers (meters) without power and share of cell sites out, percent, in each report over the counties matched to EAGLE-I in that report, by days since the storm's 34-knot winds arrived.
+1	Probably the Sep 13 value repeated: the Sep 14 report prints 53.8% (57 of 106 sites), and 54.7% is the Sep 13 figure (58 of 106).
+1	Provider count as a number
+1	Provider counts come from the FCC's Broadband Data Collection public data (National Broadband Map, "Provider Summary by Geography Type"), downloaded through the FCC's Public Data API with an account and token, at most one call every 6.5 seconds (the API allows 10 per minute).
+1	Provider counts describe reported coverage (mobile providers covering at least half the county's area, in the FCC's Broadband Data Collection release before the storm), not which networks were out.
+1	Public Advocates Office, California Public Utilities Commission.
+1	Public DIRS tables combine all providers, so differences between providers' networks in different counties cannot be seen.
+1	Public Utility Commission of Texas.
+1	Published evidence on power outages, not cell service, finds a gap: across eight Atlantic hurricanes from 2017 to 2020, a one-decile change in the SVI's socioeconomic theme was associated with a 6.1% change in how long counties waited for power to return to 95% of customers (Ganz et al., 2023, abstract), and after Winter Storm Uri and Hurricane Ida, areas with lower incomes had longer median outages (Coleman et al., 2023); Mitsova et al.
+1	Published evidence points the same way: after Hurricane Katrina the FCC's review panel found that base stations were in general "not destroyed" and that most wireless outages were "due to a lack of commercial power or a lack of transport connectivity" (FCC, 2007), and a site survey found the main cause of outage was "lack of power due to fuel supply disruptions, flooding and security issues" (Kwasinski et al., 2009).
+1	Published evidence suggests a possible reason: in Bay County after Hurricane Michael, the FCC's figure shows sites out for lost power "were restored much more quickly" than sites out for backhaul; the report, citing a provider filing, suggests generators, being "easier to pre-deploy and activate", "could account for the fast decline" in power-caused outages (FCC, 2019); providers also deploy cells on wheels for supplemental coverage (FCC, 2019) and portable generators at sites without fixed ones (FCC, 2025a).
+1	Published evidence: after Hurricane Michael the FCC found that "aerial fiber was most susceptible to damage during the hurricane (e.g., wind damage, trees on wires)" (FCC, 2019), and after Katrina the review panel found that "the duration of power outages far outlasted most generator fuel reserves" (FCC, 2007).
+1	Published evidence: in Bay County after Hurricane Michael, power-caused outages fell faster than backhaul-caused ones (FCC, 2019), and backhaul outages "began to increase in the days following the storm", many from the recovery itself, as crews clearing debris or replacing utility poles cut fiber; one backhaul provider told the FCC that crews restoring utility poles had cut its property "at least 33 times", and the power company told the FCC its own investigation found it had cut newly installed fiber "four (4) times" (both in FCC, 2019).
+1	Puerto Rico's 78 rows in the Sep 9 report give 29.3% (511 of 1,743 sites; the report prints no Puerto Rico total that day), and no state or combination of states in the report gives 19.3%.
+1	Pulaski, GA
+1	Putnam, FL
+2	Q1 (least)
+2	Q2
+2	Q3
+2	Q4 (most)
+1	Quartiles of the at-risk counties' SVI 2022 national percentiles.
+1	Quitman, GA
+2	R.
+1	Randolph, GA
+1	Rank correlation (95% interval)
+1	Rankin, MS
+1	Reading the reports.
+1	Recommendations of the Independent Panel Reviewing the Impact of Hurricane Katrina on Communications Networks (Order on reconsideration, FCC 07-177). https://docs.fcc.gov/public/attachments/FCC-07-177A1.pdf
+1	Recovery curves for every storm, under both bounds Share of the sites out at the peak that were back, percent, by days since the peak.
+1	Recovery was already shortening across P0: not triggered.
+2	Reed, D.
+1	References
+1	Related work
+4	Report
+1	Report (days since 34-kt winds arrived)
+1	Report dates
+1	Reporting was voluntary before February 20, 2025 and mandatory after; from June 30, 2026, FCC 26-34 exempts providers that do not own or operate their own facilities or infrastructure in the activation area (DIRS stays mandatory for those that do).
+3	Reports
+1	Reports excluded
+1	Reports for Idalia (2023) and Beryl (2024) say so: "The number of total cell sites out may differ from the sum of numbers of cell sites out by cause.
+1	Reports used
+1	Reports with backup power
+1	Reproduce it.
+1	Resilient networks (Notice of proposed rulemaking, FCC 21-99). https://docs.fcc.gov/public/attachments/FCC-21-99A1.pdf
+1	Resilient networks (Notice of proposed rulemaking, FCC 21-99). https://docs.fcc.gov/public/attachments/FCC-21-99A1.pdf; Federal Communications Commission.
+1	Resilient networks (Second report and order, FCC 24-5), effective April 11, 2024 (Federal Register 2024-07402), with compliance required from February 20, 2025 (DA 25-74; Federal Register 2025-00495, 90 FR 6839); Federal Communications Commission.
+1	Resilient networks (Third further notice of proposed rulemaking and order on reconsideration, FCC 25-45), Appendix E. https://docs.fcc.gov/public/attachments/FCC-25-45A1.pdf
+1	Resilient networks (Third report and order, FCC 26-34).
+1	Resilient networks (Third report and order, FCC 26-34; adopted May 20, 2026). https://docs.fcc.gov/public/attachments/FCC-26-34A1.txt
+1	Resilient networks; Mandatory Disaster Response Initiative (Report and order, FCC 22-50), adopted June 27, 2022. https://docs.fcc.gov/public/attachments/FCC-22-50A1.pdf Compliance from May 1, 2024, per the FCC's MDRI page (https://www.fcc.gov/node/254876, accessed November 23, 2026).
+1	Restoration of cell phone services: Hurricane Helene (CRS In Focus IF12779).
+1	Retrieved November 25, 2026, from https://github.com/ac5907846/grid-to-lifeline-site Florida only, the companion to a manuscript under review, with no licence stated; this work covers ten states under CC BY 4.0.
+1	Rows confirmed across lines the PDF text splits (4.0.0)
+2	Rule period
+1	Rule periods are marked at the right.
+1	Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's changes from June 30, 2026 (Federal Register publication).
+1	Running on backup power
+1	Running on backup power .
+1	Russell, AL
+1	S.
+1	SVI is correlated with rurality, terrain and network density; any of these, or other differences between counties, may be associated with both SVI and restoration times.
+1	SVI quartile
+1	SVI quartiles are of the at-risk storm-counties' national percentiles; on the national cut points only 19 storm-counties fall in the lowest quartile.
+1	SVI range
+41	Sally
+2	Same report
+2	Santa Rosa, FL
+1	Schley, GA
+1	Scientific Data, 11 , 271. https://doi.org/10.1038/s41597-024-03095-5
+1	Scott, MS
+1	Screven, GA
+1	Season report
+1	Season report figure
+1	Seminole, GA
+2	Sensitivity display
+1	Sensitivity display, not a finding: if counties that leave the reports while still out are counted as having fallen below 5% at their next unreported report, the third and fourth quartiles reach it sooner (hazard ratios 1.36 [1.08, 1.72] and 1.35 [1.08, 1.68]).
+1	Sensitivity displays for the most vulnerable quartile's hazard ratio (above 1 = reaches below 5% sooner; 95% interval):
+1	Sensitivity displays.
+3	Sensitivity.
+1	Share (95% storm-bootstrap interval)
+1	Share of peak still out
+1	Share of those sites served
+1	Show references
+1	Show related work
+1	Show sources
+1	Simpson, MS
+2	Site-days lost
+1	Site-days lost (median 2,099, range 58 to 21,799, 20 storms) count only to each storm's last report.
+1	Site-days lost, peak to last report
+1	Sites out
+1	Sites out (95% county-resampling range)
+1	Sites out at peak
+2	Sites served
+1	Sites served held at each county's peak (plan item 2)
+1	Sites served in the counties reporting it
+1	Sites still out
+1	Sites-served counts jump at a rule date, or move more than 10% within a storm: triggered.
+1	Small panels, one per storm, each with a line for cell sites out and one for customers without power.
+1	Small panels, one per storm, each with two rising lines from 0% at the peak; where the dashed line sits above the solid one, counties left the reports while still out.
+1	Smith, MS
+1	So the counts here describe the network, not how many people lost service.
+1	So who reports can change between storms.
+2	Social vulnerability
+2	Social vulnerability .
+1	Socioeconomic vulnerability and differential impact of severe weather-induced power outages.
+1	Socioeconomic vulnerability and electric power restoration timelines in Florida: The case of Hurricane Irma.
+1	Solid: counties that leave the reports keep their last reported outages, with the 95% county-bootstrap band.
+6	Source: FCC DIRS Communications Status Reports.
+1	Source: FCC DIRS; CDC/ATSDR SVI 2022.
+1	Source: FCC DIRS; NHC GIS best track; U.S.
+1	Source: FCC DIRS; NHC HURDAT2 and GIS best track.
+1	Source: FCC DIRS; NHC HURDAT2 and GIS best track; Census Gazetteer.
+1	Source: FCC DIRS; NHC; model in the methods.
+2	Source: FCC DIRS; ORNL/DOE EAGLE-I.
+1	Sources
+1	Spivey ·
+3	Spivey, T.
+1	St.
+1	StEER: Hurricane Ian preliminary virtual reconnaissance report (PVRR) (PRJ-3709) [Data set].
+1	State
+2	State total missing
+1	Stated headline differs from the computed share (computed used)
+1	Stewart, GA
+1	Still out in the FCC's last report: a median of 8.9% of the storm's peak sites out (20 storms).
+1	Stone, MS
+10	Storm
+1	Storm Events Database: Bulk details files, 2017–2026 (context tables) [Data set]. https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/ National Weather Service.
+1	Storm coverage and known gaps
+3	Storm-counties
+1	Storm-counties (all)
+1	Storm-counties (storms)
+1	Storm-counties at risk
+2	Storms
+1	Storms in date order.
+1	Storms without EAGLE-I data (Isaias) are not included, and Nate and Nicholas have no county at or above 5% of sites out.
+1	Strongest wind (kt)
+1	Strongest wind at nearest track point (kt)
+1	Sumter, AL
+1	Sumter, FL
+1	Sumter, GA
+1	Sustainability, 11 (2), 516. https://doi.org/10.3390/su11020516
+1	Sustainable Cities and Society, 92 , 104491. https://doi.org/10.1016/j.scs.2023.104491
+1	Suwannee, FL
+1	T.
+1	T., Lee, G.
+1	Talbot, GA
+1	Tallapoosa, AL
+1	Tattnall, GA
+1	Taylor, FL
+1	Taylor, GA
+1	Telecommunications power plant damage assessment for Hurricane Katrina: Site survey and follow-up results.
+1	Telecommunications: FCC assisted in Hurricane Maria network restoration, but a clarified disaster response role and enhanced communication are needed (GAO-21-297). https://www.gao.gov/products/gao-21-297 An audit of the FCC's role after Hurricane Maria; not an outage dataset.
+1	Telecommunications: FCC should improve monitoring of industry efforts to strengthen wireless network resiliency (GAO-18-198). https://www.gao.gov/products/gao-18-198 An audit of the FCC's role and of industry efforts; not an outage dataset.
+1	Telfair, GA
+1	Ten dots near the diagonal at both ends, with the middle deciles scattered on either side.
+1	Terrell, GA
+1	That reading is not confirmed: the chart's other Florida points are Florida alone.
+1	The "Why this happens" boxes sit beside the findings they explain:
+1	The CPUC's 2025 rulemaking order (R.25-07-014) reported that from 2021 to 2023 "the percentage of wireless HFTD Tier 2 and 3 Facilities with 72 hours of backup power increased 54%", that about 28% of those wireless sites "remain susceptible to service outages" at sites deemed infeasible for backup power (the order notes the program does not "establish a process to confirm infeasibility"), and that the CPUC "has allowed the use of mobile backup generators" to count toward the requirement (California Public Utilities Commission, 2025).
+1	The Environment for Analysis of Geo-Located Energy Information's recorded electricity outages 2014-2025 (Version 4) [Data set]. figshare. https://doi.org/10.6084/m9.figshare.24237376.v4
+1	The FCC printed sites operating on backup power for 11 of 22 storms: in every report for Ian, Nicole, Idalia, Beryl, Debby, Francine, Helene, Milton and Isaias, in two reports for Laura (one of them the combined Marco–Laura report of 2020-08-25) and in one for Delta.
+1	The FCC printed sites operating on backup power for 11 of 22 storms; the most in one report was 1,990 sites, in Helene.
+1	The FCC report's own 'twenty-seven percent' for Sep 11 (I08) is consistent with either.
+1	The FCC report's own text gives 'fifty-four percent' for Sep 14 (I09), which matches the report.
+1	The FCC's 2017 Atlantic Hurricane Season Impact on Communications report (DOC-353805A1, August 2018) gives 80 county or state figures for Harvey and Irma; 70 can be set against the daily reports. 60 agree, 4 of them once the season report's dropped decimals are allowed for.
+1	The FCC's Disaster Information Reporting System (DIRS) publishes, for each activated storm, a daily county table of cell sites served and out.
+1	The FCC's listing and the stored files give 52 events.
+1	The FCC's own 2017 season summary differs from its daily reports in 10 of 70 comparable figures.
+1	The FCC's own text in that report (Helene, 2024-09-28, DOC-405893A1) says "5.6% (up from 0.2% yesterday)" of cell sites were out, while its table gives 12.1% (4,562 of 37,717).
+1	The FCC's proposed worksheet list names the fields "Cell Sites Out Due to Cell Site Damage by County", "Cell Sites Out Due to Transport by County" and "Cell Sites Out Due to No Power at Cell Site by County" (FCC 25-45, Appendix E; the same list is in the draft attached to the FCC 26-34 fact sheet).
+1	The FCC's public reports end when DIRS is deactivated, so the last sites are usually not seen coming back.
+1	The FCC's report on Hurricane Michael (DOC-357387A1, May 2019) gives 12 figures in its text. 8 can be tested against the daily reports: 7 match or are consistent, and 1 differs.
+1	The FCC's reporting area narrows as outages fall, so a county leaving the reports is consistent with recovery but does not prove it.
+1	The FCC's reporting often ended before recovery could be confirmed: only 6 to 11 of 20 storms reached 90% restored within the reports.
+1	The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).
+1	The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).); and NOAA NCEI Storm Events surge, flood and wind flags and damage by storm and county (the NCEI files themselves are not redistributed).
+1	The Olukola et al.
+1	The Sep 11 report prints 27.4% for Florida (3,973 of 14,502 sites), its rows give the same, and no combination of states in the report gives 27.1%.
+1	The Sep 2 report prints 2.0% (193 of 9,611 sites), its rows give the same, and no state or combination of states in it gives 3.6%.
+1	The Sep 5 report prints 1.73% (73 of 4,200 sites), and the FCC report itself gives 1.7% for Sep 5 on p. 7 (para. 15) and in its chart (H22).
+1	The USVI alone is 49.0% (47 of 96).
+1	The activation covered 81 areas, but the Sep 7 report lists 41 municipios and the 3 USVI counties.
+1	The analysis plan was committed before the analyses it specifies were run.
+1	The analysis plan was written and committed before any recovery result was computed, but after some figures had been seen while the parser was built and checked (the plan lists them).
+1	The backup-power column is printed in 70 of 174 reports in the panel, and 0 of 178 reports were excluded from the analysis.
+1	The chart plots the point at 19.3%, below the 25.0% of Sep 10.
+1	The chart plots the point at 3.6%, matching its label.
+1	The cleaned county-report panel (DIRS fields only, with out_unattributed and out_overattributed kept apart) is published under CC BY 4.0: download the CSV .
+1	The closest is HABRI, an index of broadband outage risk for North Carolina and Tennessee built by Andrews and Hollman and published by the Benton Institute, which includes a community coping-capacity component and was checked against the outages providers reported to the FCC after Helene across North Carolina's 100 counties (Andrews, 2026); it estimates risk rather than comparing recovery by vulnerability, so this result has no direct comparison.
+1	The code is MIT-licensed.
+1	The column was printed only for the storms named above, so the storms are not compared across rule periods.
+1	The commit is in a private repository, so its date is the author's own record; the first public copy, with its SHA-256, is version 2.0.0 (November 23, 2026), and the hash shows the file has not changed since.
+1	The county bootstrap (chapters 2 to 5 within each storm; chapters 8 and 9 across storm-counties) resamples counties as if they were independent.
+1	The data
+1	The data and code are public and archived on Zenodo; how to cite them is in the Data & methods tab.
+1	The data and code, in general (all versions)
+1	The data repository (from version 3.2.0) adds three descriptive tables under a written addendum committed before their sources were downloaded: cable and wireline subscribers out as each report prints them (178 reports, by area or state, with each printed previous-day figure checked against the previous report); FEMA Individual Assistance by storm and county (537 storm-counties with assistance declared; OpenFEMA, used under its terms: This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.
+1	The difference disappears if those counties are instead kept at risk to the storm's last report (1.09 [0.88, 1.36] and 1.12 [0.89, 1.41]).
+1	The dot and lower end: counties that leave the reports keep their last reported outages.
+1	The effects of infrastructure service disruptions and socio-economic vulnerability on hurricane recovery.
+1	The files are the FCC's current revisions of those releases (the 2022-06-30 release revised May 10, 2024; the 2023-06-30 release revised December 24, 2025; the 2024-06-30 release revised July 27, 2026; the 2026-06-30 release revised November 10, 2026), so the counts include the FCC's later corrections.
+1	The five worst-hit counties (Okaloosa, Walton, Holmes, Santa Rosa and Washington) are all in the Florida Panhandle, near the track, on the coast and inland. 31 of Isaias's 44 counties fell inside its 34-knot winds and 3 inside its 64-knot winds; its strongest wind at the point of the track nearest a county was 97 knots.
+1	The full decision log, with who proposed and who decided each step, is in the data repository: docs/decisions.md .
+1	The full list is in docs/analysis_plan.md .
+1	The gap audit records, for each of 9 gaps, what was searched, what was found and not found, and what has not been searched yet: Site-level backup power and backhaul, The battery-to-outage transition, How social vulnerability is measured, Hazard beyond the wind radii, After DIRS is deactivated, Coverage of other storms, California's backup-power mandate, Delta and Zeta cause coding and External review.
+1	The hazard model covers 8 of the 9 storms (262 counties); a storm whose effect cannot be estimated stays in the raw table.
+1	The headline shares above include every storm; without Delta and Zeta, damage falls from 6.4% to 4.2%.
+1	The high damage shares remain unexplained (data/derived/cause_carryover_check.csv); Delta and Zeta are flagged anomalous (data/derived/cause_quality_flags.csv).
+1	The inputs, code and outputs are in the data repository ts2427/when-the-network-goes-dark-data , archived on Zenodo.
+1	The known FCC inconsistencies, each checked against the PDF:
+1	The last stretch to 90% is not observed in 14 of 20 storms if leaving counties are counted as still out, or 9 if they are counted as restored, because the reports stop.
+1	The lookup needs JavaScript.
+1	The main model and its sensitivity displays give 15 exploratory provider-measure estimates, with no adjustment for multiplicity; 5 of their intervals exclude 1, 4 of them in the slower direction.
+1	The map is drawn with D3 and topojson-client (ISC licence), served from this site.
+1	The map needs JavaScript.
+1	The matched counties narrow as the FCC's reporting area shrinks (Harvey 31 to 2; Florence 55 to 15; Michael 85 to 13; Laura 94 to 4; Sally 24 to 10; Delta 91 to 8; Zeta 118 to 14; Ida 68 to 7; Ian 54 to 3; Idalia 38 to 6; Francine 43 to 21; Helene 143 to 4 counties, first to last report), so late values describe only the counties still reported.
+1	The median share of a storm's peak still out at its last report is 8.9% (20 storms).
+1	The mix can differ by terrain: for Helene, Olukola et al.
+1	The most vulnerable quartile's hazard ratio is 1.21 (0.95 to 1.53), consistent with no difference.
+1	The orange line is the NHC best track.
+1	The order depends on 50% versus 90%, or on the treatment of censoring: triggered.
+1	The other 4 are statements with no number to test ("little change", "within 48 hours"), shown beside our series.
+1	The page asks four questions: How much of the network goes dark?
+1	The page counts 178 reports in scope. 174 of them have county rows in the study states; 177 print a headline percent of sites out (Nate's DOC-347137A1 prints none), the base of the headline checks; and the per-storm table below sums to 176 because 2 reports are shared by Ida and Nicholas.
+1	The page groups storms by these rule periods, using each storm's DIRS activation date:
+1	The page uses the table, as for every report; the report is flagged as a headline mismatch (methods). ↩
+1	The peak-by-storm chart is in Overview .
+1	The plan file as committed is published in the data repository ( docs/analysis_plan_as_committed_9fc17a4.md ), SHA-256 d4aa966e3874d69bc256bbe1c8d1153da9fb35429551d2bae25403e61db1dd8e , so it can be checked against later changes.
+1	The plan lists the figures that had been seen before it was committed; it is not blind to them.
+1	The plan was committed on November 22, 2026, in the project's private version-controlled repository (commit 9fc17a4), before any recovery result was computed, and after some figures had been seen while building and checking the parser (listed in docs/analysis_plan.md ).
+1	The plan's display without the Helene-Milton overlap counties was missed and run late (2026-11-28; DEVIATIONS.md ): without the 47 counties listed in both storms' reports (of Milton's 52), the median storm peak is 7.5% (published 9.8%): Milton's own peak falls from 12.3% to 2.3% on its 5 remaining counties, and Helene's rises from 12.1% to 16.6%; the median time to 50% restored 2.0 days (published 2.0), the odds ratio inside 64-knot winds 53.9 (published 43.4), and the most vulnerable quartile's hazard ratio 1.22 (0.95 to 1.58) (published 1.21 (0.95 to 1.53)); every value is in data/derived/sensitivity_helene_milton_overlap.csv .
+1	The plan's red flags (any one rules out the plan's "coincided with" wording for the rule periods):
+2	The power coupling
+1	The power coupling .
+1	The printed headline % out differed from the report's own county rows by more than 0.2 points in 11 of 177 reports with a headline; 1 printed no headline. 0 of 178 reports lack a state total, 35 of 178 list a county in the table but not in the report's own county list, and 9 of 178 include counties outside the storm's notice area.
+1	The public reports can't yet show whether the FCC's 2024–2026 rule changes coincided with any change in recovery: one rule period has no storm, another has only Isaias, and the sites-served counts shift within storms by as much as 31%.
+1	The published panel keeps a column for whether a county had a FEMA declaration for that storm, as context for reuse; no result on this page uses it. poweroutage.us is not used.
+1	The raw curves suggest a slower start in the first three days: 14% of the most vulnerable quartile's storm-counties were below 5% by day 3, against 22% to 25% in the other quartiles.
+1	The reports can't yet show whether the 2024–2026 rule changes coincided with any change in recovery.
+1	The reports print one figure for cable and wireline subscribers out over the whole area.
+1	The rules behind the reports; chapter 12 describes the periods they define.
+1	The same approach turns scattered public status reports into a checked panel and answers how much went dark, how fast it came back, and what moved with it, with the uncertainty and the limits stated next to each number.
+1	The same data is in the county-report
+1	The same data is in the county-report panel
+1	The second- to fourth-quartile hazard ratios were 0.99 (0.77 to 1.26), 1.25 (0.98 to 1.58), 1.22 (0.97 to 1.55) under the original rule (earliest landfall nearest a county); 0.99 (0.77 to 1.26), 1.24 (0.98 to 1.58), 1.23 (0.97 to 1.57) under the first correction (first study-state landfall or closest approach).
+1	The sites left also face flooding and blocked roads: after Helene one provider reported "denial of site access due to flooded roads" (FCC, 2025a).
+1	The storm bootstrap (medians and pooled shares across storms, chapter 7's zone shares, chapter 5's power-or-cell order) resamples whole storms, and the models in chapters 7, 8 and 9 use storm- or county-clustered intervals.
+1	The storm coverage inventory and the candidate hazard datasets are in docs/STORM_COVERAGE.md .
+1	The storm key is the NHC ID plus the DIRS activation date.
+1	The table under the map lists the same numbers for
+1	The tables combine all providers, so no single company's network is visible.
+1	The three island figures in the same sentence (I02-I04) match the report.
+1	The towers were standing: A cause decomposition of cellular outages during Hurricane Helene [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944
+1	The towers were standing: A cause decomposition of cellular outages during Hurricane Helene [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944 Helene only, from the same FCC reports; its abstract says the dataset is released, and its arXiv record links none (checked November 28, 2026).
+1	The two are measured on different scales (cell sites served, electricity meters), so this is not the order in which people got service back.
+1	The two lines often move together, but not in every storm: in some the power share rises late as the reporting area narrows to a few hard-hit counties, and in others sites stay out after power is back.
+1	The two thresholds are on different scales: cell's 5% is of sites served, and power's 5% is of EAGLE-I meters, so "cell first" doesn't mean phone service returned before household power.
+1	The upper bound assumes every county that left the reports while still out stayed out, which the reports cannot confirm.
+1	The views are the author's alone.
+1	The wind zones here do not measure inland flooding.
+1	The worst-case sensitivity display is fitted by Newton's method because the default fitter (IRLS) did not converge; the model and its likelihood are the same.
+1	Their Irma peak (4,370 sites out, 11 September 2017) matches our report's rows, counting Puerto Rico and the U.S.
+1	These are properties of the reports as the FCC published them, not of the networks or of the providers that filed.
+1	These are sites operating on backup power as the FCC reports them; they say nothing about how long backup lasts or what followed.
+1	These correlations describe how the share of electricity customers without power and the share of cell sites out move together across county-reports within a storm.
+1	These count cell sites as the FCC's reports do: a site out is not a count of people without service.
+1	These describe what the reports record together; they do not show which measure would have kept sites up.
+1	These medians, ranges and counts leave out Nate and Nicole (note above).
+1	These specific numbers (version 4.0.0)
+1	They do not show why, and say nothing about anyone's intent.
+1	They explain at most 161 of Delta's 232 damage-coded sites in shared counties (12 if only damage-coded sites carried over), and Zeta's largest damage count is in Georgia, which Sally's reports never covered.
+1	This analysis
+1	This data shows cell outages moving with power outages within a storm, and, where the order could be determined, cell outages falling below 5% first more often than power outages (168 storm-counties against 72; the order could not be determined for 145).
+1	This data shows much larger outages inside a storm's strongest winds than outside them; it shows the association, not the mechanism.
+1	This data shows no clear difference by social vulnerability under the main model (the claim above gives the intervals).
+1	This data shows no consistent difference between counties served by more or fewer mobile providers.
+1	This data shows only the providers' own codes: power and transport (backhaul) account for most sites out, and damage to the site for 6.4%.
+1	This data shows the first half of recovery coming fast and the last stretch rarely seen: in all 22 storms the FCC's last public report still showed sites out (Where the reports stop).
+1	This dataset adds 22 storms, county reports linked to power outages (EAGLE-I), storm hazard (NHC tracks and wind fields) and social vulnerability (SVI), and a public, versioned release.
+1	This dataset cannot show what happened at any one site.
+1	This dataset cannot test it: the public tables combine all providers.
+1	This figure is not used in any result.
+1	This is a note on the method, not a change to any result.
+1	This is due to sites being out due to multiple causes or because providers are still assessing the causes of some sites being out of service." For other reports that reading is an inference.
+1	This is due to sites being out due to multiple causes or because providers are still assessing the causes of some sites being out of service." The public reports print no cause columns before 2019 (Barry); the FCC's Hurricane Michael report shows that DIRS recorded causes in 2018 (Figure 4), but the public reports did not print them.
+1	This page uses it as a check (chapter 4 and the methods).
+1	This section describes the rules' history; this dataset does not measure their effect.
+1	This work has not been peer reviewed (Validation, in the Data & methods tab).
+1	This work has not been peer reviewed; a hand-keyed validation sample is planned.
+1	This work is a checked record of the outages the FCC reported, not a prediction.
+1	Thomas, GA
+1	Those storm-counties are left out of every % of customers result; using households as the denominator instead is shown as a sensitivity.
+1	Threshold Data Sciences. https://thresholddatasciences.com/analysis/when-the-network-goes-dark/
+1	Tift, GA
+1	Times and censoring.
+1	Toombs, GA
+1	Transport
+1	Transport %
+1	Treutlen, GA
+1	Turner, GA
+1	Twiggs, GA
+4	U.S.
+1	Unattributed
+1	Under all three rules the most vulnerable quartile's interval excludes only a rate of recovery more than a few percent slower: 4% under the original rule and 3% under the first correction, and 5% now.
+1	Under the main model the most vulnerable SVI quartile's hazard ratio is 1.21 (0.95 to 1.53), consistent with no difference; the plan's sensitivity displays bring the lower end down, to 0.89 (censoring) and 0.88 (without serious-flag reports), and to 0.38 without any flagged report (5 storms), so neither a modest nor a large slowdown can be excluded.
+1	Under the main model, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites (hazard ratio 1.21, 0.95 to 1.53), but the data cannot rule out a delay: in the plan's smallest sensitivity sample the ratio is 0.65 (0.38 to 1.12), and the most vulnerable counties started more slowly in the first three days.
+1	Under the main model, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites.
+1	Under the plan's censoring and serious-flag sensitivities the lower end falls to 0.89 (censoring) and 0.88 (without serious-flag reports), so a modest slowdown can't be excluded; without any flagged report (plan item 5, a much smaller sample: 5 storms, 206 counties) the ratio is 0.65 (0.38 to 1.12).
+1	Undetermined
+1	Undetermined (censoring)
+1	Unfunded work on public data.
+1	Union, FL
+1	Upper bound, if every county that left the reports while still out had stayed out: a median of 16.9%.
+1	Upper bound: if every county that left the reports while still out had stayed out (share of peak)
+1	Upper end: they are counted as restored.
+1	Upson, GA
+1	Urban Informatics, 3 (1), 19. https://doi.org/10.1007/s44212-024-00051-x
+1	Validation.
+1	Version 4.0.0 produced every number on this page ( files at tag v4.0.0 ); cite it as doi:10.5281/zenodo.24477809 , version 4.0.0 (the concept DOI, which resolves to the latest version).
+1	Versions
+14	View data table
+1	View data table for this report
+1	Virgin Islands), leaving 174 reports for 22 storms: 11,296 county-report rows in 916 counties of ten Gulf and Southeast states.
+1	Virgin Islands, which are outside the panel.
+1	Volusia, FL
+1	W., Chapman, P.
+1	Waiting-time model (chapter 8).
+1	Wakulla, FL
+1	Walthall, MS
+2	Walton, FL
+1	Ware, GA
+1	Washington, AL
+2	Washington, FL
+1	Wayne, GA
+1	Wayne, MS
+1	Webster, GA
+1	What I found
+1	What it adds up to
+14	What it means.
+1	What takes it down?
+1	What the FCC's numbers measure.
+1	What the data can and cannot be used for, its known limitations and how it is maintained: DATASHEET.md in the data repository.
+1	What the record shows.
+1	What these data cannot separate:
+1	What was searched for and not found, source by source, with what has not been searched yet: docs/gap_audit_2026-11-28.md in the data repository.
+1	Wheeler, GA
+1	When a hurricane reaches the Gulf Coast, a working phone is often what people need most, and one of the first things they lose.
+1	When the Network Goes Dark
+1	When the Network Goes Dark.
+1	When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 4.0.0) [Data set].
+1	When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) [Data set].
+1	Where both fell below 5% (310 storm-counties), the median gap is 0 days.
+1	Where it did, the causes fell short of sites out in at least one county in 89 of 127 (70%), and exceeded sites out in 38 of 127 (30%).
+1	Where it is seen, recovery to half takes from 1 to 4 days.
+1	Where the band's lower end falls below 0% (Harvey, Milton and Nicholas: resampled counties with more sites out than at the peak), it is drawn from 0; the data table gives the values.
+1	Where the order could be determined (364 of 509 storm-counties), cell outages fell below 5% of sites first in 168 storm-counties and power outages fell below 5% of customers first in 72; in 124 both fell below 5% in the same report.
+1	Where the order could be determined (364 of 509 storm-counties, as defined), cell outages fell below 5% first in 168 storm-counties and power outages first in 72; in 124 both fell below 5% in the same report.
+1	Where the reports stop
+1	Where the reports stop .
+2	Which communities go dark in a storm?
+1	Which falls below 5% first: cell-site outages or power outages?
+1	White counties were not in its reports; the lightest grey ones were, with no sites out.
+1	Who waits longest?
+1	Why backup-power mandates stalled
+1	Why it happens
+2	Why sites go dark
+1	Why sites go dark .
+6	Why this happens.
+1	Why this page exists
+1	Wilcox, AL
+1	Wilcox, GA
+1	Wilkinson, GA
+1	Wind is not the only hazard: Helene "drove more than 400 miles inland", and in the mountains, as Andrews (2026) describes it for the Benton Institute, "a narrow valley routinely carries the road and the fiber along the same few miles, so when the road washes out, the lines beside it are often left inoperable as well".
+1	Wind or peak outage has no overlap across periods: not triggered.
+1	Wind zone, distance and track-point wind do not capture flooding, road access or fiber cuts.
+1	With every county in the report as the denominator (printed value or not): Laura 1.8%; Delta 0.7%.
+1	With few storms per period, this is association, not proof.
+1	With wind zone in the model, the intervals for distance and for the storm's intensity include 1 (no association) in the main fit (model in the methods).
+1	Within a storm, county-reports where a larger share of electricity customers had no power tend to have a larger share of cell sites out (median rank correlation 0.61).
+1	Within a storm, county-reports with a higher share of electricity customers without power tend to have a higher share of cell sites out: the median rank correlation across 20 storms is 0.61 (95% interval 0.47 to 0.67).
+1	Without Delta and Zeta, flagged for their damage coding (data/derived/cause_quality_flags.csv): power 58.9%, transport 31.1%, damage 4.2% (15 storms, 120 reports; data/derived/cause_shares_sensitivity.csv).
+1	Without any flagged report (plan item 5)
+1	Without it, Michael's peak is 19.3%.
+1	Without low- and unknown-coverage EAGLE-I counties
+1	Without reports carrying a serious validation flag: Irma, Nate, Barry and Nicholas cannot be shown, because every one of their reports carries a serious flag; every other storm's last report is unchanged.
+2	Without reports with a serious flag
+1	Without reports with a serious flag (plan item 5b)
+1	Without seriously flagged reports, distance's odds ratio is 0.71 (0.55 to 0.90), so a distance gradient within wind zones can't be ruled out.
+1	Without the report kept by the state-total rule (plan item 6)
+1	Without the storm-counties listed in only one report of their storm, the median storm peak is 10.9% (published 9.8%; 21 storms, as Nate, which has a single report, drops out); without the 102 Virginia counties new in 4.0.0, or without all 131 Virginia rows of the restored Laura report, it stays 9.8% ( docs/sensitivity_single_report_counties.csv ).
+1	Work · Analysis
+1	Worth, GA
+1	Yazoo, MS
+2	Year
+1	Zenodo. https://doi.org/10.5281/zenodo.24477809
+1	Zenodo. https://doi.org/10.5281/zenodo.24734060
+30	Zeta
+1	Zone-county correlation file (bp16ap26). https://www.weather.gov/gis/ZoneCounty
+1	a larger share out (fixed steps for every storm: 0%, under 5%, 5–15%, 15–30%, 30–50% and 50% or more); hatched light-grey counties were not in that day's report (not
+1	all
+10	benign
+1	by report, by days since the storm's 34-knot winds first reached a study-state county.
+1	cause
+2	ci95_high
+2	ci95_low
+1	claffy, k., & Clark, D.
+1	counties
+2	county
+1	coverage unknown 1,428
+1	coverage unknown 128
+1	coverage unknown 219
+1	coverage unknown 22
+1	coverage unknown 224
+1	coverage unknown 275
+1	coverage unknown 369
+1	coverage unknown 7
+1	coverage unknown 87
+3	day
+1	decile
+1	distance_to_track
+1	doi:10.5281/zenodo.24477809 ·
+1	fips
+1	flag
+1	for its numbers, and the cause shares where the report gives them.
+1	hi
+1	hours_before_report
+1	inside 64 kt
+1	lines join only consecutive reports of that storm at most 1.5 days apart, so a gap means the FCC published no report in between.
+1	lo
+1	low
+1	low coverage 130
+1	low coverage 564, ok 538
+1	low coverage 579, ok 23
+1	mean_predicted_pct
+1	median_days
+1	median_rank_correlation
+15	n/a
+1	no median (censored) (18 to 18; 4 censored)
+1	no median (censored) (2 to 11; 6 censored)
+1	no median (censored) (2 to 9; 2 censored)
+1	no median (censored) (3 to 12; 9 censored)
+6	no storm
+6	not printed
+2	not reached (Isaias)
+14	not reached by day 1
+4	not reached by day 11
+6	not reached by day 2
+4	not reached by day 3
+8	not reached by day 4
+4	not reached by day 5
+8	not reached by day 7
+1	observed_pct
+1	ok 148, low coverage 33
+1	ok 20, low coverage 4
+1	ok 257
+1	ok 259, low coverage 38
+1	ok 353
+1	ok 423
+1	ok 588, low coverage 39
+1	ok 60
+1	ok 88, low coverage 21
+1	outside 34 kt
+1	over 200 km
+1	p. 13 para. 28 (Figure 2): wireless service in Alabama was fully restored by October 15
+1	p. 14 chart: Florida 9/17
+1	p. 14 chart: Percent of Cell Sites Out Per Day in Florida: 9/11
+1	p. 14 chart: Puerto Rico 9/9
+1	p. 14 chart: USVI 9/14
+1	p. 14 para. 20: in Florida at the height of the storm 27.1 percent of the cell sites were out of service
+1	p. 5 para. 10: during the initial impact of Hurricane Irma in USVI, 55.2 percent of cell sites were reported out of service (footnote 11: the Sep 7 report)
+1	p. 6 para. 13: By September 5, the eleventh and final day of DIRS reporting, only 1.6 percent of cell sites were out of service
+1	p. 8 chart: Percent of Cell Sites Out Per Day: 9/2
+1	p. 8 para. 16: about 150,000 cable subscribers lacked service at some point during the Hurricane Harvey DIRS reporting period (August 26-September 5, 2017)
+1	p. 8 para. 17: On September 7, 2017, the Commission activated DIRS for all 78 municipios in Puerto Rico and the three counties of the USVI
+1	panel (CSV) .
+2	pct
+1	pct_of_sites_out
+1	pct_out
+5	peak_pct_out
+1	per provider: 0.68 (0.54 to 0.85)
+1	per provider: 0.78 (0.66 to 0.92)
+1	per provider: 1.04 (0.90 to 1.19)
+3	period
+172	power
+1	pre_onset_likely_marco
+1	reference
+1	reported, not zero), and counties in the report with no sites out have a faint tint.
+156	restored
+1	restored_pct_counties_restored
+1	restored_pct_counties_stay_out
+2	series
+4	serious
+1	served from this site.
+1	show 0% of sites out and 3.0% show 50% or more.
+172	sites
+156	stay_out
+5	storm
+1	storm_counties
+1	svi_quartile
+1	the chosen report.
+1	wind_zone
+1	· Updated
+17	–
