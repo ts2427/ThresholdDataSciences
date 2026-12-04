@@ -284,11 +284,16 @@ against every page in `dist/sitemap.xml` (redirect stubs are not in the sitemap)
 machine has Python and Chrome but not Node; the ruleset is the same engine
 pa11y uses.)
 
-**Result, 2026-08-25 (after revision pass 2): PASS — 0 violations across
-all 10 pages audited** (home, archive, issue No. 011, analysis, research,
-advisory, about, contact, privacy, 404).
+**Result, 2026-12-04: PASS — 0 violations across all 34 pages in the
+sitemap at 1280 px** (home, services, work, the archive and its six category
+pages, issues No. 001–011, the analysis index, the three analysis pieces and
+the hurricane report's Explore and Methods pages, about, accessibility,
+contact, disclaimer, how-i-work, privacy, terms). The Methods page takes axe
+about 40 s, over Selenium's 30 s default script timeout, so this run raised
+that timeout; the script as committed stops there with a `TimeoutException`.
 
-Manual checks in the same pass: skip-to-content link, visible focus states,
+Manual checks in the 2026-08-25 pass (after revision pass 2, when 10 pages
+were audited, also with 0 violations): skip-to-content link, visible focus states,
 logical tab order, `prefers-reduced-motion` honored (no motion exists), no
 horizontal scroll at 360px, all color token pairs ≥ 4.5:1 for text.
 
