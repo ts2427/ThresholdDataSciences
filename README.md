@@ -253,7 +253,7 @@ FormSubmit; keep it in sync with any change here.
 
 Analytics: Google Analytics 4 (added 2026-11-23). The Measurement ID is
 `ga4_measurement_id` in `site.yaml`; `templates/_analytics.html` adds the tag
-to every page through `base.html` and `redirect.html` (empty the ID to remove
+to every page through `base.html`, `redirect.html` and `report_share.html` (empty the ID to remove
 it). **Production builds only:** the tag is included only when `SITE_ENV=production`,
 which the deploy workflow sets on its build step. A plain `python build.py`
 (local builds, previews, the audit and the tests) leaves it out, and the build
