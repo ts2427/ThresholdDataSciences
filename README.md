@@ -393,8 +393,8 @@ Reconciliation with the personal site (from the build brief §11 — Tim's to
 action, listed here so they aren't lost):
 
 - [ ] **Service-line conflict.** The personal site's consulting section and
-      `/threshold/` page describe three service lines; this site launches
-      with two. Shrink the personal site's consulting section to a pointer
+      `/threshold/` page describe three service lines; this site has three
+      (`content/services.yaml`). Shrink the personal site's consulting section to a pointer
       at this domain, and redirect `/threshold/` here.
 - [ ] **Email routing.** The personal site's contact form (including its
       "Consulting Engagement" topic) posts to a Pensacola State address via
