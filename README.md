@@ -28,7 +28,10 @@ cd demos && pip install -r requirements.txt && python -m pytest -q   # analysis 
 `.github/workflows/tests.yml` runs both suites on every push and pull request.
 The deploy workflow runs the site tests before it builds: a failing test
 publishes nothing. `tests/test_report_browser.py` needs Selenium and Chrome and
-skips itself without them.
+skips itself without them. `tests/test_page_guard.py`'s check of the built page
+needs `dist/` and also skips in CI, because the tests run before the build;
+the build enforces the same guard on every page it writes (`build.py`, via
+`page_guard.check`).
 
 ## Adding a Threshold Effects issue
 
