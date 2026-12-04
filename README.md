@@ -238,9 +238,10 @@ produced by `build.py`:
 One-time setup in the GitHub repo: **Settings → Pages → Source: GitHub
 Actions**, then set the custom domain and enable **Enforce HTTPS** once the
 certificate issues. DNS (wherever the domain is managed): apex A records to
-GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and, if wanted,
-`www` CNAME to `ts2427.github.io` — replacing the current Squarespace
-forward.
+GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and a `www`
+CNAME to `ts2427.github.io`. Both are in place, and the Squarespace forward is
+gone: as of 2026-12-04, `http://` and `www.` each 301 to
+`https://thresholddatasciences.com/`.
 
 **Contact is a form** posting via FormSubmit (formsubmit.co) to the address
 in `site.yaml` `contact_form_action` — timothy@thresholddatasciences.com as
@@ -355,17 +356,15 @@ Done (2026-08-25 go-live pass):
 
 Remaining:
 
-- [ ] **DNS cutover — the only launch blocker.** GitHub Pages already
-      serves the site and has the custom domain attached (the interim URL
-      301s to thresholddatasciences.com). In Squarespace: remove the domain
-      forward to www.timothydspivey.com, add the four apex A records (see
-      Deploy above), then Enforce HTTPS in GitHub Pages settings.
+- [x] **DNS cutover.** Done: the site is live at
+      https://thresholddatasciences.com on the four apex A records, with
+      HTTPS enforced (checked 2026-12-04; see Deploy above).
 - [ ] **Swap the contact form target** to the new Threshold email (created;
       address to be wired later) — one line in `site.yaml`
       (`contact_form_action`) + FormSubmit activation click in that inbox.
 - [ ] Inline source links in issue bodies (all 11 carry the published text;
       citations are not yet hyperlinked inline).
-- [ ] After DNS cutover: validate the live feed with the W3C Feed
+- [ ] Now that DNS is cut over: validate the live feed with the W3C Feed
       Validator; reconcile the personal site (consulting section shrinks to
       a pointer here, `/threshold/` redirects here, old blog posts get
       canonical stubs per the mapping above).
@@ -403,7 +402,7 @@ action, listed here so they aren't lost):
 - [ ] **Personal-site hotlinked assets:** Wikimedia `Special:FilePath` and
       Unsplash URLs are fragile, and institution logos imply endorsement.
 
-Domain cutover note: `thresholddatasciences.com` currently 301-redirects (via
-Squarespace forwarding) to `www.timothydspivey.com`. Launching this site
-means removing that forward and pointing the domain's DNS at GitHub Pages
-(see Deploy above).
+Domain cutover note: `thresholddatasciences.com` used to 301-redirect (via
+Squarespace forwarding) to `www.timothydspivey.com`. That forward is gone and
+the domain's DNS points at GitHub Pages (checked 2026-12-04; see Deploy
+above).
