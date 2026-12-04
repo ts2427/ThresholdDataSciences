@@ -75,10 +75,15 @@ and issues cross-link to public posts anyone can verify:
   entry offers. Drives `/services/` and the home page question cards.
 - `content/work.yaml` — worked examples for `/work/`. `status: live` or
   `in_progress`; in-progress items render under "In progress" and are never
-  presented as finished; a `TODO` target date is hidden. Every item (and
-  every published analysis page, which joins `/work/` automatically) carries
-  the tag "DEMONSTRATION · PUBLIC DATA · NOT CLIENT WORK". The first live
-  item is featured on the home page. The build fails on an unknown status, a
+  presented as finished; a `TODO` target date is hidden. Every published
+  analysis page joins `/work/` automatically. The label is stated once, at
+  the top of `/work/`: "Demonstrations built on public data. None is client
+  work." (`WORK_LABEL` in `build.py`). A per-item tag appears on 4 pages:
+  "Demonstration · Public data · Not client work" (`DEMO_TAG`) on `/analysis/`
+  and the Medicaid and OSHA analysis pages, and its short form "Demonstration
+  · Public data" (`FEATURED_LABEL`) on the home page's featured example. The
+  home page features the live item marked `featured: true` (exactly one).
+  The build fails on an unknown status, a
   question that matches no service, a live item without a URL, or TODO text
   in a rendered field.
 - `site.yaml` — `show_prices` (false hides every price and shows "Priced in
