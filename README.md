@@ -321,13 +321,17 @@ The `timothydspivey.com` → `thresholddatasciences.com` redirects — the old
 personal site is hosted, not in this repo. The personal site is also GitHub
 Pages, so its old pages get canonical/meta-refresh stubs (`<link
 rel="canonical">` to the new URL plus `<meta http-equiv="refresh">`) in the
-personal site's repo once this site is live.
+personal site's repo. The blog-post stubs are done: all 11 old posts are
+canonical to `/threshold-effects/no-001/` … `/no-011/`, each target
+returning 200 (verified 2026-12-04 from the personal-site side).
 
 **The issue numbers in this table are verified** against the blog record at
 timothydspivey.com/blog, whose post footers carry the series numbering (the
 2026-08-25 archive restore; see below). They match the published issues'
 `number` fields: No. 009 is "Say Something vs. Build Something" and No. 010
-is "A Fair Fight with SOX 404".
+is "A Fair Fight with SOX 404". No. 011's personal-site title, "Gulf Coast:
+Who the Money Moves Through", is the same piece as "Five Years to Fiber"
+here (same summary).
 
 | Old URL (timothydspivey.com) | New URL (this site) |
 |---|---|
@@ -374,8 +378,8 @@ Remaining:
       citations are not yet hyperlinked inline).
 - [ ] Now that DNS is cut over: validate the live feed with the W3C Feed
       Validator; reconcile the personal site (consulting section shrinks to
-      a pointer here, `/threshold/` redirects here, old blog posts get
-      canonical stubs per the mapping above).
+      a pointer here, `/threshold/` redirects here). The old blog posts'
+      canonical stubs are done (see Redirects above).
 - [ ] When the retention playbook adds KKBox chapters (research/education-only licence), remove home_card from its work.yaml entry so it no longer sits behind the paid Retention Model Sprint card, and update its data_note.
 
 Resolved 2026-08-25 (archive restore): all 11 issues are published,
