@@ -215,8 +215,9 @@ number, canonical URL) — never hand-written.
 Split, deliberately:
 
 - **Root `LICENSE` (MIT)** covers the software only: `build.py`,
-  `templates/`, `static/css/`, `static/js/`, `tools/`, and the deploy
-  workflow.
+  `templates/`, `static/css/`, `static/js/`, `tools/`, and the GitHub
+  workflows and config in `.github/` (`deploy.yml`, `tests.yml`,
+  `dependabot.yml`).
 - **`content/LICENSE` (all rights reserved)** covers the written work in
   `content/` and the visual identity assets in `static/img/`. Quotation with
   attribution is welcome under normal fair use; anything more requires
