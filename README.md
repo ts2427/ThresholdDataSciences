@@ -3,7 +3,10 @@
 Static site for [thresholddatasciences.com](https://thresholddatasciences.com):
 the independent analytics practice of Timothy D. Spivey — services, worked
 examples, the Threshold Effects series, and the practice's policies. Python generator, no CMS, no database, no JS framework.
-The site works fully with JavaScript disabled.
+The site works fully with JavaScript disabled. One exception, by design: the
+"When the Network Goes Dark" report pages add an interactive county map and
+lookup built on self-hosted d3 and topojson (`static/js/vendor/`); the rest of
+each page, including every chart and data table, renders without them.
 
 ## Build
 
@@ -13,6 +16,19 @@ python build.py
 ```
 
 Output goes to `dist/`. That's the entire toolchain.
+
+## Tests
+
+```
+pip install pytest
+python -m pytest -q tests          # site: build guards, figures, page guard, analytics tag
+cd demos && pip install -r requirements.txt && python -m pytest -q   # analysis code behind the worked examples
+```
+
+`.github/workflows/tests.yml` runs both suites on every push and pull request.
+The deploy workflow runs the site tests before it builds: a failing test
+publishes nothing. `tests/test_report_browser.py` needs Selenium and Chrome and
+skips itself without them.
 
 ## Adding a Threshold Effects issue
 
