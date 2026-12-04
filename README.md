@@ -20,7 +20,7 @@ Output goes to `dist/`. That's the entire toolchain.
 ## Tests
 
 ```
-pip install pytest
+pip install -r requirements.txt pytest==9.2.0
 python -m pytest -q tests          # site: build guards, figures, page guard, analytics tag
 cd demos && pip install -r requirements.txt && python -m pytest -q   # analysis code behind the worked examples
 ```
