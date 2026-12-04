@@ -349,7 +349,8 @@ Done (2026-08-25 go-live pass):
 - [x] GitHub Pages deployment workflow, `dist/CNAME`, `dist/.nojekyll`,
       pinned `requirements.txt`.
 - [x] Netlify/Cloudflare remnants removed (`_redirects`, form backend); the
-      contact page is a plain `mailto:` link and the privacy policy matches.
+      contact page was then a plain `mailto:` link. It is now the FormSubmit
+      form (see Deploy above), and the privacy policy describes the form.
 - [x] Contact address single-sourced in `site.yaml` with a loud build
       warning while unset.
 - [x] Verification pass: clean build, axe audit, checks below.
@@ -359,9 +360,11 @@ Remaining:
 - [x] **DNS cutover.** Done: the site is live at
       https://thresholddatasciences.com on the four apex A records, with
       HTTPS enforced (checked 2026-12-04; see Deploy above).
-- [ ] **Swap the contact form target** to the new Threshold email (created;
-      address to be wired later) — one line in `site.yaml`
-      (`contact_form_action`) + FormSubmit activation click in that inbox.
+- [x] **Swap the contact form target** to the Threshold email. Done:
+      `contact_form_action` in `site.yaml` posts to
+      timothy@thresholddatasciences.com. The FormSubmit activation click in
+      that inbox is not recorded here; send a test submission to confirm
+      delivery.
 - [ ] Inline source links in issue bodies (all 11 carry the published text;
       citations are not yet hyperlinked inline).
 - [ ] Now that DNS is cut over: validate the live feed with the W3C Feed
