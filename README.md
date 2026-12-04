@@ -370,6 +370,7 @@ Remaining:
       Validator; reconcile the personal site (consulting section shrinks to
       a pointer here, `/threshold/` redirects here, old blog posts get
       canonical stubs per the mapping above).
+- [ ] When the retention playbook adds KKBox chapters (research/education-only licence), remove home_card from its work.yaml entry so it no longer sits behind the paid Retention Model Sprint card, and update its data_note.
 
 Resolved 2026-08-25 (archive restore): all 11 issues are published,
 restored verbatim from the blog record at timothydspivey.com/blog — whose
