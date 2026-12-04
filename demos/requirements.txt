@@ -5,7 +5,7 @@ requests==2.34.2
 matplotlib==3.11.2
 statsmodels==0.15.0
 pytest==9.2.0
-RapidFuzz==3.14.6
+RapidFuzz==3.14.7
 differences==0.3.0
 csdid==0.4.5
 python-dotenv==1.1.1
