@@ -317,12 +317,11 @@ Pages, so its old pages get canonical/meta-refresh stubs (`<link
 rel="canonical">` to the new URL plus `<meta http-equiv="refresh">`) in the
 personal site's repo once this site is live.
 
-**The issue numbers in this table are UNVERIFIED** — they came from an
-earlier reconstruction that revision pass 2 found to be wrong in at least
-two places (the say-something/build-something piece is No. 010, and No. 009
-was a different piece). Confirm every number against the published record
-when backfilling the issues, and correct this table at the same time. Only
-the No. 011 row is verified.
+**The issue numbers in this table are verified** against the blog record at
+timothydspivey.com/blog, whose post footers carry the series numbering (the
+2026-08-25 archive restore; see below). They match the published issues'
+`number` fields: No. 009 is "Say Something vs. Build Something" and No. 010
+is "A Fair Fight with SOX 404".
 
 | Old URL (timothydspivey.com) | New URL (this site) |
 |---|---|
