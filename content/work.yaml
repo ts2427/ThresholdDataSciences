@@ -22,7 +22,7 @@
     - "Uplift modeling"
     - "Fairness audit"
   markers: []
-  data_note: "Public and fictional datasets; findings checked against operators' public disclosures."
+  data_note: "Demonstration on four datasets, public and fictional. No client data; not client work."
   status: "live"
   home_card: true
   target_date: ""
