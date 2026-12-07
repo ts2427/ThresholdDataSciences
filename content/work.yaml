@@ -9,11 +9,13 @@
 # markers:   only what is true of the example, from: Open dataset, DOI, Reproducible code, Datasheet
 # featured:  the home page's worked example (exactly one)
 # home_card: the example the home page's question card links to (one per question)
+# section: research — independent research hosted elsewhere: listed under "Research" on /work/, needs no
+#           question, and never counts as a worked example for any service (no service card links to it)
 # Any non-draft page in content/analysis/ joins /work/ automatically.
 
 - title: "Who Leaves, Who to Save, and What It Costs"
   url: "https://timothydspivey.com/retention-playbook"
-  question: "What happens next?"
+  section: research   # KKBox data: academic and educational use only, so not a service example
   what: "Long-form research playbook: nine chapters on real public data, from who is likely to leave to whom it pays to contact."
   summary: "A retention playbook from churn analysis to the targeting decision: calibrated models, profit-based contact rules, uplift on a randomized experiment and a fairness audit."
   methods:

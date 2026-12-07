@@ -678,9 +678,26 @@ def load_work(services, analysis):
     in_progress items are kept apart and never presented as finished; a
     TODO target date is simply not shown."""
     by_question = {s["question"]: s for s in services}
-    live, in_progress = [], []
+    live, in_progress, research = [], [], []
     for item in load_yaml(CONTENT / "work.yaml") or []:
         status = item.get("status")
+        if item.get("section") == "research":       # hosted elsewhere; never a service's worked example
+            if status != "live" or not item.get("url"):
+                sys.exit(f"BUILD FAILED: research item {item.get('title')!r} must be live and have a url.")
+            if item.get("question") or item.get("home_card") or item.get("featured"):
+                sys.exit(f"BUILD FAILED: research item {item.get('title')!r} cannot have a question, "
+                         "home_card or featured: it is not a worked example for any service.")
+            for field in ("title", "summary", "data_note", "url", "what"):
+                if "TODO" in str(item.get(field) or ""):
+                    sys.exit(f"BUILD FAILED: work.yaml item {item.get('title')!r} has TODO in {field}.")
+            bad = [m for m in item.get("markers") or [] if m not in WORK_MARKERS]
+            if bad:
+                sys.exit(f"BUILD FAILED: work.yaml item {item.get('title')!r} has unknown markers {bad}; "
+                         f"use only {WORK_MARKERS}.")
+            item.update(question="", service=None, methods=item.get("methods") or [],
+                        markers=item.get("markers") or [], target_date="")
+            research.append(item)
+            continue
         if status not in ("live", "in_progress"):
             sys.exit(f"BUILD FAILED: work.yaml item {item.get('title')!r} has "
                      f"status {status!r}; use live or in_progress.")
@@ -707,7 +724,7 @@ def load_work(services, analysis):
             sys.exit(f"BUILD FAILED: work.yaml item {item.get('title')!r} has unknown markers {bad}; "
                      f"use only {WORK_MARKERS}.")
         (live if status == "live" else in_progress).append(item)
-    listed = {w.get("url") for w in live + in_progress}
+    listed = {w.get("url") for w in live + in_progress + research}
     for piece in analysis:
         if piece["url"] in listed:      # already in work.yaml (with its question)
             continue
@@ -719,7 +736,7 @@ def load_work(services, analysis):
             "methods": piece.get("methods_list", []) or [],
             "data_note": "", "status": "live", "target_date": "",
         })
-    return live, in_progress
+    return live, in_progress, research
 
 
 def slugify(s):
@@ -892,14 +909,19 @@ def main():
         page["body"] = page["body"].replace("<p>[research-list]</p>",
                                             research_html)
     services, entry_offers = load_services()
-    work_live, work_in_progress = load_work(services, analysis)
-    questions_with_work = {w["question"] for w in work_live}
+    work_live, work_in_progress, work_research = load_work(services, analysis)
+    # A service card links to a worked example only if the service allows it (services.yaml worked_example)
+    hidden = {s["question"] for s in services if s.get("worked_example") is False}
+    questions_with_work = {w["question"] for w in work_live} - hidden
     featured = [w for w in work_live if w.get("featured")]
     if len(featured) != 1:
         sys.exit(f"BUILD FAILED: work.yaml must mark exactly one live item featured (found {len(featured)}).")
     question_examples = {}  # the home page's question cards link to their own example
     for w in work_live:
         if w.get("home_card"):
+            if w["question"] in hidden:
+                sys.exit(f"BUILD FAILED: home_card example for {w['question']!r}, whose service has "
+                         "worked_example: false.")
             if w["question"] in question_examples:
                 sys.exit(f"BUILD FAILED: two home_card examples for {w['question']!r}.")
             question_examples[w["question"]] = w["url"]
@@ -935,7 +957,8 @@ def main():
 
     # Work
     render("work.html", "work/index.html",
-           live=work_live, in_progress=work_in_progress, work_label=WORK_LABEL, page_url="/work/",
+           live=work_live, in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
+           page_url="/work/",
            schema_extra=collection_node(
                "Work", "/work/",
                "Worked examples on public data from Threshold Data Sciences."))

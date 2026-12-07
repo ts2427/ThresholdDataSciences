@@ -51,6 +51,10 @@ services:
 
   - slug: "predictive-retention"
     question: "What happens next?"
+    # No worked example yet: the retention playbook is research (KKBox, academic use only) hosted on
+    # timothydspivey.com. Set true once a non-KKBox example exists; until then the home and services cards
+    # show no "See a worked example" link for this question.
+    worked_example: false
     name: "Predictive & Retention Models"
     summary: >-
       Who is likely to leave, what it is worth to act, and where effort pays
