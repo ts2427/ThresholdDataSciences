@@ -22,7 +22,7 @@
     - "Uplift modeling"
     - "Fairness audit"
   markers: []
-  data_note: "Research on real public data (UCI, KKBox, Cell2Cell, Hillstrom, FCC complaints, operator filings); no fictional data. KKBox is licensed for academic and educational use only. No client data; not client work."
+  data_note: "Pre-registered research on real public data (UCI, KKBox, Cell2Cell, Hillstrom, FCC complaints, operator filings); no longer uses fictional data. Hosted on timothydspivey.com, not here: KKBox is licensed for academic and educational use only. No client data; not client work."
   status: "live"
   target_date: ""
 
