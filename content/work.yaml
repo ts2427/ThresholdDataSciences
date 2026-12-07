@@ -14,7 +14,7 @@
 - title: "Who Leaves, Who to Save, and What It Costs"
   url: "https://timothydspivey.com/retention-playbook"
   question: "What happens next?"
-  what: "Long-form playbook: nine chapters on four datasets, public and fictional, from who is likely to leave to whom it pays to contact."
+  what: "Long-form research playbook: nine chapters on real public data, from who is likely to leave to whom it pays to contact."
   summary: "A retention playbook from churn analysis to the targeting decision: calibrated models, profit-based contact rules, uplift on a randomized experiment and a fairness audit."
   methods:
     - "Calibrated classification"
@@ -22,9 +22,8 @@
     - "Uplift modeling"
     - "Fairness audit"
   markers: []
-  data_note: "Demonstration on four datasets, public and fictional. No client data; not client work."
+  data_note: "Research on real public data (UCI, KKBox, Cell2Cell, Hillstrom, FCC complaints, operator filings); no fictional data. KKBox is licensed for academic and educational use only. No client data; not client work."
   status: "live"
-  home_card: true
   target_date: ""
 
 - title: "When the Network Goes Dark"
