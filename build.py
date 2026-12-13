@@ -1178,6 +1178,10 @@ def main():
         shutil.copy(sample_tmp, DIST / "static" / "samples" / "sample-analysis-plan.pdf")
         print(f"wrote static/samples/sample-analysis-plan.pdf ({SITE['sample_pdf']['pages']} pages)")
 
+    for slug, title in og_jobs:  # the main pages' share images (Phase 2b)
+        site_extras.og_card(DIST / "static" / "img" / "og" / f"page-{slug}.png", title,
+                            _ttf("source-serif-4-700.woff2"), _ttf("ibm-plex-sans-600.woff2"))
+
     # Per-issue share cards (after copytree so dist/static exists).
     for issue in issues:
         issue_card(issue)
