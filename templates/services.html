@@ -1,87 +1,120 @@
 {% extends "base.html" %}
-{% block closing_cta %}{% endblock %}
 {% block title %}Services | {{ site.name }}{% endblock %}
 {% block meta_desc %}Three fixed-scope services from Threshold Data Sciences: Impact & Evaluation Analysis (did it work?), Data & Measurement Audit (can you trust the number?), and Predictive & Retention Models (what happens next?).{% endblock %}
 
 {% block content %}
-<section class="page-head">
+<section class="page-hero" aria-labelledby="hero-head">
   <div class="shell">
-    <p class="eyebrow">Services</p>
-    <h1>Three questions, three services</h1>
-    <p class="page-lede">Each service answers one question behind a hard
-      decision, as a fixed-scope engagement with a written plan, a stated
-      timeline and the code handed over at the end.</p>
+    <div class="hero-text">
+      <p class="eyebrow">Services</p>
+      <h1 id="hero-head">Three questions. Fixed scope, quoted in writing.</h1>
+      <p class="lede">Each engagement answers one question with one written scope — the method, the data needed, the
+        deliverables, the timeline and the price — agreed before work starts.</p>
+      <nav aria-label="On this page" class="on-this-page">
+        {% for s in services %}<a href="#{{ s.slug }}">{{ s.question }}</a>{% endfor %}
+        <a href="#ways-in">Ways to start</a>
+      </nav>
+    </div>
+    {% include "_step.html" %}
   </div>
 </section>
-
-{% include "_step.html" %}
 
 {% for s in services %}
-<section class="service" id="{{ s.slug }}" aria-labelledby="{{ s.slug }}-head">
-  <div class="shell">
-    <p class="service-question">{{ s.question }}</p>
-    <h2 id="{{ s.slug }}-head">{{ s.name }}</h2>
-    <p class="service-summary">{{ s.summary }}</p>
-    <div class="service-cols">
-      <div>
-        <h3 class="label-head">Methods</h3>
-        <ul class="plain-list mono-list">
-          {% for m in s.methods %}<li>{{ m }}</li>{% endfor %}
-        </ul>
-      </div>
-      <div>
-        <h3 class="label-head">Deliverables</h3>
-        <ul class="plain-list">
-          {% for d in s.deliverables %}<li>{{ d }}</li>{% endfor %}
-        </ul>
-      </div>
-      <div class="offer-box">
-        <h3 class="label-head">The offer</h3>
-        <p class="offer-name">{{ s.offer.name }}</p>
-        <p>{{ s.offer.scope }}</p>
-        <p class="offer-meta">{{ s.offer.timeline }}{% if not site.show_prices %} · Priced in writing before work begins{% endif %}</p>
-      </div>
+<section class="band service-block" id="{{ s.slug }}" aria-labelledby="{{ s.slug }}-head">
+  <div class="shell service-grid">
+    <div>
+      <p class="eyebrow">{{ s.question }}</p>
+      <h2 id="{{ s.slug }}-head">{{ s.offer.name }}</h2>
+      <p>{{ s.summary }}</p>
+      <dl class="facts">
+        <dt>Scope</dt><dd>{{ s.offer.scope }}</dd>
+        <dt>Timeline</dt><dd>{{ s.offer.timeline }}</dd>
+        <dt>Methods</dt><dd>{{ s.methods_line }}</dd>
+      </dl>
     </div>
-    {% if s.question in questions_with_work %}
-    <p class="card-link"><a href="/work/">See a worked example<span class="visually-hidden"> for “{{ s.question }}”</span></a></p>
-    {% endif %}
+    <div class="receive">
+      <h3>What you receive</h3>
+      <ul class="dash-list">
+        {% for d in s.deliverables %}<li>{{ d }}</li>{% endfor %}
+      </ul>
+      {% set ex = services_examples.get(s.question) %}
+      {% if ex and s.worked_example is not sameas false %}
+      <div class="example-box">
+        <p class="meta">Worked example · public data, not client work</p>
+        <h3>{{ ex.services_title or ex.title }}</h3>
+        <p>{{ ex.services_line }}</p>
+        <a class="text-link" href="{{ ex.url }}">{{ ex.link_text }}<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        {% if s.slug == "impact-evaluation" and site.sample_pdf %}<a class="text-link" href="{{ site.sample_pdf.url }}">Download the sample analysis plan (PDF, {{ site.sample_pdf.pages }} pages)<span aria-hidden="true">&nbsp;&rarr;</span></a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
   </div>
 </section>
-{% if not loop.last %}<hr class="section-rule">{% endif %}
 {% endfor %}
 
-{% include "_step.html" %}
-
-<section class="ways-in" id="ways-in" aria-labelledby="ways-head">
+<section class="band band-field" id="ways-in" aria-labelledby="ways-head">
   <div class="shell">
-    <h2 id="ways-head">Ways in</h2>
-    <p class="section-note">For a first look before committing to a full
-      project.</p>
-    <ul class="offer-cards">
+    <div class="section-head">
+      <p class="eyebrow">Ways to start</p>
+      <h2 id="ways-head">Not ready for a full engagement?</h2>
+    </div>
+    <ul class="card-grid">
       {% for o in entry_offers %}
-      <li class="offer-card">
-        <h3 class="offer-name">{{ o.name }}</h3>
-        <p>{{ o.detail }}</p>
-        <p class="offer-meta">{{ o.timeline }}{% if o.price and (site.show_prices or o.always_show_price) %} · {{ o.price }}{% endif %}</p>
+      <li class="card">
+        <h3>{{ o.name }}</h3>
+        <p class="offer-card-meta">{{ o.card_meta }}</p>
+        <p>{{ o.card_detail or o.detail }}</p>
       </li>
       {% endfor %}
     </ul>
-    {% if site.show_price_range %}
-    <p class="price-range">Most fixed-scope projects fall between {{ site.price_range_low }} and {{ site.price_range_high }}.</p>
-    {% elif not site.show_prices %}
-    <p class="price-range">Priced in writing before work begins.</p>
-    {% endif %}
-    <p class="btn-row">
-      <a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a>
-      <a class="btn btn-secondary" href="/how-i-work/">How an engagement runs</a>
-    </p>
   </div>
 </section>
+
+<section class="band" aria-labelledby="data-head">
+  <div class="shell split">
+    <div class="split-head"><h2 id="data-head">Your data</h2></div>
+    <div class="split-body">
+      <p>Client data is used only for the engagement, stored encrypted, never used in public work, and deleted or
+        returned at the end unless agreed otherwise in writing.</p>
+      <p>A mutual NDA is available on request, and access is limited to what the question needs. Client data is never
+        put into third-party tools without your written permission.</p>
+    </div>
+  </div>
+  <div class="shell split includes">
+    <div class="split-head">
+      <h2 id="incl-head">Every engagement includes</h2>
+      <a class="text-link" href="/how-i-work/">How an engagement runs<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    </div>
+    <div class="split-body">
+      <ul class="dash-list">
+        <li>A written scope and fixed price within three business days of the introductory call</li>
+        <li>A midpoint check-in with early findings and any course correction</li>
+        <li>A written report, the reproducible code and a data dictionary</li>
+        <li>A 60-minute readout and 30 days of follow-up questions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 {% if report_reuse %}
 {# 4.0.1: moved here from the "When the Network Goes Dark" report, which no longer carries a services pitch #}
-<section class="shell measure prose report-reuse" aria-labelledby="if-this-were-your-data">
+<section class="band" aria-labelledby="if-this-were-your-data">
+  <div class="shell measure prose report-reuse">
   {{ report_reuse | safe }}
-  <p><a href="/analysis/when-the-network-goes-dark/">The report this describes: When the Network Goes Dark</a></p>
+  <p><a class="text-link" href="/analysis/when-the-network-goes-dark/">The report this describes: When the Network Goes Dark<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
+  </div>
 </section>
 {% endif %}
+{% endblock %}
+
+{% block closing_cta %}
+<section class="closing-band" aria-labelledby="close-head">
+  <div class="shell closing-inner">
+    <div>
+      <h2 id="close-head">Not sure which question is yours?</h2>
+      <p>That is what the introductory call is for. Twenty minutes, free.</p>
+    </div>
+    <a class="btn btn-primary" href="/contact/">Book an introductory call</a>
+  </div>
+</section>
 {% endblock %}

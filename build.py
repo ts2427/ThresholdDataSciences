@@ -900,14 +900,30 @@ def main():
     print(f"figure check: {_figure_count} verified figure(s) rendered, "
           "0 unverified on published pages")
 
+    # The sample deliverable (Phase 2): the Medicaid analysis plan, word for word, as a PDF (sample_pdf.py). Rendered
+    # first so its page count can go in the link text; copied into dist/static/samples/ after the static assets.
+    plan_md = HERE / "demos" / "docs" / "analysis_plan.md"
+    sample_tmp = Path(tempfile.gettempdir()) / "tds-sample-analysis-plan.pdf"
+    SITE["sample_pdf"] = None
+    if plan_md.exists():
+        import sample_pdf
+        SITE["sample_pdf"] = {"url": "/static/samples/sample-analysis-plan.pdf",
+                              "pages": sample_pdf.render(plan_md, sample_tmp, _ttf)}
+    else:  # only in partial copies of the repository (some tests); tests/test_phase2.py checks the real build has it
+        print("sample PDF: skipped (demos/docs/analysis_plan.md not in this copy); its links are left out")
+
     pages = load_pages()
     SITE["has_methods"] = "methods" in pages
+    sample_link = ""
+    if SITE["sample_pdf"]:
+        sample_link = (f'<p><a class="text-link" href="{SITE["sample_pdf"]["url"]}">Download the sample analysis plan '
+                       f'(PDF, {SITE["sample_pdf"]["pages"]} pages)<span aria-hidden="true">&nbsp;&rarr;</span></a></p>')
     research = load_yaml(CONTENT / "research.yaml") or []
     research_html = env.get_template("_research_list.html").render(
         research=research)
     for page in pages.values():
         page["body"] = page["body"].replace("<p>[research-list]</p>",
-                                            research_html)
+                                            research_html).replace("<p>[sample-pdf]</p>", sample_link)
     services, entry_offers = load_services()
     work_live, work_in_progress, work_research = load_work(services, analysis)
     # A service card links to a worked example only if the service allows it (services.yaml worked_example)
@@ -947,8 +963,15 @@ def main():
     # Services
     report_reuse = next((piece["report_parts"]["if-this-were-your-data"] for piece in analysis
                          if piece.get("report")), "")
+    services_examples = {}  # the worked-example box under each service (work.yaml services_example)
+    for w in work_live:
+        if w.get("services_example"):
+            if w["question"] in services_examples:
+                sys.exit(f"BUILD FAILED: two services_example items for {w['question']!r}.")
+            services_examples[w["question"]] = w
     render("services.html", "services/index.html",
            services=services, entry_offers=entry_offers, report_reuse=report_reuse,
+           services_examples=services_examples,
            questions_with_work=questions_with_work, page_url="/services/",
            schema_extra=collection_node(
                "Services", "/services/",
@@ -1065,6 +1088,11 @@ def main():
     # .nojekyll stops GitHub Pages running Jekyll over the output (Jekyll
     # would drop files and directories that begin with an underscore).
     (DIST / ".nojekyll").write_text("")
+
+    if SITE["sample_pdf"]:
+        (DIST / "static" / "samples").mkdir(parents=True, exist_ok=True)
+        shutil.copy(sample_tmp, DIST / "static" / "samples" / "sample-analysis-plan.pdf")
+        print(f"wrote static/samples/sample-analysis-plan.pdf ({SITE['sample_pdf']['pages']} pages)")
 
     # Per-issue share cards (after copytree so dist/static exists).
     for issue in issues:

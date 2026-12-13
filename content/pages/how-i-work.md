@@ -23,6 +23,8 @@ lede: "How an engagement runs, what you receive, and the standards the work is h
 The report states the question, the method, the assumptions and the limits
 in plain language. The code and data dictionary are yours on final payment.
 
+[sample-pdf]
+
 ## Standards {#standards}
 
 Analysis plans are written before results are seen. Every headline number
