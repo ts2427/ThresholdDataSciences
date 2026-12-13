@@ -29,6 +29,7 @@ import figures as figlib
 import page_guard
 import report
 import report_charts
+import site_extras
 
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
@@ -953,9 +954,47 @@ def main():
 
     urls = ["/"]
 
+    # Phase 2b: share images for the main pages (drawn after the static copy), the hero chart, the output strip,
+    # "Latest", the last-updated dates and the sample deliverable page.
+    og_jobs = []
+
+    def og(slug, title):
+        og_jobs.append((slug, title))
+        return {"og_image": f"/static/img/og/page-{slug}.png", "og_image_width": 1200, "og_image_height": 630,
+                "og_image_alt": f"Threshold Data Sciences: {title}"}
+
+    study = next((piece for piece in analysis if piece.get("report")), None)  # the open study
+    chart = site_extras.recovery_chart(STATIC / "data" / "hurricane-story-recovery.csv",
+                                       STATIC / "data" / "hurricane-story-peaks.csv",
+                                       study["url"] if study else "/analysis/when-the-network-goes-dark/")
+    print(f"home chart: {chart['n_lines']} lines drawn for {chart['n_storms']} storms in the recovery CSV "
+          f"({chart['years'][0]}–{chart['years'][1]})")
+    story = json.loads((CONTENT / "data" / "hurricane-story.json").read_text(encoding="utf-8"))
+    dataset_item = None
+    if study and SITE.get("hurricane_version_doi_date"):
+        d = study["dataset"]
+        dataset_item = {"iso": str(SITE["hurricane_version_doi_date"]), "type": "Dataset",
+                        "title": f"When the Network Goes Dark: data and code, version {d['version_doi_version']}",
+                        "url": f"https://doi.org/{d['version_doi'] or d['concept_doi']}"}
+    latest = site_extras.latest_items(issues, analysis, dataset_item, fmt_date)
+    strip = [
+        {"label": "Open dataset", "value": f"{story['values']['n_storms']['value']} hurricanes · open dataset with a DOI",
+         "url": study["url"] if study else "/research/"},
+        {"label": "Published", "value": f"{['No', 'One', 'Two', 'Three', 'Four', 'Five'][len(research)] if len(research) < 6 else len(research)} "
+                                        f"article{'s' if len(research) != 1 else ''} in the ISACA Journal",
+         "url": "/about/#writing"},
+        {"label": "Operations", "value": "Nearly twenty years in telecom and cable operations", "url": "/about/"},
+        {"label": "Training", "value": "Doctoral training in business analytics", "url": "/about/"},
+    ]
+    if any("ISACA" not in r.get("venue", "") for r in research):
+        sys.exit("BUILD FAILED: the output strip says every publication is in the ISACA Journal; research.yaml "
+                 "now lists another venue. Update the strip's wording.")
+    SITE["sample_page"] = "/sample-analysis-plan/" if SITE["sample_pdf"] else None
+    env.globals["engagement_steps"] = site_extras.engagement_steps(CONTENT / "pages" / "how-i-work.md")
+
     # Home
     home_work = [w for w in work_live if w.get("home_line")]  # the "Work in public" cards, in work.yaml order
-    render("home.html", "index.html",
+    render("home.html", "index.html", chart=chart, latest=latest, strip=strip, **og("home", "Analysis you can defend."),
            issues=issues[:3], press=press, services=services, home_work=home_work,
            entry_offers=entry_offers,
            featured=featured[0], featured_label=FEATURED_LABEL,

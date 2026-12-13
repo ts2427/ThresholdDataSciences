@@ -1,0 +1,12 @@
+{# How an engagement runs, drawn with the mark's geometry: a flat line, one orange rise at the written scope (where the
+   plan and price are fixed), a flat line. Phones: a vertical list with the same markers. Steps: how-i-work.md. #}
+<ol class="process">
+  {% for s in engagement_steps %}
+  <li class="{% if loop.index == 2 %}rise{% elif loop.index > 2 %}after-rise{% endif %}">
+    <span class="tick" aria-hidden="true">{% if loop.index == 2 %}<span></span>{% endif %}</span>
+    <span class="step-no">Step {{ loop.index }}</span>
+    <h3>{{ s.name }}</h3>
+    <p>{{ s.line }}</p>
+  </li>
+  {% endfor %}
+</ol>
