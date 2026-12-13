@@ -936,8 +936,9 @@ def main():
     urls = ["/"]
 
     # Home
+    home_work = [w for w in work_live if w.get("home_line")]  # the "Work in public" cards, in work.yaml order
     render("home.html", "index.html",
-           issues=issues[:2], press=press, services=services,
+           issues=issues[:3], press=press, services=services, home_work=home_work,
            entry_offers=entry_offers,
            featured=featured[0], featured_label=FEATURED_LABEL,
            question_examples=question_examples,

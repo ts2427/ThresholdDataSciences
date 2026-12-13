@@ -74,6 +74,11 @@ services:
       - "An estimate of revenue at risk"
       - "A targeting rule"
       - "A dashboard"
+    # the home card shows three deliverables; this one joins the last two (v2 mockup)
+    home_deliverables:
+      - "A calibrated model"
+      - "An estimate of revenue at risk"
+      - "A targeting rule and a dashboard"
     offer:
       name: "Retention Model Sprint"
       scope: "Model, an estimate of revenue at risk, targeting rule and dashboard."

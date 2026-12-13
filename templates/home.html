@@ -1,119 +1,126 @@
 {% extends "base.html" %}
-{% block closing_cta %}{% endblock %}
+{# The closing band is the base template's default ("Start with an introductory call."), as in the v2 mockup. #}
 {% block title %}Threshold Data Sciences — analysis you can defend{% endblock %}
 {% block meta_desc %}{{ site.description }}{% endblock %}
 
 {% block content %}
-<section class="hero">
+<section class="page-hero" aria-labelledby="hero-head">
   <div class="shell">
-    <h1>Analysis you can defend.</h1>
-    <p class="hero-sub">I help organizations answer three questions with
-      evidence: Did it work? Can you trust the number? What happens next?</p>
-    <p class="btn-row">
-      <a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a>
-      <a class="btn btn-secondary" href="/work/">See a worked example</a>
-    </p>
+    <div class="hero-text">
+      <p class="eyebrow">Independent analytics practice</p>
+      <h1 id="hero-head">Analysis you can defend.</h1>
+      <p class="lede">For organizations that have to defend a decision — to a board, a regulator or the public. Threshold
+        Data Sciences answers three questions behind it: did it work, can you trust the number, and what happens next.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="/contact/">Book an introductory call</a>
+        <a class="btn btn-secondary" href="/services/">See the services</a>
+      </p>
+      {% if site.availability_line %}<p class="availability">{{ site.availability_line }}</p>{% endif %}
+    </div>
+    {% include "_step.html" %}
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="home-questions" aria-labelledby="q-head">
+<section class="band" aria-labelledby="services-head">
   <div class="shell">
-    <h2 id="q-head" class="visually-hidden">Three questions</h2>
-    <ul class="question-cards">
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-head">Three questions. One fixed-scope engagement for each.</h2>
+    </div>
+    <ul class="service-cols-home">
       {% for s in services %}
-      <li class="question-card">
-        <h3 class="question"><a href="{{ s.url }}">{{ s.question }}</a></h3>
-        <p class="question-name">{{ s.name }}</p>
+      <li>
+        <h3>{{ s.question }}</h3>
+        <p class="offer-line"><strong>{{ s.offer.name }}</strong> · {{ s.offer.timeline }}</p>
         <p>{{ s.card_line }}</p>
-        <p class="methods-line">{{ s.methods_line }}</p>
-        {% if s.question in questions_with_work %}
-        <p class="card-link"><a href="{{ question_examples.get(s.question, '/work/') }}">See a worked example<span class="visually-hidden"> for “{{ s.question }}”</span></a></p>
-        {% endif %}
+        <p class="subhead">What you receive</p>
+        <ul class="dash-list">
+          {% for d in (s.home_deliverables or s.deliverables[:3]) %}<li>{{ d }}</li>{% endfor %}
+        </ul>
+        <a class="text-link" href="/services/#{{ s.slug }}">{{ s.offer.name }} in detail<span aria-hidden="true">&nbsp;&rarr;</span></a>
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-{% if featured %}
-{% include "_step.html" %}
-<section class="home-featured" aria-labelledby="featured-head">
+<section class="band band-field" aria-labelledby="work-head">
   <div class="shell">
-    <h2 id="featured-head">A worked example</h2>
-    <p class="demo-tag">{{ featured_label }}</p>
-    <ul class="work-list">
-      {% with w = featured %}{% include "_work_item.html" %}{% endwith %}
-    </ul>
-    <p><a class="more-link" href="/work/">All work &rarr;</a></p>
-  </div>
-</section>
-{% endif %}
-
-{% include "_step.html" %}
-
-<section class="home-founder" aria-labelledby="founder-head">
-  <div class="shell">
-    <h2 id="founder-head">Who does the work</h2>
-    <p class="founder-note">I've spent nearly twenty years building reporting
-      pipelines, executive scorecards and workforce forecasts in telecom
-      operations. I have doctoral training in business analytics, an MBA in
-      business analytics, and two articles in the ISACA Journal.</p>
-    <p><a class="more-link" href="/about/">About me &rarr;</a></p>
-
-    <h2 class="process-head">How an engagement runs</h2>
-    <p class="process-strip"><a href="/how-i-work/">Scope <span aria-hidden="true">&rarr;</span> Data <span aria-hidden="true">&rarr;</span> Analysis <span aria-hidden="true">&rarr;</span> Review <span aria-hidden="true">&rarr;</span> Handover</a></p>
-  </div>
-</section>
-
-{% include "_standards.html" %}
-
-<section class="home-latest" aria-labelledby="writing-head">
-  <div class="shell">
-    <h2 id="writing-head">Selected essays</h2>
-    <p class="section-note">From Threshold Effects, a numbered series with
-      sources linked in the text.</p>
-    <ol class="issue-list" reversed>
-      {% for i in issues %}
-      <li class="issue-row">
-        <span class="issue-no">{{ i.number_label }}</span>
-        <div>
-          <h3 class="issue-title"><a href="{{ i.url }}">{{ i.title }}</a></h3>
-          <p class="issue-line">{% if i.category %}{{ i.category }} &middot; {% endif %}<time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>
-          <p class="issue-summary">{{ i.summary }}</p>
-        </div>
+    <div class="section-head-split">
+      <div class="section-head">
+        <p class="eyebrow">Work in public</p>
+        <h2 id="work-head">The method, shown on public data.</h2>
+      </div>
+      <p class="muted section-note-right">Demonstrations on public data, not client work. Each one publishes its plan, its code and its limits.</p>
+    </div>
+    <ul class="card-grid">
+      {% for w in home_work %}
+      <li class="card">
+        <h3>{{ w.services_title or w.title }}</h3>
+        <p class="grow">{{ w.home_line }}</p>
+        {% if w.home_label %}<p class="meta">{{ w.home_label }}</p>{% endif %}
+        <a class="text-link" href="{{ w.url }}">{{ w.link_text }}<span aria-hidden="true">&nbsp;&rarr;</span></a>
       </li>
       {% endfor %}
-    </ol>
-    <p><a class="more-link" href="/threshold-effects/">All of Threshold Effects &rarr;</a></p>
+    </ul>
+    <p class="after-cards"><a class="text-link" href="/research/">All research<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="home-cta" aria-labelledby="cta-head">
+<section class="band" aria-labelledby="who-head">
   <div class="shell">
-    <h2 id="cta-head">Two ways to start</h2>
-    <p>A <strong>Second-Opinion Method Review</strong> — a written memo on an
-      existing analysis, model or vendor claim — or <strong>Paid
-      Scoping</strong>, a one-week written analysis plan for a project that
-      isn't clear yet. Either starts with a free 20-minute fit call.</p>
-    <p class="btn-row">
-      <a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a>
-      <a class="btn btn-secondary" href="/services/#ways-in">See both offers</a>
-    </p>
-    {% if site.contact_email %}
-    <p class="cta-email">Or email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
-    {% endif %}
+    <div class="split">
+      <div class="split-head">
+        <p class="eyebrow">Who does the work</p>
+        <h2 id="who-head">Timothy D. Spivey, Principal</h2>
+      </div>
+      <div class="split-body">
+        <p class="lede">Nearly twenty years in telecom and cable operations — reporting pipelines, executive scorecards and
+          workforce forecasts — and doctoral training in business analytics. Every number, method choice and conclusion
+          in a deliverable is mine.</p>
+        <ul class="dash-list">
+          <li>Doctoral candidate, Business Administration (Business Analytics), University of South Alabama</li>
+          <li>MBA in Business Analytics, University of West Florida</li>
+          <li>Two articles in the ISACA Journal, on security culture and shadow IT</li>
+        </ul>
+        <p class="muted">No vendor partnerships, no referral fees, and the fee never depends on what the analysis finds.</p>
+        <a class="text-link" href="/about/">About the practice<span aria-hidden="true">&nbsp;&rarr;</span></a>
+      </div>
+    </div>
+    <div class="standards-block">
+      <h3>Standards every engagement is held to</h3>
+      <ul class="standards-grid">
+        <li><h4>Plan first</h4><p>The analysis plan is written before anyone sees results.</p></li>
+        <li><h4>Honest uncertainty</h4><p>Every headline number comes with its uncertainty.</p></li>
+        <li><h4>Checks reported</h4><p>Including the robustness checks that weaken the result.</p></li>
+        <li><h4>Yours at handover</h4><p>The report, the reproducible code and a data dictionary.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="writing-head">
+  <div class="shell split">
+    <div class="split-head">
+      <p class="eyebrow">Writing</p>
+      <h2 id="writing-head">Threshold Effects</h2>
+      <p class="muted">A numbered series on regulation, disclosure and governance, with sources linked in the text.</p>
+    </div>
+    <div class="split-body">
+      <ol class="essay-list">
+        {% for i in issues %}
+        <li><a href="{{ i.url }}">{{ i.title }}</a><span class="meta">{{ i.number_label }} · <time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></span></li>
+        {% endfor %}
+      </ol>
+      <a class="text-link" href="/threshold-effects/">All issues<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    </div>
   </div>
 </section>
 
 {% if press %}
-{% include "_step.html" %}
-<section class="home-press">
+<section class="band" aria-labelledby="press-head">
   <div class="shell">
-    <h2>In the press</h2>
+    <h2 id="press-head">In the press</h2>
     <ul class="press-list">
       {% for p in press %}
       <li><a href="{{ p.url }}">{{ p.title }}</a> — {{ p.outlet }},
