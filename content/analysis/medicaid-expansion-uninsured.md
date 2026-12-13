@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Did Medicaid expansion reduce uninsurance among low-income adults?"
+title: "Medicaid expansion and uninsurance among low-income adults"
 date: 2026-11-19
 updated: 2026-11-19
 summary: "A worked example of a staggered difference-in-differences analysis on public Census data: Medicaid expansion lowered the uninsured rate among adults under 138% of the poverty line by about 7.2 percentage points (95% interval 4.6 to 9.7)."
@@ -74,8 +74,8 @@ it changed, over the same years, in states that had not yet expanded.
 
 ## Result
 
-**Expansion lowered the uninsured rate among low-income adults by
-7.2 percentage points (95% interval 4.6 to 9.7).**
+**In expansion states, the uninsured rate among low-income adults fell
+7.2 percentage points more than in comparison states (95% interval 4.6 to 9.7).**
 
 [figure:fig-1]
 

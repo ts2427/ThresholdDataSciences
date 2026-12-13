@@ -49,7 +49,7 @@
   home_card: true
   target_date: ""
 
-- title: "Did Medicaid expansion reduce uninsurance among low-income adults?"
+- title: "Medicaid expansion and uninsurance among low-income adults"
   url: "/analysis/medicaid-expansion-uninsured/"
   question: "Did it work?"
   what: "Focused analysis: one policy question, one design (staggered difference-in-differences) on Census data for the 50 states and DC, 2009–2019."

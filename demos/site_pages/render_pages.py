@@ -85,7 +85,7 @@ def demo_a():
 
     body = f"""---
 draft: false
-title: "Did Medicaid expansion reduce uninsurance among low-income adults?"
+title: "Medicaid expansion and uninsurance among low-income adults"
 date: {DATE}
 updated: {DATE}
 summary: "A worked example of a staggered difference-in-differences analysis on public Census data: Medicaid expansion lowered the uninsured rate among adults under 138% of the poverty line by about {pp(-h['att'])} percentage points (95% interval {pp(-h['hi'])} to {pp(-h['lo'])})."
@@ -159,8 +159,8 @@ it changed, over the same years, in states that had not yet expanded.
 
 ## Result
 
-**Expansion lowered the uninsured rate among low-income adults by
-{pp(-h['att'])} percentage points (95% interval {pp(-h['hi'])} to {pp(-h['lo'])}).**
+**In expansion states, the uninsured rate among low-income adults fell
+{pp(-h['att'])} percentage points more than in comparison states (95% interval {pp(-h['hi'])} to {pp(-h['lo'])}).**
 
 [figure:fig-1]
 
