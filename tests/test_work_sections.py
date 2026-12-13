@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site.yaml", "templates", "static", "content",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "site.yaml", "templates", "static", "content",
           "demos/results/osha_audit.json"]
 
 
@@ -76,7 +76,7 @@ def test_research_section_and_hidden_service_link(tmp_path):
     # Home: no service column links to an example; the Work in public cards link only to live examples, none of
     # them tied to a hidden service
     home = (root / "dist" / "index.html").read_text(encoding="utf-8")
-    columns = _between(home, 'class="service-cols-home"', 'id="work-head"')
+    columns = _between(home, 'class="service-cards"', 'id="process-head"')
     assert not [u for u in live if f'href="{u}"' in columns]
     cards = _between(home, 'class="card-grid"', "</ul>")
     linked = re.findall(r'<a class="text-link" href="([^"]+)"', cards)

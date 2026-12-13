@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "sample_pdf.py", "site.yaml",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "sample_pdf.py", "site.yaml",
           "templates", "static", "content", "pdf_fonts", "demos/results/osha_audit.json", "demos/docs/analysis_plan.md"]
 
 
@@ -43,9 +43,11 @@ def test_sample_pdf_and_headshot_set(tmp_path):
     pdf = dist / "static" / "samples" / "sample-analysis-plan.pdf"
     assert pdf.exists() and pdf.read_bytes().startswith(b"%PDF") and pdf.stat().st_size < 1_000_000
     pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf.read_bytes()))
-    services = (dist / "services" / "index.html").read_text(encoding="utf-8")
-    assert f"Download the sample analysis plan (PDF, {pages} pages)" in services
-    assert "/static/samples/sample-analysis-plan.pdf" in (dist / "how-i-work" / "index.html").read_text(encoding="utf-8")
+    sample = (dist / "sample-analysis-plan" / "index.html").read_text(encoding="utf-8")
+    assert f"Download the sample analysis plan (PDF, {pages} pages)" in sample
+    assert 'href="/static/samples/sample-analysis-plan.pdf"' in sample
+    for page in ("index.html", "services/index.html", "how-i-work/index.html"):   # each links the sample page
+        assert 'href="/sample-analysis-plan/"' in (dist / page).read_text(encoding="utf-8"), page
     about = (dist / "about" / "index.html").read_text(encoding="utf-8")
     assert 'alt="Timothy D. Spivey"' in about and "headshot-400.jpg 400w" in about and 'width="800" height="800"' in about
     assert person(about)["image"].endswith("/static/img/headshot-800.jpg")
