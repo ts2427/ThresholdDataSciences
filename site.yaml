@@ -71,7 +71,7 @@ price_range_high: ""
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"
 
-# Shown in the home hero, on /about/ and in the footer. Change to the
+# Shown only in the footer's bottom line, beside the copyright. Change to the
 # registered LLC name only once Sunbiz shows it active.
 legal_line: "Threshold Data Sciences is the independent practice of Timothy D. Spivey, Pensacola, Florida."
 

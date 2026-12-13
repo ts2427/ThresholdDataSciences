@@ -12,6 +12,7 @@
   <link rel="alternate" type="application/rss+xml" title="Threshold Effects"
         href="{{ site.base_url }}/threshold-effects/feed.xml">
   <link rel="stylesheet" href="/static/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
   {% block robots %}{% endblock %}
   {% set og_img = site.base_url ~ (og_image or "/static/img/og-image.png") %}
   <meta property="og:site_name" content="{{ site.name }}">
@@ -33,65 +34,106 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+{%- macro mark(fg) -%}
+<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="41" width="27" height="7" fill="{{ fg }}"/><rect x="29" y="16" width="7" height="32" fill="#C7621B"/><rect x="36" y="16" width="26" height="7" fill="{{ fg }}"/></svg>
+{%- endmacro %}
+{%- set research_current = page_url.startswith('/research') or page_url.startswith('/analysis') or page_url.startswith('/threshold-effects') %}
+{%- set nav = [("/services/", "Services", page_url.startswith('/services')),
+               ("/research/", "Research", research_current),
+               ("/how-i-work/", "How I Work", page_url.startswith('/how-i-work')),
+               ("/about/", "About", page_url.startswith('/about'))] %}
 
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="/static/img/logo.svg" alt="" aria-hidden="true">
-      <span class="brand-word">Threshold Data&nbsp;Sciences</span>
-    </a>
-    <nav aria-label="Site" class="nav-wrap">
+    <a class="brand" href="/">{{ mark("#0F2338") }}<span class="brand-word">Threshold Data Sciences</span></a>
+    <nav aria-label="Main" class="nav-wrap">
       <ul class="site-nav">
-        <li><a href="/services/"{% if page_url.startswith('/services') %} aria-current="page"{% endif %}>Services</a></li>
-        <li><a href="/work/"{% if page_url.startswith('/work') or page_url.startswith('/analysis') %} aria-current="page"{% endif %}>Work</a></li>
-        <li><a href="/how-i-work/"{% if page_url.startswith('/how-i-work') %} aria-current="page"{% endif %}>How I Work</a></li>
-        {% if site.has_methods %}
-        <li><a href="/methods/"{% if page_url.startswith('/methods') %} aria-current="page"{% endif %}>Methods</a></li>
-        {% endif %}
-        <li><a href="/threshold-effects/"{% if page_url.startswith('/threshold-effects') %} aria-current="page"{% endif %}>Writing</a></li>
-        <li><a href="/about/"{% if page_url.startswith('/about') %} aria-current="page"{% endif %}>About</a></li>
+        {% for href, label, current in nav %}<li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+        {% if site.has_methods %}<li><a href="/methods/"{% if page_url.startswith('/methods') %} aria-current="page"{% endif %}>Methods</a></li>{% endif %}
       </ul>
-      {% block header_cta %}{% if not page_url.startswith('/contact') %}<a class="btn btn-nav" href="/contact/">Request a 20-minute fit call</a>{% endif %}{% endblock %}
+      {% block header_cta %}{% if not page_url.startswith('/contact') %}<a class="btn btn-nav" href="/contact/">Book an introductory call</a>{% endif %}{% endblock %}
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="visually-hidden">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
     </nav>
   </div>
+  <div class="site-menu-panel" id="site-menu" data-open="false">
+    <ul>
+      {% for href, label, current in nav %}<li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+      {% if self.header_cta()|trim %}<li class="menu-cta-item"><a class="btn btn-primary menu-cta" href="/contact/">Book an introductory call</a></li>{% endif %}
+    </ul>
+  </div>
 </header>
+<script>
+(function () {
+  var button = document.querySelector(".menu-toggle"), panel = document.getElementById("site-menu");
+  if (!button || !panel) return;
+  function set(open) {
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.setAttribute("data-open", open ? "true" : "false");
+  }
+  button.addEventListener("click", function () { set(button.getAttribute("aria-expanded") !== "true"); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") { set(false); button.focus(); }
+  });
+})();
+</script>
 
 <main id="main">
 {% block content %}{% endblock %}
-{#- A closing fit-call button wherever the header shows one; pages with their own button, the thanks and 404 pages
-    and the policy pages turn it off. #}
+</main>
+
+{#- The closing band: home, Services and About give their own; the policy pages, the thanks and 404 pages, Contact and
+    the report pages (no header button) have none. #}
 {% block closing_cta %}{% if self.header_cta()|trim and page_url not in ('/privacy/', '/terms/', '/disclaimer/', '/accessibility/') %}
-<section class="closing-cta" aria-label="Fit call">
-  <div class="shell">
-    <p class="btn-row"><a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a></p>
+<section class="closing-band" aria-labelledby="close-head">
+  <div class="shell closing-inner">
+    <div>
+      <h2 id="close-head">Start with an introductory call.</h2>
+      <p>Twenty minutes, free. By the end you will know whether the question is one I can help with.</p>
+    </div>
+    <a class="btn btn-primary" href="/contact/">Book an introductory call</a>
   </div>
 </section>
 {% endif %}{% endblock %}
-</main>
 
 <footer class="site-footer">
   <div class="shell">
     {% include "_step.html" %}
-    <div class="footer-cols">
-      <div>
-        <p class="footer-name">Threshold Data Sciences<br>
-          <span class="footer-sub">Independent analytics · Pensacola, Florida</span></p>
-        <p class="footer-legal">{{ site.legal_line }}</p>
+    <nav aria-label="Footer" class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand-name">{{ mark("#FFFFFF") }}<span>Threshold Data Sciences</span></p>
+        <p>Independent analytics practice of Timothy&nbsp;D.&nbsp;Spivey.</p>
+        {% if site.contact_email %}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>{% endif %}
       </div>
-      <ul class="footer-links">
-        <li><a href="/services/">Services</a></li>
-        <li><a href="/work/">Work</a></li>
-        <li><a href="/how-i-work/">How I Work</a></li>
-        <li><a href="/threshold-effects/">Writing</a></li>
-        <li><a href="/threshold-effects/feed.xml">RSS</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/terms/">Terms</a></li>
-        <li><a href="/disclaimer/">Disclaimer</a></li>
-        <li><a href="/accessibility/">Accessibility</a></li>
-        <li><a href="{{ site.author.personal_site }}">Timothy D. Spivey's academic site</a></li>
-      </ul>
-    </div>
-    <p class="footer-fine">&copy; {{ site.year }} Threshold Data Sciences. All rights reserved.</p>
+      <div class="footer-col">
+        <h2>Practice</h2>
+        <ul>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/how-i-work/">How I Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Research</h2>
+        <ul>
+          <li><a href="/analysis/when-the-network-goes-dark/">When the Network Goes Dark</a></li>
+          <li><a href="/threshold-effects/">Threshold Effects</a></li>
+          <li><a href="/research/">All research</a></li>
+          <li><a href="/threshold-effects/feed.xml">Threshold Effects RSS feed</a></li>
+          <li><a href="{{ site.author.personal_site }}">Timothy D. Spivey's academic site</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/accessibility/">Accessibility</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="footer-fine"><span>&copy; {{ site.year }} Threshold Data Sciences</span><span class="footer-legal">{{ site.legal_line }}</span></p>
   </div>
 </footer>
 </body>
