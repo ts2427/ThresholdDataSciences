@@ -109,3 +109,23 @@ def test_distribution(built):
     csv = next(x for x in d["distribution"] if x["encodingFormat"] == "text/csv")
     path = csv["contentUrl"].replace("https://thresholddatasciences.com", "")
     assert (work / "dist" / path.lstrip("/")).is_file()
+
+
+def test_keywords_one_by_one_and_lcsh_subjects(built):
+    """5.0.0 (the FAIR gaps): each keyword is its own entry (F-UJI read one comma-joined string from Zenodo's record),
+    and the archive's Library of Congress Subject Headings (manifest/subjects.csv in the hurricane project, each
+    checked on id.loc.gov) are DefinedTerms in about and in keywords."""
+    _, d = built
+    words = [k for k in d["keywords"] if isinstance(k, str)]
+    assert len(words) >= 2 and all("," not in k for k in words), words
+    about = d["about"]
+    assert about and all(t["@type"] == "DefinedTerm" and t["inDefinedTermSet"]["name"] ==
+                         "Library of Congress Subject Headings" for t in about)
+    assert all(re.fullmatch(r"http://id\.loc\.gov/authorities/subjects/sh\d+", t["url"]) and t["@id"] == t["url"]
+               and t["url"].endswith(t["termCode"]) for t in about)
+    assert [t for t in d["keywords"] if isinstance(t, dict)] == about
+    subjects = ROOT / "hurricane-resilience" / "manifest" / "subjects.csv"
+    if subjects.exists():  # the private project beside the site
+        import csv
+        rows = list(csv.DictReader(subjects.open(encoding="utf-8")))
+        assert [(t["name"], t["url"]) for t in about] == [(r["term"], r["identifier"]) for r in rows]
