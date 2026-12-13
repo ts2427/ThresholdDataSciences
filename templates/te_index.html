@@ -18,10 +18,8 @@
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="archive">
-  <div class="shell">
+<section class="content-band">
+  <div class="shell"><div class="panel">
     <div id="filter-slot" data-categories="{{ categories | join('|') }}"></div>
     <ol class="issue-list" reversed>
       {% for i in issues %}
@@ -36,7 +34,7 @@
       {% endfor %}
     </ol>
     {% include "_newsletter.html" %}
-  </div>
+  </div></div>
 </section>
 
 {# Category filter is injected by JS; without JS the full archive simply shows. #}

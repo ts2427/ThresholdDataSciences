@@ -11,10 +11,8 @@
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="archive">
-  <div class="shell">
+<section class="content-band">
+  <div class="shell"><div class="panel">
     <ol class="issue-list" reversed>
       {% for i in issues %}
       <li class="issue-row">
@@ -27,6 +25,6 @@
       </li>
       {% endfor %}
     </ol>
-  </div>
+  </div></div>
 </section>
 {% endblock %}

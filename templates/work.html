@@ -3,20 +3,20 @@
 {% block meta_desc %}Open studies, data audits and essays from Threshold Data Sciences, all on public data. Demonstrations, not client work.{% endblock %}
 
 {% block content %}
-<section class="page-hero" aria-labelledby="hero-head">
+<section class="page-hero slim" aria-labelledby="hero-head">
   <div class="shell">
     <div class="hero-text">
       <p class="eyebrow">Research</p>
       <h1 id="hero-head">Research</h1>
       <p class="lede">Open studies, data audits and essays, all on public data.</p>
+      {% if updated %}<p class="last-updated">Last updated: <time datetime="{{ updated }}">{{ updated | display_date }}</time></p>{% endif %}
     </div>
-    {% include "_step.html" %}
   </div>
 </section>
 
 {% if study %}
 <section class="band" aria-labelledby="study-head">
-  <div class="shell"><div class="study-block">
+  <div class="shell"><div class="study-block panel">
     <h2 id="study-head"><a class="card-title-link" href="{{ study.url }}">{{ study.title }}</a></h2>
     <p class="lede">{{ study.summary }}</p>
     {% set doi = study.dataset.version_doi or study.dataset.concept_doi %}
@@ -75,7 +75,7 @@
 {% endif %}
 
 <section class="band" aria-labelledby="writing-head">
-  <div class="shell split">
+  <div class="shell"><div class="panel split">
     <div class="split-head">
       <h2 id="writing-head">Threshold Effects</h2>
       <p class="muted">A numbered series on regulation, disclosure and governance, with sources linked in the text.</p>
@@ -88,6 +88,6 @@
       </ol>
       <a class="text-link" href="/threshold-effects/">All issues<span aria-hidden="true">&nbsp;&rarr;</span></a>
     </div>
-  </div>
+  </div></div>
 </section>
 {% endblock %}

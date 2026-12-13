@@ -13,10 +13,8 @@
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="archive">
-  <div class="shell">
+<section class="content-band">
+  <div class="shell"><div class="panel">
     {% if pieces %}
     <ul class="issue-list">
       {% for p in pieces %}
@@ -36,6 +34,6 @@
       <a href="/threshold-effects/">Threshold Effects archive</a> is where to
       read in the meantime.</p>
     {% endif %}
-  </div>
+  </div></div>
 </section>
 {% endblock %}

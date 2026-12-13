@@ -11,11 +11,9 @@
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="archive">
+<section class="content-band">
   <div class="shell contact-grid">
-    <div>
+    <div class="panel">
       <div class="prose">
         {{ page.body | safe }}
       </div>
@@ -83,7 +81,7 @@
       {% endif %}
     </div>
 
-    <aside class="contact-aside" aria-label="Response time and email">
+    <aside class="contact-aside panel" aria-label="Response time and email">
       <p class="contact-response">You'll hear back within {{ site.response_time }}.</p>
       {% if site.contact_email %}
       <p class="contact-email">Or email directly:<br>

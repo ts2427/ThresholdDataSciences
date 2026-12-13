@@ -3,7 +3,7 @@
 {% block meta_desc %}{{ page.summary }}{% endblock %}
 
 {% block content %}
-<section class="page-hero" aria-labelledby="hero-head">
+<section class="page-hero slim" aria-labelledby="hero-head">
   <div class="shell">
     <div class="about-hero{% if not site.about_headshot %} no-photo{% endif %}">
       <div class="hero-text">
@@ -27,14 +27,13 @@
       </div>
       {% endif %}
     </div>
-    {% include "_step.html" %}
   </div>
 </section>
 
-<section class="band">
-  <div class="shell about-rows">
+<section class="content-band">
+  <div class="shell"><div class="panel about-rows">
     {{ page.body | safe }}
-  </div>
+  </div></div>
 </section>
 {% endblock %}
 
