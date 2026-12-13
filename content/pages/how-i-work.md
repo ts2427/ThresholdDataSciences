@@ -2,13 +2,13 @@
 draft: false
 title: "How I Work"
 eyebrow: "Engagements"
-summary: "How a Threshold Data Sciences engagement runs: fit call, written scope and fixed price, data handling, midpoint check-in, and handover of the report, code and data dictionary."
+summary: "How a Threshold Data Sciences engagement runs: introductory call, written scope and fixed price, data handling, midpoint check-in, and handover of the report, code and data dictionary."
 lede: "How an engagement runs, what you receive, and the standards the work is held to."
 ---
 
 ## How an engagement runs
 
-1. **Fit call** — 20 minutes, free.
+1. **Introductory call** — 20 minutes, free.
 2. **Scope** — a written question, method, data needed, assumptions,
    deliverables, timeline, what is out of scope, and a fixed price, within
    three business days.

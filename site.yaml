@@ -68,6 +68,9 @@ show_prices: false
 price_range_low: ""
 price_range_high: ""
 
+# The home hero's availability line (with its small Signal dot); empty hides it.
+availability_line: "Taking new engagements now · fixed scope, quoted in writing"
+
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"
 

@@ -81,8 +81,8 @@ services:
 
 # Ways in. `price` shows only when site.yaml show_prices is true.
 entry_offers:
-  - name: "Free fit call"
-    detail: "20 minutes to see whether the question is one I can help with. Comes before either offer below."
+  - name: "Introductory call"
+    detail: "20 minutes to see whether the question is one I can help with. Comes before any paid work."
     timeline: "20 minutes"
     price: "Free"
     always_show_price: true

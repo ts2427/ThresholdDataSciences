@@ -51,6 +51,16 @@
           </select>
         </div>
         <div class="form-field">
+          <label for="cf-timing">When do you need an answer?</label>
+          <select id="cf-timing" name="timing" required>
+            <option value="">Choose one</option>
+            <option>This month</option>
+            <option>This quarter</option>
+            <option>Later this year</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="form-field">
           <label for="cf-message">The decision and the data, briefly</label>
           <textarea id="cf-message" name="message" rows="6" required></textarea>
         </div>
@@ -65,6 +75,7 @@
             <option>Not sure yet</option>
           </select>
         </div>
+        <p class="form-privacy">Please don't include confidential data here. If the work needs it, an NDA comes first.</p>
         <button type="submit" class="btn btn-primary">Send</button>
         <p class="form-note">What you submit is used only to read and reply to
           your inquiry. See the <a href="/privacy/">privacy policy</a>.</p>
