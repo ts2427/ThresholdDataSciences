@@ -48,6 +48,9 @@ hurricane_version_doi: "10.5281/zenodo.24757924"
 # presentation-only release and Zenodo minting its own DOI; the citation then names this version, never the page's.
 # 4.0.1's own DOI (record 24757924, read from Zenodo's API on 2026-12-02: version 4.0.1, resource type Dataset).
 hurricane_version_doi_version: "4.0.1"
+# The release date of that version (from the note above: 4.0.1, 2026-12-01). The home page's "Latest" list dates the
+# Dataset row with it; update it with hurricane_version_doi at each release. Empty: no Dataset row.
+hurricane_version_doi_date: "2026-12-01"
 
 contact_email: "timothy@thresholddatasciences.com"
 

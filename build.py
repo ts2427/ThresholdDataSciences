@@ -85,10 +85,13 @@ def parse_md(path):
 
 
 def fmt_date(d):
-    """'August 24, 2026' — no zero-padding, portable across platforms."""
+    """'24 August 2026' — the one date format on the site (Phase 2b); no zero-padding, portable across platforms."""
     if isinstance(d, str):
         d = datetime.strptime(d, "%Y-%m-%d").date()
-    return f"{d.strftime('%B')} {d.day}, {d.year}"
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+
+env.filters["display_date"] = fmt_date  # templates: {{ iso | display_date }}
 
 
 def iso_date(d):
@@ -1012,7 +1015,8 @@ def main():
             services_examples[w["question"]] = w
     render("services.html", "services/index.html",
            services=services, entry_offers=entry_offers, report_reuse=report_reuse,
-           services_examples=services_examples,
+           services_examples=services_examples, **og("services", "Three questions. Fixed scope, quoted in writing."),
+           updated=site_extras.last_updated(HERE, ["content/services.yaml"]),
            questions_with_work=questions_with_work, page_url="/services/",
            schema_extra=collection_node(
                "Services", "/services/",
@@ -1021,8 +1025,8 @@ def main():
     urls.append("/services/")
 
     # Research (Phase 2: was /work/, which now redirects here)
-    study = next((piece for piece in analysis if piece.get("report")), None)  # the open study leads the page
-    render("work.html", "research/index.html",
+    render("work.html", "research/index.html", **og("research", "Research: open studies, data audits and essays"),
+           updated=site_extras.last_updated(HERE, ["content/work.yaml", "content/analysis", "content/threshold-effects"]),
            live=[w for w in work_live if not study or w.get("url") != study["url"]],
            in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
            study=study, issues=issues[:3], page_url="/research/",
