@@ -279,8 +279,11 @@ def demo_b():
             "employers_by_name_after": lv[-1], "employers_by_name_and_state_after": ls[-1]}]
     pd.DataFrame(wf).to_csv(DATA / "osha-employer-waterfall.csv", index=False)
 
+    # The site never names a carrier: telecom employers appear by sector.
+    sector = {"AT&T": "National telecommunications carrier"}
     ba_rows = "\n".join(
-        f"| {x['rank']} | {x['naive_employer']} | {n(x['naive_reports'])} | {x['resolved_employer']} | "
+        f"| {x['rank']} | {sector.get(x['naive_employer'], x['naive_employer'])} | {n(x['naive_reports'])} | "
+        f"{sector.get(x['resolved_employer'], x['resolved_employer'])} | "
         f"{n(x['resolved_reports'])} | {x['resolved_pct_of_reports']:.2f} | {x['resolved_raw_variants']} | "
         f"{x['resolved_states']} |" for x in ba.to_dict(orient="records"))
     hc_rows = "\n".join(

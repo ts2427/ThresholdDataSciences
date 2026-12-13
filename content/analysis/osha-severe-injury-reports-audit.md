@@ -100,7 +100,7 @@ parents).
 | 12 | Publix Super Markets, Inc. | 82 | Menard, Inc. | 115 | 0.11 | 14 | 8 |
 | 13 | Tyson Foods, Inc. | 70 | Home Depot | 112 | 0.11 | 32 | 20 |
 | 14 | Lowe's Home Centers, LLC | 69 | International Paper Company | 112 | 0.11 | 8 | 16 |
-| 15 | DHL Supply Chain | 65 | AT&T | 110 | 0.10 | 16 | 15 |
+| 15 | DHL Supply Chain | 65 | National telecommunications carrier | 110 | 0.10 | 16 | 15 |
 | — | `FederalState = 0` reports | 2,492 | `FederalState = 0` reports | 2,491 | — | — | — |
 
 The raw top 15 is really six organizations: the Postal Service alone fills
