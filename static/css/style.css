@@ -406,7 +406,7 @@ h2 {
 .form-field input, .form-field textarea {
   width: 100%; padding: 0.65rem 0.8rem;
   font-family: var(--sans); font-size: 1rem; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--rule); border-radius: 0;
+  background: var(--paper); border: 1px solid var(--muted); border-radius: 0;
 }
 .form-field input:focus, .form-field textarea:focus {
   outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink);
@@ -646,7 +646,7 @@ h2 {
 .form-field select {
   width: 100%; padding: 0.65rem 0.8rem;
   font-family: var(--sans); font-size: 1rem; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--rule); border-radius: 0;
+  background: var(--paper); border: 1px solid var(--muted); border-radius: 0;
 }
 .form-field select:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
 
@@ -709,6 +709,7 @@ h2 {
   .site-nav { gap: 0.25rem 1.1rem; }
   .nav-wrap { gap: 0.75rem 1rem; }
   .btn-row .btn { width: 100%; }
+  .btn-nav { display: none; }   /* the hero and page buttons carry the call below 44rem */
   .section-rule { margin: 2.25rem 1.25rem; }
 }
 

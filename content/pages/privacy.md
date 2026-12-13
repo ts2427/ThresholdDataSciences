@@ -5,6 +5,8 @@ summary: "What Threshold Data Sciences collects through this site, why, how long
 lede: "This site is built to collect as little as possible. This page describes, accurately, the whole of what it does collect."
 ---
 
+*Last updated: 12 December 2026*
+
 ## What this site collects
 
 **The contact form.** If you use the [contact form](/contact/), the site

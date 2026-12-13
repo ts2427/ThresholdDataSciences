@@ -51,7 +51,7 @@
         <li><a href="/threshold-effects/"{% if page_url.startswith('/threshold-effects') %} aria-current="page"{% endif %}>Writing</a></li>
         <li><a href="/about/"{% if page_url.startswith('/about') %} aria-current="page"{% endif %}>About</a></li>
       </ul>
-      {% block header_cta %}<a class="btn btn-nav" href="/contact/"{% if page_url.startswith('/contact') %} aria-current="page"{% endif %}>Book a 20-minute fit call</a>{% endblock %}
+      {% block header_cta %}{% if not page_url.startswith('/contact') %}<a class="btn btn-nav" href="/contact/">Request a 20-minute fit call</a>{% endif %}{% endblock %}
     </nav>
   </div>
 </header>
@@ -79,7 +79,7 @@
         <li><a href="/terms/">Terms</a></li>
         <li><a href="/disclaimer/">Disclaimer</a></li>
         <li><a href="/accessibility/">Accessibility</a></li>
-        <li><a href="{{ site.author.personal_site }}">Founder's academic site</a></li>
+        <li><a href="{{ site.author.personal_site }}">Timothy D. Spivey's academic site</a></li>
       </ul>
     </div>
     <p class="footer-fine">&copy; {{ site.year }} Threshold Data Sciences. All rights reserved.</p>

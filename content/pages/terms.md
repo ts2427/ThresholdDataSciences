@@ -7,6 +7,8 @@ summary: "Terms of use for thresholddatasciences.com: copyright, code license, n
 lede: "The terms that apply to using this site and its published material."
 ---
 
+*Last updated: 12 December 2026*
+
 ## Written content
 
 The written content of this site — essays, analysis, page text and the
