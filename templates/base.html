@@ -58,6 +58,14 @@
 
 <main id="main">
 {% block content %}{% endblock %}
+{#- A closing fit-call button wherever the header shows one; pages with their own button, and the thanks page, turn it off. #}
+{% block closing_cta %}{% if self.header_cta()|trim %}
+<section class="closing-cta" aria-label="Fit call">
+  <div class="shell">
+    <p class="btn-row"><a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a></p>
+  </div>
+</section>
+{% endif %}{% endblock %}
 </main>
 
 <footer class="site-footer">

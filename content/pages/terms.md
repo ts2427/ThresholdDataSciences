@@ -19,7 +19,7 @@ fair-use practice; see [Permissions](/about/#permissions) for anything more.
 ## Code
 
 The software that builds this site is published under the
-[MIT License](https://github.com/ts2427/threshold-site/blob/main/LICENSE) in
+[MIT License](https://github.com/ts2427/ThresholdDataSciences/blob/main/LICENSE) in
 the site's repository. That license covers the code only, not the written
 content.
 

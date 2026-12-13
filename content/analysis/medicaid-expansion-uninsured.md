@@ -3,7 +3,7 @@ draft: false
 title: "Medicaid expansion and uninsurance among low-income adults"
 date: 2026-11-19
 updated: 2026-11-19
-summary: "A worked example of a staggered difference-in-differences analysis on public Census data: Medicaid expansion lowered the uninsured rate among adults under 138% of the poverty line by about 7.2 percentage points (95% interval 4.6 to 9.7)."
+summary: "A worked example of a staggered difference-in-differences analysis on public Census data: in Medicaid expansion states, the uninsured rate among adults under 138% of the poverty line fell about 7.2 percentage points more than in comparison states (95% interval 4.6 to 9.7)."
 method: >-
   Callaway–Sant'Anna difference-in-differences (R did 2.5.1), states that
   expanded in 2014, 2015, 2016 or 2019 compared with states not yet treated
