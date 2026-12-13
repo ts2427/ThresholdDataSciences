@@ -139,6 +139,8 @@ def jsonld_graph(extra=None):
                                author.get("orcid"), author.get("personal_site"))
                    if u],
     }
+    if SITE.get("about_headshot"):  # the About page's photo (Phase 2)
+        person["image"] = f"{base}{SITE['about_headshot']}"
     graph = [org, person]
     if extra:
         graph.extend(extra if isinstance(extra, list) else [extra])

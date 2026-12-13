@@ -80,4 +80,10 @@ legal_line: "Threshold Data Sciences is the independent practice of Timothy D. S
 
 # Path to a headshot (e.g. "/static/img/headshot.jpg"). Empty = no image.
 # The single exception to the no-photography rule: /about/ only.
-about_headshot: ""
+# The 800 px copy; the About page also offers the 400 px copy beside it (headshot-400.jpg) through srcset.
+about_headshot: "/static/img/headshot-800.jpg"
+
+# Newsletter sign-up form action. Empty = no form anywhere (the RSS link stays as it is). When set, a small
+# "Get new issues of Threshold Effects by email" form appears at the end of the Threshold Effects index and of
+# each issue page. No provider is chosen yet.
+newsletter_action: ""
