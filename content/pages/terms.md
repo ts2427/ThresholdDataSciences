@@ -24,7 +24,7 @@ content.
 ## Demonstrations
 
 Worked examples and analysis on this site are demonstrations built on public
-or fictional data. They are provided as is, without warranty of any kind,
+data. They are provided as is, without warranty of any kind,
 and are not advice for any particular situation. See the
 [disclaimer](/disclaimer/).
 
