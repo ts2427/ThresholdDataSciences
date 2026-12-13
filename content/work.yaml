@@ -68,13 +68,12 @@
 - title: "Who files the most severe-injury reports? It depends on how you count employers"
   url: "/analysis/osha-severe-injury-reports-audit/"
   question: "Can you trust the number?"
-  what: "Data audit: one federal file, {raw_names} employer names reduced step by step to {final_employers} employers, with the matcher's accuracy measured on {labeled_pairs} labeled pairs."
+  what: "Data audit: one federal file, {raw_names} employer names reduced step by step to {final_employers} employers."
   what_numbers: "demos/results/osha_audit.json"  # filled in by build.py from the audit's output
-  summary: "A step-by-step audit of OSHA's Severe Injury Reports: duplicates, name normalization and fuzzy entity resolution, with the matcher's precision and recall measured on a labeled sample."
+  summary: "A step-by-step audit of OSHA's Severe Injury Reports: duplicates, name normalization and fuzzy entity resolution."
   methods:
     - "Data-quality profiling"
     - "Entity resolution and duplicate detection"
-    - "Precision and recall from a stratified labeled sample"
   markers:
     - "Reproducible code"
   data_note: "Public data: OSHA Severe Injury Reports (federal-OSHA jurisdictions only) and company Form 10-K filings."

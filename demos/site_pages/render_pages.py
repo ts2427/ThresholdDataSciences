@@ -259,8 +259,6 @@ def demo_b():
     nv, a3, s3a = r["step2_naive"], r["step3a_final"], r["step3a_rule"]["sensitivity"]
     b3 = r["step3b_final"]["narrow_rule"]
     est, ft = r["step3d_estimate"], r["final_tables"]
-    mn, sens, ov = est["main"], est["sensitivity_judgment_calls_flipped"], est["overstatement"]
-    lim = est["limitation_80_85"]
     w = pd.DataFrame(ft["waterfall"])
     ba = pd.DataFrame(ft["before_after"])
     fs0 = ft["federalstate0_line"]
@@ -304,8 +302,7 @@ method: >-
   (case, punctuation, legal suffixes, "dba", store numbers); fuzzy entity
   resolution (rapidfuzz) blocked by state, with cross-state matching only
   for employers present in five or more states and a hand-approved list of
-  national aliases; matcher precision and recall estimated from a
-  stratified sample of 300 labeled candidate pairs.
+  national aliases.
 data_sources:
   - name: "U.S. Department of Labor, OSHA, Severe Injury Reports, January 2015 to November 2025"
     url: "https://www.osha.gov/severe-injury-reports"
@@ -386,22 +383,8 @@ parents).
 The raw top 15 is really six organizations: the Postal Service alone fills
 five places under five spellings.
 
-**How good is the matching?** The matcher is precise but conservative.
-Of 150 merges it made, {mn['precision_k_n'][0]} were right: precision {pct(mn['precision'])} (95% Wilson
-interval {pct(mn['precision_ci95_wilson'][0])} to {pct(mn['precision_ci95_wilson'][1])}). It finds an estimated {pct(mn['recall'])} of true
-matches (95% stratified-bootstrap interval {pct(mn['recall_ci95_stratified_bootstrap'][0])} to {pct(mn['recall_ci95_stratified_bootstrap'][1])}). In the band just
-above the threshold, nearly all misses are typos inside common words that
-the distinctive-part check rejects ("Manufacturin", "Distibution",
-"Serive"); but the larger estimated share is pairs scoring just under the
-threshold, a mix of typos and variants such as "+" vs "and" — and that
-share rests on few labeled matches, so it is uncertain. The missed matches
-mean the employer count above is overstated by at most about
-{ov['max_overstatement_pct']:.1f}% ({ov['max_overstatement_pct_ci95'][0]:.1f}–{ov['max_overstatement_pct_ci95'][1]:.1f}%). If every judgment-call label flipped, recall would be
-{pct(sens['recall'])}. In the lowest score band none of 50 sampled pairs matched; if
-the true rate there were at its upper 95% bound, recall would be
-{pct(lim['recall_if_at_wilson_upper'])}. The rule was not tuned on these labels.
-Accuracy figures are illustrative: they were estimated against match
-labels drafted by an AI model. In client work, labels are checked by hand.
+**How good is the matching?** Match accuracy has not yet been validated
+against hand-checked labels; in client work, labels are checked by hand.
 
 **A count ranking is not a safety ranking.** Report counts track how big an
 employer is, among other things. As an illustration only, here are the
