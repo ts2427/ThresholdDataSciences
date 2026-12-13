@@ -1,4 +1,4 @@
-# Worked examples for /work/. The Work page states once that these are demonstrations on public data, not client
+# Worked examples for /research/ (was /work/). The Research page states once that these are demonstrations on public data, not client
 # work; the home page's featured example carries a short form of that label.
 #
 # status: live         — finished and published; may be featured on the home page
@@ -14,7 +14,7 @@
 # services_example, services_title (optional shorter title, also used on the home card), services_line: the worked-example box on /services/ for the item's question (one per question)
 # section: research — independent research hosted elsewhere: listed under "Independent research" on /research/, needs no
 #           question, and never counts as a worked example for any service (no service card links to it)
-# Any non-draft page in content/analysis/ joins /work/ automatically.
+# Any non-draft page in content/analysis/ joins /research/ automatically.
 
 - title: "Who Leaves, Who to Save, and What It Costs"
   url: "https://timothydspivey.com/retention-playbook"

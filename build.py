@@ -440,7 +440,7 @@ SITE["show_price_range"] = (
     and not _is_placeholder(SITE.get("price_range_high")))
 
 DEMO_TAG = "Demonstration · Public data · Not client work"
-WORK_LABEL = "Demonstrations built on public data. None is client work."  # said once, at the top of /work/
+WORK_LABEL = "Demonstrations built on public data. None is client work."  # said once, on /research/
 FEATURED_LABEL = "Demonstration · Public data"  # the home page's featured example stands alone there
 WORK_MARKERS = ("Open dataset", "DOI", "Reproducible code", "Datasheet")  # shown only where true
 SITE["demo_tag"] = DEMO_TAG
@@ -981,14 +981,16 @@ def main():
                "Predictive & Retention Models from Threshold Data Sciences."))
     urls.append("/services/")
 
-    # Work
-    render("work.html", "work/index.html",
-           live=work_live, in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
-           page_url="/work/",
+    # Research (Phase 2: was /work/, which now redirects here)
+    study = next((piece for piece in analysis if piece.get("report")), None)  # the open study leads the page
+    render("work.html", "research/index.html",
+           live=[w for w in work_live if not study or w.get("url") != study["url"]],
+           in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
+           study=study, issues=issues[:3], page_url="/research/",
            schema_extra=collection_node(
-               "Work", "/work/",
-               "Worked examples on public data from Threshold Data Sciences."))
-    urls.append("/work/")
+               "Research", "/research/",
+               "Studies, analyses and writing on public data from Threshold Data Sciences."))
+    urls.append("/research/")
 
     # Threshold Effects archive + issues
     categories = sorted({i["category"] for i in issues if i.get("category")})
@@ -1053,7 +1055,7 @@ def main():
     # Retired URLs: meta-refresh + canonical stubs (GitHub Pages has no
     # server-side redirects). Not in the sitemap.
     for old, new, label in (("/advisory/", "/services/", "Services"),
-                            ("/research/", "/about/#writing", "Writing")):
+                            ("/work/", "/research/", "Research")):
         tpl = env.get_template("redirect.html")
         write(old.strip("/") + "/index.html",
               tpl.render(site=SITE, target=new, label=label))
