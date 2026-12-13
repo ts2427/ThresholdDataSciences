@@ -2,12 +2,14 @@
 draft: false
 title: "Accessibility"
 eyebrow: "Policy"
-summary: "This site targets WCAG 2.1 AA. How to report an accessibility problem."
+summary: "This site targets WCAG 2.2 AA. How to report an accessibility problem."
 ---
+
+*Last updated: 12 December 2026*
 
 ## The target
 
-This site targets [WCAG 2.1](https://www.w3.org/TR/WCAG21/) Level AA. It
+This site targets [WCAG 2.2](https://www.w3.org/TR/WCAG22/) Level AA. It
 works without JavaScript. It keeps text contrast at 4.5:1 or better, and
 every chart has a text alternative or an adjacent data table. Changes are
 checked with an automated accessibility audit (axe-core).

@@ -37,11 +37,11 @@ Client data is used only for the engagement, stored encrypted, never used in
 public work, and deleted or returned at the end unless agreed otherwise in
 writing.
 
-## AI use
+## Who does the work
 
-I use AI tools for drafting and code assistance. Every number, method choice
-and conclusion is mine and checked by me. Client data is never entered into
-AI tools without written permission.
+Every number, method choice and conclusion in a deliverable is mine, and I
+check it by hand. Client data is never put into third-party tools without your
+written permission.
 
 ## Questions
 

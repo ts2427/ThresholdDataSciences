@@ -51,13 +51,22 @@
         <li><a href="/threshold-effects/"{% if page_url.startswith('/threshold-effects') %} aria-current="page"{% endif %}>Writing</a></li>
         <li><a href="/about/"{% if page_url.startswith('/about') %} aria-current="page"{% endif %}>About</a></li>
       </ul>
-      {% block header_cta %}<a class="btn btn-nav" href="/contact/"{% if page_url.startswith('/contact') %} aria-current="page"{% endif %}>Book a 20-minute fit call</a>{% endblock %}
+      {% block header_cta %}{% if not page_url.startswith('/contact') %}<a class="btn btn-nav" href="/contact/">Request a 20-minute fit call</a>{% endif %}{% endblock %}
     </nav>
   </div>
 </header>
 
 <main id="main">
 {% block content %}{% endblock %}
+{#- A closing fit-call button wherever the header shows one; pages with their own button, the thanks and 404 pages
+    and the policy pages turn it off. #}
+{% block closing_cta %}{% if self.header_cta()|trim and page_url not in ('/privacy/', '/terms/', '/disclaimer/', '/accessibility/') %}
+<section class="closing-cta" aria-label="Fit call">
+  <div class="shell">
+    <p class="btn-row"><a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a></p>
+  </div>
+</section>
+{% endif %}{% endblock %}
 </main>
 
 <footer class="site-footer">
@@ -79,7 +88,7 @@
         <li><a href="/terms/">Terms</a></li>
         <li><a href="/disclaimer/">Disclaimer</a></li>
         <li><a href="/accessibility/">Accessibility</a></li>
-        <li><a href="{{ site.author.personal_site }}">Founder's academic site</a></li>
+        <li><a href="{{ site.author.personal_site }}">Timothy D. Spivey's academic site</a></li>
       </ul>
     </div>
     <p class="footer-fine">&copy; {{ site.year }} Threshold Data Sciences. All rights reserved.</p>

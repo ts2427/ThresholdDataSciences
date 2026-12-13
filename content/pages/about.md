@@ -5,7 +5,7 @@ summary: "Threshold Data Sciences is the independent practice of Timothy D. Spiv
 lede: "Threshold Data Sciences is the independent practice of Timothy D. Spivey. I take a small number of fixed-scope engagements at a time."
 ---
 
-## The founder
+## Timothy D. Spivey
 
 I'm Timothy D. Spivey. I have doctoral training in business analytics, and
 I've spent nearly twenty years in telecom and cable operations — building

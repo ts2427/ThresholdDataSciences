@@ -3,7 +3,10 @@
 Static site for [thresholddatasciences.com](https://thresholddatasciences.com):
 the independent analytics practice of Timothy D. Spivey — services, worked
 examples, the Threshold Effects series, and the practice's policies. Python generator, no CMS, no database, no JS framework.
-The site works fully with JavaScript disabled.
+The site works fully with JavaScript disabled. One exception, by design: the
+"When the Network Goes Dark" report pages add an interactive county map and
+lookup built on self-hosted d3 and topojson (`static/js/vendor/`); the rest of
+each page, including every chart and data table, renders without them.
 
 ## Build
 
@@ -13,6 +16,22 @@ python build.py
 ```
 
 Output goes to `dist/`. That's the entire toolchain.
+
+## Tests
+
+```
+pip install -r requirements.txt pytest==9.2.0
+python -m pytest -q tests          # site: build guards, figures, page guard, analytics tag
+cd demos && pip install -r requirements.txt && python -m pytest -q   # analysis code behind the worked examples
+```
+
+`.github/workflows/tests.yml` runs both suites on every push and pull request.
+The deploy workflow runs the site tests before it builds: a failing test
+publishes nothing. `tests/test_report_browser.py` needs Selenium and Chrome and
+skips itself without them. `tests/test_page_guard.py`'s check of the built page
+needs `dist/` and also skips in CI, because the tests run before the build;
+the build enforces the same guard on every page it writes (`build.py`, via
+`page_guard.check`).
 
 ## Adding a Threshold Effects issue
 
@@ -59,10 +78,15 @@ and issues cross-link to public posts anyone can verify:
   entry offers. Drives `/services/` and the home page question cards.
 - `content/work.yaml` — worked examples for `/work/`. `status: live` or
   `in_progress`; in-progress items render under "In progress" and are never
-  presented as finished; a `TODO` target date is hidden. Every item (and
-  every published analysis page, which joins `/work/` automatically) carries
-  the tag "DEMONSTRATION · PUBLIC DATA · NOT CLIENT WORK". The first live
-  item is featured on the home page. The build fails on an unknown status, a
+  presented as finished; a `TODO` target date is hidden. Every published
+  analysis page joins `/work/` automatically. The label is stated once, at
+  the top of `/work/`: "Demonstrations built on public data. None is client
+  work." (`WORK_LABEL` in `build.py`). A per-item tag appears on 4 pages:
+  "Demonstration · Public data · Not client work" (`DEMO_TAG`) on `/analysis/`
+  and the Medicaid and OSHA analysis pages, and its short form "Demonstration
+  · Public data" (`FEATURED_LABEL`) on the home page's featured example. The
+  home page features the live item marked `featured: true` (exactly one).
+  The build fails on an unknown status, a
   question that matches no service, a live item without a URL, or TODO text
   in a rendered field.
 - `site.yaml` — `show_prices` (false hides every price and shows "Priced in
@@ -194,8 +218,9 @@ number, canonical URL) — never hand-written.
 Split, deliberately:
 
 - **Root `LICENSE` (MIT)** covers the software only: `build.py`,
-  `templates/`, `static/css/`, `static/js/`, `tools/`, and the deploy
-  workflow.
+  `templates/`, `static/css/`, `static/js/`, `tools/`, and the GitHub
+  workflows and config in `.github/` (`deploy.yml`, `tests.yml`,
+  `dependabot.yml`).
 - **`content/LICENSE` (all rights reserved)** covers the written work in
   `content/` and the visual identity assets in `static/img/`. Quotation with
   attribution is welcome under normal fair use; anything more requires
@@ -222,9 +247,10 @@ produced by `build.py`:
 One-time setup in the GitHub repo: **Settings → Pages → Source: GitHub
 Actions**, then set the custom domain and enable **Enforce HTTPS** once the
 certificate issues. DNS (wherever the domain is managed): apex A records to
-GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and, if wanted,
-`www` CNAME to `ts2427.github.io` — replacing the current Squarespace
-forward.
+GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and a `www`
+CNAME to `ts2427.github.io`. Both are in place, and the Squarespace forward is
+gone: as of 2026-12-04, `http://` and `www.` each 301 to
+`https://thresholddatasciences.com/`.
 
 **Contact is a form** posting via FormSubmit (formsubmit.co) to the address
 in `site.yaml` `contact_form_action` — timothy@thresholddatasciences.com as
@@ -236,7 +262,7 @@ FormSubmit; keep it in sync with any change here.
 
 Analytics: Google Analytics 4 (added 2026-11-23). The Measurement ID is
 `ga4_measurement_id` in `site.yaml`; `templates/_analytics.html` adds the tag
-to every page through `base.html` and `redirect.html` (empty the ID to remove
+to every page through `base.html`, `redirect.html` and `report_share.html` (empty the ID to remove
 it). **Production builds only:** the tag is included only when `SITE_ENV=production`,
 which the deploy workflow sets on its build step. A plain `python build.py`
 (local builds, previews, the audit and the tests) leaves it out, and the build
@@ -258,11 +284,16 @@ against every page in `dist/sitemap.xml` (redirect stubs are not in the sitemap)
 machine has Python and Chrome but not Node; the ruleset is the same engine
 pa11y uses.)
 
-**Result, 2026-08-25 (after revision pass 2): PASS — 0 violations across
-all 10 pages audited** (home, archive, issue No. 011, analysis, research,
-advisory, about, contact, privacy, 404).
+**Result, 2026-12-04: PASS — 0 violations across all 34 pages in the
+sitemap at 1280 px** (home, services, work, the archive and its six category
+pages, issues No. 001–011, the analysis index, the three analysis pieces and
+the hurricane report's Explore and Methods pages, about, accessibility,
+contact, disclaimer, how-i-work, privacy, terms). The Methods page takes axe
+about 40 s, over Selenium's 30 s default script timeout, so this run raised
+that timeout; the script as committed stops there with a `TimeoutException`.
 
-Manual checks in the same pass: skip-to-content link, visible focus states,
+Manual checks in the 2026-08-25 pass (after revision pass 2, when 10 pages
+were audited, also with 0 violations): skip-to-content link, visible focus states,
 logical tab order, `prefers-reduced-motion` honored (no motion exists), no
 horizontal scroll at 360px, all color token pairs ≥ 4.5:1 for text.
 
@@ -298,14 +329,17 @@ The `timothydspivey.com` → `thresholddatasciences.com` redirects — the old
 personal site is hosted, not in this repo. The personal site is also GitHub
 Pages, so its old pages get canonical/meta-refresh stubs (`<link
 rel="canonical">` to the new URL plus `<meta http-equiv="refresh">`) in the
-personal site's repo once this site is live.
+personal site's repo. The blog-post stubs are done: all 11 old posts are
+canonical to `/threshold-effects/no-001/` … `/no-011/`, each target
+returning 200 (verified 2026-12-04 from the personal-site side).
 
-**The issue numbers in this table are UNVERIFIED** — they came from an
-earlier reconstruction that revision pass 2 found to be wrong in at least
-two places (the say-something/build-something piece is No. 010, and No. 009
-was a different piece). Confirm every number against the published record
-when backfilling the issues, and correct this table at the same time. Only
-the No. 011 row is verified.
+**The issue numbers in this table are verified** against the blog record at
+timothydspivey.com/blog, whose post footers carry the series numbering (the
+2026-08-25 archive restore; see below). They match the published issues'
+`number` fields: No. 009 is "Say Something vs. Build Something" and No. 010
+is "A Fair Fight with SOX 404". No. 011's personal-site title, "Gulf Coast:
+Who the Money Moves Through", is the same piece as "Five Years to Fiber"
+here (same summary).
 
 | Old URL (timothydspivey.com) | New URL (this site) |
 |---|---|
@@ -332,27 +366,29 @@ Done (2026-08-25 go-live pass):
 - [x] GitHub Pages deployment workflow, `dist/CNAME`, `dist/.nojekyll`,
       pinned `requirements.txt`.
 - [x] Netlify/Cloudflare remnants removed (`_redirects`, form backend); the
-      contact page is a plain `mailto:` link and the privacy policy matches.
+      contact page was then a plain `mailto:` link. It is now the FormSubmit
+      form (see Deploy above), and the privacy policy describes the form.
 - [x] Contact address single-sourced in `site.yaml` with a loud build
       warning while unset.
 - [x] Verification pass: clean build, axe audit, checks below.
 
 Remaining:
 
-- [ ] **DNS cutover — the only launch blocker.** GitHub Pages already
-      serves the site and has the custom domain attached (the interim URL
-      301s to thresholddatasciences.com). In Squarespace: remove the domain
-      forward to www.timothydspivey.com, add the four apex A records (see
-      Deploy above), then Enforce HTTPS in GitHub Pages settings.
-- [ ] **Swap the contact form target** to the new Threshold email (created;
-      address to be wired later) — one line in `site.yaml`
-      (`contact_form_action`) + FormSubmit activation click in that inbox.
+- [x] **DNS cutover.** Done: the site is live at
+      https://thresholddatasciences.com on the four apex A records, with
+      HTTPS enforced (checked 2026-12-04; see Deploy above).
+- [x] **Swap the contact form target** to the Threshold email. Done:
+      `contact_form_action` in `site.yaml` posts to
+      timothy@thresholddatasciences.com. The FormSubmit activation click in
+      that inbox is not recorded here; send a test submission to confirm
+      delivery.
 - [ ] Inline source links in issue bodies (all 11 carry the published text;
       citations are not yet hyperlinked inline).
-- [ ] After DNS cutover: validate the live feed with the W3C Feed
+- [ ] Now that DNS is cut over: validate the live feed with the W3C Feed
       Validator; reconcile the personal site (consulting section shrinks to
-      a pointer here, `/threshold/` redirects here, old blog posts get
-      canonical stubs per the mapping above).
+      a pointer here, `/threshold/` redirects here). The old blog posts'
+      canonical stubs are done (see Redirects above).
+- [ ] When the retention playbook adds KKBox chapters (research/education-only licence), remove home_card from its work.yaml entry so it no longer sits behind the paid Retention Model Sprint card, and update its data_note.
 
 Resolved 2026-08-25 (archive restore): all 11 issues are published,
 restored verbatim from the blog record at timothydspivey.com/blog — whose
@@ -370,8 +406,8 @@ Reconciliation with the personal site (from the build brief §11 — Tim's to
 action, listed here so they aren't lost):
 
 - [ ] **Service-line conflict.** The personal site's consulting section and
-      `/threshold/` page describe three service lines; this site launches
-      with two. Shrink the personal site's consulting section to a pointer
+      `/threshold/` page describe three service lines; this site has three
+      (`content/services.yaml`). Shrink the personal site's consulting section to a pointer
       at this domain, and redirect `/threshold/` here.
 - [ ] **Email routing.** The personal site's contact form (including its
       "Consulting Engagement" topic) posts to a Pensacola State address via
@@ -387,7 +423,7 @@ action, listed here so they aren't lost):
 - [ ] **Personal-site hotlinked assets:** Wikimedia `Special:FilePath` and
       Unsplash URLs are fragile, and institution logos imply endorsement.
 
-Domain cutover note: `thresholddatasciences.com` currently 301-redirects (via
-Squarespace forwarding) to `www.timothydspivey.com`. Launching this site
-means removing that forward and pointing the domain's DNS at GitHub Pages
-(see Deploy above).
+Domain cutover note: `thresholddatasciences.com` used to 301-redirect (via
+Squarespace forwarding) to `www.timothydspivey.com`. That forward is gone and
+the domain's DNS points at GitHub Pages (checked 2026-12-04; see Deploy
+above).

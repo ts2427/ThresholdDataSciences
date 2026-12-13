@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Work | {{ site.name }}{% endblock %}
-{% block meta_desc %}Worked examples from Threshold Data Sciences, built on public or fictional data. Demonstrations, not client work.{% endblock %}
+{% block meta_desc %}Worked examples from Threshold Data Sciences, built on public data. Demonstrations, not client work.{% endblock %}
 
 {% block content %}
 <section class="page-head">
@@ -27,6 +27,20 @@
     {% endif %}
   </div>
 </section>
+
+{% if research %}
+{% include "_step.html" %}
+<section class="work" aria-labelledby="research-head">
+  <div class="shell">
+    <h2 id="research-head">Research</h2>
+    <p class="section-note">Independent research, published elsewhere. Listed for reference: not a worked example
+      for any service.</p>
+    <ul class="work-list">
+      {% for w in research %}{% include "_work_item.html" %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 {% if in_progress %}
 {% include "_step.html" %}

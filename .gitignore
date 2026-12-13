@@ -7,3 +7,7 @@ tds-demos/
 
 # Hurricane resilience source repo (its own git repo; kept out of the site repo)
 /hurricane-resilience/
+
+# Local, untracked: private notes and review screenshots
+private_notes/
+review_screens_phase1/

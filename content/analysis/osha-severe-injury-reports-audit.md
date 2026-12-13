@@ -10,8 +10,7 @@ method: >-
   (case, punctuation, legal suffixes, "dba", store numbers); fuzzy entity
   resolution (rapidfuzz) blocked by state, with cross-state matching only
   for employers present in five or more states and a hand-approved list of
-  national aliases; matcher precision and recall estimated from a
-  stratified sample of 300 labeled candidate pairs.
+  national aliases.
 data_sources:
   - name: "U.S. Department of Labor, OSHA, Severe Injury Reports, January 2015 to November 2025"
     url: "https://www.osha.gov/severe-injury-reports"
@@ -100,28 +99,14 @@ parents).
 | 12 | Publix Super Markets, Inc. | 82 | Menard, Inc. | 115 | 0.11 | 14 | 8 |
 | 13 | Tyson Foods, Inc. | 70 | Home Depot | 112 | 0.11 | 32 | 20 |
 | 14 | Lowe's Home Centers, LLC | 69 | International Paper Company | 112 | 0.11 | 8 | 16 |
-| 15 | DHL Supply Chain | 65 | AT&T | 110 | 0.10 | 16 | 15 |
+| 15 | DHL Supply Chain | 65 | National telecommunications carrier | 110 | 0.10 | 16 | 15 |
 | — | `FederalState = 0` reports | 2,492 | `FederalState = 0` reports | 2,491 | — | — | — |
 
 The raw top 15 is really six organizations: the Postal Service alone fills
 five places under five spellings.
 
-**How good is the matching?** The matcher is precise but conservative.
-Of 150 merges it made, 145 were right: precision 96.7% (95% Wilson
-interval 92.4% to 98.6%). It finds an estimated 47.7% of true
-matches (95% stratified-bootstrap interval 38.1% to 61.5%). In the band just
-above the threshold, nearly all misses are typos inside common words that
-the distinctive-part check rejects ("Manufacturin", "Distibution",
-"Serive"); but the larger estimated share is pairs scoring just under the
-threshold, a mix of typos and variants such as "+" vs "and" — and that
-share rests on few labeled matches, so it is uncertain. The missed matches
-mean the employer count above is overstated by at most about
-2.0% (1.2–3.0%). If every judgment-call label flipped, recall would be
-50.2%. In the lowest score band none of 50 sampled pairs matched; if
-the true rate there were at its upper 95% bound, recall would be
-28.2%. The rule was not tuned on these labels.
-Accuracy figures are illustrative: they were estimated against match
-labels drafted by an AI model. In client work, labels are checked by hand.
+**How good is the matching?** Match accuracy has not yet been validated
+against hand-checked labels; in client work, labels are checked by hand.
 
 **A count ranking is not a safety ranking.** Report counts track how big an
 employer is, among other things. As an illustration only, here are the

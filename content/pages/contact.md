@@ -1,8 +1,8 @@
 ---
 title: "Contact"
-eyebrow: "Book a 20-minute fit call"
+eyebrow: "Request a 20-minute fit call"
 template: "contact.html"
-summary: "Book a free 20-minute fit call with Threshold Data Sciences, or ask about a Second-Opinion Method Review or Paid Scoping."
+summary: "Request a free 20-minute fit call with Threshold Data Sciences, or ask about a Second-Opinion Method Review or Paid Scoping."
 lede: "Tell me the decision you're facing and the data behind it. The first step is a free 20-minute fit call."
 ---
 
