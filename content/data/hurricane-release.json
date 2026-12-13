@@ -1,7 +1,7 @@
 {
  "data_release": "5.0.0",
  "data_repository": "https://github.com/ts2427/when-the-network-goes-dark-data",
- "results_json_sha256": "8a1896367b49650ed5363913a8495df5253ca737530cf258ba4247f5e73d19ce",
+ "results_json_sha256": "0613c26b9561d67f143021e33d17c5329c229b0f2913530d3935ee53dc460f70",
  "download": {
   "path": "static/data/hurricane-dirs-county-day.csv",
   "release_path": "data/analysis/dirs_county_day.csv",
@@ -9,6 +9,7 @@
   "sha256": "452b40792bf29c761f7b5e418d614a2a18ff474388f24c7e073652d8bd12d65e"
  },
  "chart_data_sha256": {
+  "content/data/hurricane-cable-power.csv": "d7928b5f07878fe21511772ae951aa1960cc6f99070461fd8d7f9ee537aa41d7",
   "content/data/hurricane-calibration.csv": "d0a197b4d4bd69969dd28b723e0bce128e6082d44339b34679848a52e0d63d7f",
   "content/data/hurricane-causes.csv": "52cd4b826240513e34224c6b3bffba83c077bd1feb9fd39fb93cee6252318f42",
   "content/data/hurricane-coverage-heatmap.csv": "2630c65c0eed15cbc4b258ee05ca1f62b7eea06e36638482a517283b9c96e054",

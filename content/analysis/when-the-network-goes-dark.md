@@ -6,7 +6,7 @@ updated: "2026-12-02"
 summary: "FCC reports on cell sites out in 22 Gulf hurricanes, 2017–2026: half back within 2 days of the peak. Sites out are not people without service."
 cite_inline: true
 toc: true
-dataset: {"name": "When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)", "description": "County-by-report panel of FCC Disaster Information Reporting System (DIRS) cell-site outages for 22 Atlantic storms in ten Gulf and Southeast states, 2017-2026, each report checked against its printed totals, with the public inputs and the code that rebuild the panel and every number on the page. Cell sites as reported to the FCC; not a count of people without service.", "keywords": ["FCC DIRS", "cell site outages", "hurricanes", "telecommunications resilience", "power outages", "EAGLE-I", "disaster recovery", "public records"], "subjects": [{"name": "Hurricanes", "url": "http://id.loc.gov/authorities/subjects/sh85063195"}, {"name": "Cell phone systems", "url": "http://id.loc.gov/authorities/subjects/sh98004793"}, {"name": "Electric power failures", "url": "http://id.loc.gov/authorities/subjects/sh85041887"}, {"name": "Emergency communication systems", "url": "http://id.loc.gov/authorities/subjects/sh85042738"}, {"name": "Telecommunication systems", "url": "http://id.loc.gov/authorities/subjects/sh85133301"}, {"name": "Emergency management", "url": "http://id.loc.gov/authorities/subjects/sh91000441"}], "version": "5.0.0", "concept_doi": "10.5281/zenodo.24477809", "version_doi": null, "repository": "https://github.com/ts2427/when-the-network-goes-dark-data", "license": "https://creativecommons.org/licenses/by/4.0/", "temporal_coverage": "2017-08-26/2026-10-12", "spatial_coverage": ["Alabama", "Florida", "Georgia", "Louisiana", "Mississippi", "North Carolina", "South Carolina", "Tennessee", "Texas", "Virginia"], "variables": [{"name": "storm_key", "description": "Storm key: NHC ID and DIRS activation date, joined by an underscore.", "unit": ""}, {"name": "nhc_id", "description": "National Hurricane Center storm ID (basin, number, year).", "unit": ""}, {"name": "storm", "description": "Storm name.", "unit": ""}, {"name": "dirs_activation_date", "description": "Date the FCC activated DIRS for the storm.", "unit": ""}, {"name": "rule_period", "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present).", "unit": ""}, {"name": "doc_id", "description": "FCC EDOCS document number of the report.", "unit": ""}, {"name": "report_date", "description": "Date of the report.", "unit": ""}, {"name": "as_of_utc", "description": "The report's stated as-of time, in UTC.", "unit": "UTC"}, {"name": "as_of_imputed", "description": "True when as_of_utc was set to 12:00 Eastern because the report prints no time.", "unit": ""}, {"name": "report_status", "description": "Validation status of the report (step 4): ok, flagged (a check raised a note) or known_fcc_inconsistency (a stated total the FCC's own rows do not sum to, listed in code/manifest/known_fcc_inconsistencies.csv).", "unit": ""}, {"name": "state", "description": "State, as printed.", "unit": ""}, {"name": "county", "description": "County as printed by the FCC; case and suffix vary by report format.", "unit": ""}, {"name": "county_name_census", "description": "The county's 2020 Census name for its FIPS code (NAMELSAD form, e.g. \"Baldwin County\", \"Orleans Parish\"), from data/input/census/national_county2020.txt.", "unit": ""}, {"name": "fips", "description": "Five-digit county FIPS code (with leading zero).", "unit": ""}, {"name": "sites_served", "description": "Cell sites served in the county, as reported.", "unit": "sites"}, {"name": "sites_out", "description": "Cell sites out of service in the county, as reported.", "unit": "sites"}, {"name": "pct_out", "description": "Percent of sites out, as printed (computed from the two counts where not printed).", "unit": "percent"}, {"name": "pct_printed", "description": "True when the report printed the percent column.", "unit": ""}, {"name": "out_damage", "description": "Sites out due to damage, as reported.", "unit": "sites"}, {"name": "out_transport", "description": "Sites out due to transport (backhaul), as reported.", "unit": "sites"}, {"name": "out_power", "description": "Sites out due to power, as reported.", "unit": "sites"}, {"name": "on_backup_power", "description": "Sites operating on backup power, as reported.", "unit": "sites"}, {"name": "out_unattributed", "description": "Sites out with no cause given: sites_out minus the three causes, never below 0.", "unit": "sites"}, {"name": "out_overattributed", "description": "Causes in excess of sites out (sites counted under more than one cause).", "unit": "sites"}, {"name": "area_status", "description": "Whether the county is in the FCC's notice area on the report date: inside, inside_spelling_variant, outside_notice_area or table_not_in_list.", "unit": ""}, {"name": "fema_declared", "description": "True if OpenFEMA lists a declaration for the storm covering the county.", "unit": ""}, {"name": "time_flag", "description": "Blank, or pre_onset_likely_marco for Laura's Aug 25, 2020 report (the FCC's combined Marco and Laura report), which is kept but left out of every time-based result.", "unit": ""}], "panel_csv": {"path": "/static/data/hurricane-dirs-county-day.csv", "bytes": 2158753, "format": "text/csv", "name": "County-report panel, DIRS fields only (CSV)"}, "citations": {"general": "Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809", "version": "Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 5.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809"}}
+dataset: {"name": "When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)", "description": "County-by-report panel of FCC Disaster Information Reporting System (DIRS) cell-site outages for 22 Atlantic storms in ten Gulf and Southeast states, 2017-2026, each report checked against its printed totals, with the public inputs and the code that rebuild the panel and every number on the page. Cell sites as reported to the FCC; not a count of people without service.", "keywords": ["FCC DIRS", "cell site outages", "hurricanes", "telecommunications resilience", "power outages", "EAGLE-I", "disaster recovery", "public records"], "subjects": [{"name": "Hurricanes", "url": "http://id.loc.gov/authorities/subjects/sh85063195"}, {"name": "Cell phone systems", "url": "http://id.loc.gov/authorities/subjects/sh98004793"}, {"name": "Electric power failures", "url": "http://id.loc.gov/authorities/subjects/sh85041887"}, {"name": "Emergency communication systems", "url": "http://id.loc.gov/authorities/subjects/sh85042738"}, {"name": "Telecommunication systems", "url": "http://id.loc.gov/authorities/subjects/sh85133301"}, {"name": "Emergency management", "url": "http://id.loc.gov/authorities/subjects/sh91000441"}], "version": "5.0.0", "concept_doi": "10.5281/zenodo.24477809", "version_doi": null, "repository": "https://github.com/ts2427/when-the-network-goes-dark-data", "license": "https://creativecommons.org/licenses/by/4.0/", "temporal_coverage": "2017-08-26/2026-10-12", "spatial_coverage": ["Alabama", "Florida", "Georgia", "Louisiana", "Mississippi", "North Carolina", "South Carolina", "Tennessee", "Texas", "Virginia"], "variables": [{"name": "storm_key", "description": "Storm key: NHC ID and DIRS activation date, joined by an underscore.", "unit": ""}, {"name": "nhc_id", "description": "National Hurricane Center storm ID (basin, number, year).", "unit": ""}, {"name": "storm", "description": "Storm name.", "unit": ""}, {"name": "dirs_activation_date", "description": "Date the FCC activated DIRS for the storm.", "unit": ""}, {"name": "rule_period", "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present).", "unit": ""}, {"name": "doc_id", "description": "FCC EDOCS document number of the report.", "unit": ""}, {"name": "report_date", "description": "Date of the report.", "unit": ""}, {"name": "as_of_utc", "description": "The report's stated as-of time, in UTC.", "unit": "UTC"}, {"name": "as_of_imputed", "description": "True when as_of_utc was set to 12:00 Eastern because the report prints no time.", "unit": ""}, {"name": "report_status", "description": "Validation status of the report (step 4): ok, flagged (a check raised a note) or known_fcc_inconsistency (a stated total the FCC's own rows do not sum to, listed in code/manifest/known_fcc_inconsistencies.csv).", "unit": ""}, {"name": "state", "description": "State, as printed.", "unit": ""}, {"name": "county", "description": "County as printed by the FCC; case and suffix vary by report format.", "unit": ""}, {"name": "county_name_census", "description": "The county's 2020 Census name for its FIPS code (NAMELSAD form, e.g. \"Baldwin County\", \"Orleans Parish\"), from data/input/census/national_county2020.txt.", "unit": ""}, {"name": "fips", "description": "Five-digit county FIPS code (with leading zero).", "unit": ""}, {"name": "sites_served", "description": "Cell sites served in the county, as reported.", "unit": "sites"}, {"name": "sites_out", "description": "Cell sites out of service in the county, as reported.", "unit": "sites"}, {"name": "pct_out", "description": "Percent of sites out, as printed (computed from the two counts where not printed).", "unit": "percent"}, {"name": "pct_printed", "description": "True when the report printed the percent column.", "unit": ""}, {"name": "out_damage", "description": "Sites out due to damage, as reported.", "unit": "sites"}, {"name": "out_transport", "description": "Sites out due to transport (backhaul), as reported.", "unit": "sites"}, {"name": "out_power", "description": "Sites out due to power, as reported.", "unit": "sites"}, {"name": "on_backup_power", "description": "Sites operating on backup power, as reported.", "unit": "sites"}, {"name": "out_unattributed", "description": "Sites out with no cause given: sites_out minus the three causes, never below 0.", "unit": "sites"}, {"name": "out_overattributed", "description": "Causes in excess of sites out (sites counted under more than one cause).", "unit": "sites"}, {"name": "area_status", "description": "Whether the county is in the FCC's notice area on the report date: inside, inside_spelling_variant, outside_notice_area or table_not_in_list.", "unit": ""}, {"name": "fema_declared", "description": "True if OpenFEMA lists a declaration for the storm covering the county.", "unit": ""}, {"name": "time_flag", "description": "Blank, or pre_onset_likely_marco for Laura's Aug 25, 2020 report (the FCC's combined Marco and Laura report), which is kept but left out of every time-based result.", "unit": ""}], "panel_csv": {"path": "/static/data/hurricane-dirs-county-day.csv", "bytes": 2158753, "format": "text/csv", "name": "County-report panel, DIRS fields only (CSV)"}, "citations": {"general": "Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809", "version": "Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 5.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809"}}
 figures:
   - id: "fig-isaias"
     type: "bar"
@@ -190,6 +190,25 @@ figures:
     x_label: "Mean predicted peak % out"
     y_label: "Observed peak % out"
     description: "Ten dots near the diagonal at both ends, with the middle deciles scattered on either side."
+  - id: "fig-cable-power"
+    type: "multiples"
+    data: "hurricane-cable-power.csv"
+    x: "day"
+    y: "pct_of_peak"
+    title: "Exploratory: cable and wireline outages and power outages, each against its own peak"
+    caption: "Exploratory. Cable and wireline subscribers out of service (as the FCC's reports print them, for the whole reporting area or one state) and EAGLE-I customers (meters) without power over the same reports' counties, each as a percent of its own peak, by days since the series' first report. Neither is a share of subscribers or customers: the reports print no denominator for cable and wireline. One panel per storm and geography, never adding areas together and never joining reports whose definition of the figure differs (Ian's two panels). Storms through 2025 only (EAGLE-I has no 2026 release). Cable and wireline filing was voluntary before February 20, 2025."
+    source: "FCC DIRS Communications Status Reports (Cable Systems and Wireline section); ORNL/DOE EAGLE-I. Analysis pre-registered 2026-12-13 (results.json v5_0_cable_power_lag)."
+    source_url: ""
+    data_public: true
+    verified: true
+    panel: "series_id"
+    series: "series"
+    series_order: ["cable", "power"]
+    series_labels: {"cable": "cable and wireline subscribers out, % of its peak", "power": "customers without power, % of its peak"}
+    y_max: 100
+    x_label: "Days since the series' first report"
+    table_columns: ["series_id", "day", "series", "pct_of_peak", "report_date"]
+    description: "Small panels, one per storm and geography, each with a line for cable and wireline subscribers out and one for customers without power, both falling from their own peaks."
   - id: "fig-svi"
     type: "interval"
     data: "hurricane-svi-wait.csv"
@@ -280,7 +299,7 @@ Note on counts. The page counts 178 reports in scope. 174 of them have county ro
 - **P0:** neither rule (DIRS activated before May 1, 2024)
 - **P1:** MDRI in force, DIRS voluntary (May 1, 2024 to February 19, 2025)
 - **P2:** MDRI and mandatory DIRS (February 20, 2025 to June 29, 2026)
-- **P3:** MDRI and mandatory DIRS as modified by FCC 26-34 (from June 30, 2026)
+- **P3:** MDRI and mandatory DIRS, with FCC 26-34's exemption for providers without their own facilities and the end of the final report in force from June 30, 2026; its revised reporting list is delayed indefinitely
 
 ## Part I: What happens when the network goes dark
 
@@ -332,7 +351,7 @@ Note on counts. The page counts 178 reports in scope. 174 of them have county ro
 | Delta | P0 | 2020-10-10 | 1.1 | 674 (478 to 928) | 5.6 | 12,051 | 304,992 |
 | Zeta | P0 | 2020-10-29 | 1.0 | 1,555 (936 to 2,340) | 10.3 | 15,073 | 362,327 |
 | Ida | P0 | 2021-08-30 | 1.4 | 1,824 (1,115 to 2,622) | 28.1 | 6,492 | 354,699† |
-| Nicholas | P0 | 2021-09-15 | 1.8 | 128 (25 to 311) | 2.4 | 5,329 | 114,837† |
+| Nicholas‡ | P0 | 2021-09-15 | 1.8 | 128 (25 to 311) | 2.4 | 5,329 | 12,461 |
 | Ian | P0 | 2022-09-29 | 1.6 | 1,552 (913 to 2,316) | 10.9 | 14,188 | 525,966 |
 | Nicole | P0 | 2022-11-11 | 2.7 | 103 (52 to 183) | 0.9 | 11,450 | 55,372 |
 | Idalia | P0 | 2023-08-31 | 1.7 | 157 (98 to 227) | 1.9 | 8,268 | 57,715 |
@@ -342,6 +361,8 @@ Note on counts. The page counts 178 reports in scope. 174 of them have county ro
 | Helene | P1 | 2024-09-28 | 2.6 | 4,562 (3,593 to 5,651) | 12.1 | 37,717 | 1,199,087 |
 | Milton | P1 | 2024-10-10 | 0.9 | 1,953 (1,072 to 3,089) | 12.3 | 15,877 | 1,273,354 |
 | Isaias | P3 | 2026-10-10 | 1.0 | 627 (303 to 1,025) | 15.5 | 4,033 | 45,760 |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 
 Days count from day 0: the first time the storm's 34-knot (tropical-storm-force) winds reach any study-state county in its reports, from the NHC best-track wind radii. Every storm has 34-knot radii at that time, so none uses the fallback (its first landfall in the study states).
 
@@ -371,7 +392,7 @@ Days count from day 0: the first time the storm's 34-knot (tropical-storm-force)
 | Delta | 674 | 2 | not reached by day 4 | 3 | 1,396 |
 | Zeta | 1,555 | 2 | not reached by day 3 | 2 | 2,774 |
 | Ida | 1,824 | 2 | 8 | 8 | 6,704 |
-| Nicholas | 128 | not reached by day 1 | not reached by day 1 | not reached by day 1 | 115 |
+| Nicholas‡ | 128 | not reached by day 1 | not reached by day 1 | not reached by day 1 | 115 |
 | Ian | 1,552 | 2 | 10 | 6 | 4,744 |
 | Nicole (note) | 103 | – | – | – | – |
 | Idalia | 157 | 3 | not reached by day 4 | 3 | 361 |
@@ -381,6 +402,8 @@ Days count from day 0: the first time the storm's 34-knot (tropical-storm-force)
 | Helene | 4,562 | 3 | 18 | 9 | 21,799 |
 | Milton | 1,953 | 3 | not reached by day 4 | not reached by day 4 | 4,771 |
 | Isaias | 627 | 2 | not reached by day 2 | not reached by day 2 | 725 |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 
 Note. Nate: no report after its peak, so no recovery could be observed.
 
@@ -415,7 +438,7 @@ Note. Nicole: no report after its peak, so no recovery could be observed.
 | Delta | 46.1 | 13.8 | 37.7 | 3.0 | 0.6 |
 | Zeta | 45.9 | 18.5 | 33.9 | 2.0 | 0.3 |
 | Ida | 54.6 | 32.4 | 14.8 | 0.3 | 2.1 |
-| Nicholas | 37.1 | 35.8 | 27.5 | 0.0 | 0.4 |
+| Nicholas‡ | 37.1 | 35.8 | 27.5 | 0.0 | 0.4 |
 | Ian | 57.2 | 36.9 | 5.9 | 0.0 | 0.0 |
 | Nicole | 57.6 | 27.1 | 10.8 | 4.4 | 0.0 |
 | Idalia | 65.0 | 22.5 | 7.8 | 4.6 | 0.0 |
@@ -425,6 +448,8 @@ Note. Nicole: no report after its peak, so no recovery could be observed.
 | Helene | 58.4 | 33.1 | 1.0 | 7.7 | 0.1 |
 | Milton | 68.3 | 23.9 | 1.2 | 6.6 | 0.0 |
 | Isaias | 55.2 | 37.2 | 1.8 | 5.8 | 0.0 |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 
 **What it means.** Every share is a share of all sites out, not only of those with a cause. Causes exceeding sites out are read as consistent with sites out for more than one cause, and are not treated as an FCC error. Reports for Idalia (2023) and Beryl (2024) say so: "The number of total cell sites out may differ from the sum of numbers of cell sites out by cause. This is due to sites being out due to multiple causes or because providers are still assessing the causes of some sites being out of service." For other reports that reading is an inference. Harvey, Irma, Nate, Florence and Michael print no cause columns; they are left out, not counted as zero. As a check, converted to the attributed-only base of Olukola et al. (2026), who use 23 days of cause data from 24 reports where this page uses 24, this page's Helene shares are damage 1.1%, power 63.1% and transport 35.8%, against their 1.1%, 63.2% and 35.7%.
 
@@ -460,7 +485,7 @@ These correlations describe how the share of electricity customers without power
 | Delta | 0.58 (0.45 to 0.69) | 181 | ok 148, low coverage 33 |
 | Zeta | 0.69 (0.62 to 0.75) | 297 | ok 259, low coverage 38 |
 | Ida | 0.68 (0.52 to 0.77) | 602 | low coverage 579, ok 23 |
-| Nicholas | 0.46 (−0.16 to 0.86) | 24 | ok 20, low coverage 4 |
+| Nicholas‡ | 0.46 (−0.16 to 0.86) | 24 | ok 20, low coverage 4 |
 | Ian | 0.66 (0.52 to 0.76) | 423 | ok 423 |
 | Nicole | 0.33 (0.06 to 0.54) | 60 | ok 60 |
 | Idalia | 0.39 (0.20 to 0.55) | 128 | coverage unknown 128 |
@@ -469,6 +494,8 @@ These correlations describe how the share of electricity customers without power
 | Francine | 0.65 (0.46 to 0.77) | 87 | coverage unknown 87 |
 | Helene | 0.66 (0.58 to 0.73) | 1,428 | coverage unknown 1,428 |
 | Milton | 0.87 (0.81 to 0.91) | 219 | coverage unknown 219 |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 
 Note. Laura's correlation includes its report of 2020-08-25, the combined Marco–Laura report: same-time co-movement of power and cell outages doesn't depend on which storm caused the outage.
 
@@ -673,7 +700,7 @@ Groups were fixed from the counts alone, before any recovery data was joined: wh
 | Delta | P0 | 2020-10-08 | 5 | 110 | 2020-10-10 to 2020-10-14 | 0 |
 | Zeta | P0 | 2020-10-28 | 4 | 210 | 2020-10-29 to 2020-11-01 | 0 |
 | Ida | P0 | 2021-08-29 | 22 | 100 | 2021-08-30 to 2021-09-20 | 0 |
-| Nicholas | P0 | 2021-09-14 | 2 | 15 | 2021-09-15 to 2021-09-16 | 0 |
+| Nicholas‡ | P0 | 2021-09-14 | 2 | 15 | 2021-09-15 to 2021-09-16 | 0 |
 | Ian | P0 | 2022-09-27 | 13 | 101 | 2022-09-28 to 2022-10-10 | 0 |
 | Nicole | P0 | 2022-11-09 | 2 | 34 | 2022-11-10 to 2022-11-11 | 0 |
 | Idalia | P0 | 2023-08-29 | 6 | 64 | 2023-08-30 to 2023-09-04 | 0 |
@@ -683,6 +710,8 @@ Groups were fixed from the counts alone, before any recovery data was joined: wh
 | Helene | P1 | 2024-09-25 | 24 | 322 | 2024-09-26 to 2024-10-19 | 0 |
 | Milton | P1 | 2024-10-07 | 5 | 52 | 2024-10-10 to 2024-10-14 | 0 |
 | Isaias | P3 | 2026-10-08 | 3 | 44 | 2026-10-10 to 2026-10-12 | 0 |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 
 Ida, Nicholas share 2 reports, so the "Reports used" column counts those reports for both storms.
 
@@ -708,7 +737,7 @@ Still out in the FCC's last report: a median of 8.9% of the storm's peak sites o
 | Delta | 2020-10-14 | 28 | 674 | 4.2% | 6 of 9 | 238 (35.3%) |
 | Zeta | 2020-11-01 | 68 | 1,555 | 4.4% | 15 of 20 | 874 (56.2%) |
 | Ida | 2021-09-20 | 16 | 1,824 | 0.9% | 6 of 12 | 64 (3.5%) |
-| Nicholas | 2021-09-16 | 101 | 128 | 78.9% | 12 of 15 | 101 (78.9%) |
+| Nicholas‡ | 2021-09-16 | 101 | 128 | 78.9% | 12 of 15 | 101 (78.9%) |
 | Ian | 2022-10-10 | 21 | 1,552 | 1.4% | 3 of 3 | 158 (10.2%) |
 | Nicole | 2022-11-11 | 103 | 103 | 100.0% | 20 of 34 | 103 (100.0%) |
 | Idalia | 2023-09-04 | 8 | 157 | 5.1% | 4 of 13 | 69 (43.9%) |
@@ -718,6 +747,8 @@ Still out in the FCC's last report: a median of 8.9% of the storm's peak sites o
 | Helene | 2024-10-19 | 23 | 4,562 | 0.5% | 8 of 16 | 396 (8.7%) |
 | Milton | 2024-10-14 | 341 | 1,953 | 17.5% | 31 of 52 | 341 (17.5%) |
 | Isaias | 2026-10-12 | 75 | 627 | 12.0% | 11 of 44 | 75 (12.0%) |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 
 Note. Nate: its last report is its peak, so the share still out is 100% by construction.
 
@@ -775,7 +806,7 @@ By storm (counts; the shares are in `results.json`):
 | Delta | 2020 | 5 | 5 of 5 | 3 of 5 | 2 of 5 | 0 of 5 | 0 of 5 | 1 of 5 | 0 of 5 | 1 of 5 | 0 of 5 |
 | Zeta | 2020 | 4 | 4 of 4 | 3 of 4 | 3 of 4 | 0 of 4 | 0 of 4 | 0 of 4 | 1 of 4 | 0 of 4 | 0 of 4 |
 | Ida | 2021 | 22 | 22 of 22 | 10 of 22 | 17 of 22 | 0 of 22 | 0 of 22 | 2 of 22 | 0 of 22 | 0 of 22 | 0 of 22 |
-| Nicholas | 2021 | 2 | 2 of 2 | 2 of 2 | 2 of 2 | 0 of 2 | 0 of 2 | 2 of 2 | 0 of 2 | 0 of 2 | 0 of 2 |
+| Nicholas‡ | 2021 | 2 | 2 of 2 | 2 of 2 | 2 of 2 | 0 of 2 | 0 of 2 | 2 of 2 | 0 of 2 | 0 of 2 | 0 of 2 |
 | Ian | 2022 | 13 | 13 of 13 | 0 of 13 | 0 of 13 | 0 of 13 | 0 of 13 | 9 of 13 | 0 of 13 | 13 of 13 | 0 of 13 |
 | Nicole | 2022 | 2 | 2 of 2 | 2 of 2 | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 2 | 2 of 2 | 0 of 2 |
 | Idalia | 2023 | 6 | 6 of 6 | 4 of 6 | 0 of 6 | 1 of 6 | 0 of 6 | 1 of 6 | 0 of 6 | 6 of 6 | 0 of 6 |
@@ -785,6 +816,8 @@ By storm (counts; the shares are in `results.json`):
 | Helene | 2024 | 24 | 24 of 24 | 21 of 24 | 5 of 24 | 2 of 24 | 0 of 24 | 5 of 24 | 0 of 24 | 24 of 24 | 0 of 24 |
 | Milton | 2024 | 5 | 5 of 5 | 5 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 5 of 5 | 0 of 5 |
 | Isaias | 2026 | 3 | 3 of 3 | 3 of 3 | 0 of 3 | 0 of 3 | 0 of 3 | 0 of 3 | 0 of 3 | 3 of 3 | 0 of 3 |
+
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
 **What it means.** These are properties of the reports as the FCC published them, not of the networks or of the providers that filed. A shortfall in causes means some sites out have no cause given. An excess is consistent with sites counted under more than one cause; the FCC says this can happen in some of its other reports, but none of the reports with an excess says so. Each check is the one described in the methods (validation); the counts come from its outputs, with no new data. 2 reports are shared by two storms and count for both; 4 reports with county rows only outside the ten study states are counted in every check except the backup column, which covers reports in the panel.
 
 **External check.** Checked against the FCC's own 2017 Atlantic Hurricane Season Impact on Communications report: 60 of 70 comparable figures agree. In the other 10, the season report differs from the FCC's daily reports themselves (details in the [methods](#external-check) and the data repository).
@@ -809,7 +842,7 @@ By storm (counts; the shares are in `results.json`):
 | Delta | P0 | 5.6 | 2 | not reached by day 4 | 3 | 1,396 | 90 | 4 |
 | Zeta | P0 | 10.3 | 2 | not reached by day 3 | 2 | 2,774 | 100 | 15 |
 | Ida | P0 | 28.1 | 2 | 8 | 8 | 6,704 | 130 | 12 |
-| Nicholas | P0 | 2.4 | not reached by day 1 | not reached by day 1 | not reached by day 1 | 115 | 65 | 2 |
+| Nicholas‡ | P0 | 2.4 | not reached by day 1 | not reached by day 1 | not reached by day 1 | 115 | 65 | 2 |
 | Ian | P0 | 10.9 | 2 | 10 | 6 | 4,744 | 135 | 16 |
 | Nicole (note) | P0 | 0.9 | – | – | – | – | 65 | 2 |
 | Idalia | P0 | 1.9 | 3 | not reached by day 4 | 3 | 361 | 113 | 3 |
@@ -820,12 +853,14 @@ By storm (counts; the shares are in `results.json`):
 | Milton | P1 | 12.3 | 3 | not reached by day 4 | not reached by day 4 | 4,771 | 105 | 8 |
 | Isaias | P3 | 15.5 | 2 | not reached by day 2 | not reached by day 2 | 725 | 97 | 3 |
 
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
+
 | Rule period | Storms | Peak % out | Days to 50% | Days to 90% (still out) | Days to 90% (restored) | Site-days lost | Strongest wind (kt) |
 |---|---|---|---|---|---|---|---|
 | P0: neither rule (DIRS activated before May 1, 2024) | 16 | 5.1 (0.1 to 28.1) | 2 (1 to 4; 1 censored) | no median (censored) (3 to 12; 9 censored) | no median (censored) (2 to 11; 6 censored) | 2,099 (58 to 13,145) | 102 (65 to 140) |
 | P1: MDRI in force, DIRS voluntary (May 1, 2024 to February 19, 2025) | 5 | 12.1 (0.9 to 28.7) | 3 (1 to 3) | no median (censored) (18 to 18; 4 censored) | no median (censored) (2 to 9; 2 censored) | 3,142 (183 to 21,799) | 90 (70 to 120) |
 | P2: MDRI and mandatory DIRS (February 20, 2025 to June 29, 2026) | 0 | no storm | no storm | no storm | no storm | no storm | no storm |
-| P3: MDRI and mandatory DIRS as modified by FCC 26-34 (from June 30, 2026) | 1 | 15.5 (Isaias) | 2 (Isaias) | not reached (Isaias) | not reached (Isaias) | 725 (Isaias) | 97 (Isaias) |
+| P3: MDRI and mandatory DIRS, with FCC 26-34's exemption for providers without their own facilities and the end of the final report in force from June 30, 2026; its revised reporting list is delayed indefinitely | 1 | 15.5 (Isaias) | 2 (Isaias) | not reached (Isaias) | not reached (Isaias) | 725 (Isaias) | 97 (Isaias) |
 
 Note. Nate: no report after its peak, so no recovery could be observed. It is counted in the peak and wind columns only.
 
@@ -842,7 +877,7 @@ The plan's red flags (any one rules out the plan's "coincided with" wording for 
 - **Activations end sooner, or with more sites still out, in one period: not triggered.**
 - **Wind or peak outage has no overlap across periods: not triggered.**
 
-**What it means.** At least one of the plan's red flags is triggered, so this chapter makes no statement about whether recovery changed after the rules. It shows each storm and each period's median and range, and lists the flags. With few storms per period, this is association, not proof. Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's changes from June 30, 2026 (Federal Register publication). Checked 2026-11-22.
+**What it means.** At least one of the plan's red flags is triggered, so this chapter makes no statement about whether recovery changed after the rules. It shows each storm and each period's median and range, and lists the flags. With few storms per period, this is association, not proof. Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's exemption and end of the final report from June 30, 2026 (Federal Register 2026-13155; its revised reporting list is delayed indefinitely). Checked 2026-11-22.
 
 ## What it adds up to
 
@@ -889,6 +924,7 @@ The largest number of cable and wireline subscribers out of service that each st
 | Delta | 304,992 | whole area | 2020-10-10 | 5 |
 | Zeta | 362,327 | whole area | 2020-10-29 | 4 |
 | Ida | 468,674 | Louisiana | 2021-09-01 | 22 |
+| Nicholas‡ | 23,416 | Texas | 2021-09-16 | 2 |
 | Ian | 606,553 | Florida | 2022-10-02 | 13 |
 | Nicole | 175,903 | whole area | 2022-11-10 | 2 |
 | Idalia | 58,941 | whole area | 2023-08-30 | 6 |
@@ -899,7 +935,15 @@ The largest number of cable and wireline subscribers out of service that each st
 | Milton | 1,273,354 | whole area | 2024-10-10 | 5 |
 | Isaias | 193,964 | whole area | 2026-10-11 | 3 |
 
+‡ From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are counted for Nicholas; counties named for both stay with Ida; no figure is split.
+
 Irma's largest figure comes from a report the FCC later corrected: its report of September 15, 2017 says "one or more providers had previously filed multiple entries, resulting in double/triple counting number of subscribers", and those entries were removed from that day on. The earlier figures are kept as printed. 'At least' figures (2017) are lower bounds, as printed.
+
+<p class="tag-exploratory">Exploratory</p>
+
+Each storm's cable and wireline figure against power outages over the same reports and counties, each as a percent of its own peak (pre-registered 2026-12-13; `results.json` `v5_0_cable_power_lag`). It shows when each came back, not why.
+
+[figure:fig-cable-power]
 
 Source: FCC DIRS Communications Status Reports, "Cable Systems and Wireline (Combined)", as printed; [`data/modules/wireline_psap/cable_wireline.csv`](https://github.com/ts2427/when-the-network-goes-dark-data/blob/v5.0.0/data/modules/wireline_psap/cable_wireline.csv).
 
@@ -1066,11 +1110,11 @@ None: every report in scope passes validation.
 <details class="method-detail" markdown="1">
 <summary><em>Exploratory.</em> Context tables.</summary>
 
-The data repository (from version 3.2.0) adds three descriptive tables under a written addendum committed before their sources were downloaded: cable and wireline subscribers out as each report prints them (178 reports, by area or state, with each printed previous-day figure checked against the previous report); FEMA Individual Assistance by storm and county (537 storm-counties with assistance declared; OpenFEMA, used under its terms: This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).); and NOAA NCEI Storm Events surge, flood and wind flags and damage by storm and county (the NCEI files themselves are not redistributed). No result on this page uses them, and none has been set against the cell-site outages. [`data/analysis/context/` at version 3.2.0, the version that added the context tables](https://github.com/ts2427/when-the-network-goes-dark-data/tree/v3.2.0/data/analysis/context).
+The data repository (from version 3.2.0) adds three descriptive tables under a written addendum committed before their sources were downloaded: cable and wireline subscribers out as each report prints them (178 reports, by area or state, with each printed previous-day figure checked against the previous report); FEMA Individual Assistance by storm and county (537 storm-counties with assistance declared; OpenFEMA, used under its terms: This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).); and NOAA NCEI Storm Events surge, flood and wind flags and damage by storm and county (the NCEI files themselves are not redistributed). None has been set against the cell-site outages. Since version 5.0.0 the cable and wireline table is built from the module described next, and it gives the peaks table's marked figures (the sum of a peak report's state figures). [`data/analysis/context/` at version 3.2.0, the version that added the context tables](https://github.com/ts2427/when-the-network-goes-dark-data/tree/v3.2.0/data/analysis/context).
 
 </details>
 
-**Also in the dataset.** From version 5.0.0 the data repository also holds two things the same reports print, read as printed and checked against each report's own figures: cable and wireline subscribers out of service (174 of the 178 reports print a figure, for 21 of 21 storms; for the whole reporting area or by state, never by county), and the status of 911 call centres (PSAPs), which all 178 reports print. Subscribers out as reported in aggregate; not attributable to any provider. No result on this page uses them; the peak figure each storm's reports print is on the Explore page. [`data/modules/wireline_psap/`](https://github.com/ts2427/when-the-network-goes-dark-data/tree/v5.0.0/data/modules/wireline_psap) · what each report prints: [`docs/wireline_psap_inventory.csv`](https://github.com/ts2427/when-the-network-goes-dark-data/blob/v5.0.0/docs/wireline_psap_inventory.csv).
+**Also in the dataset.** From version 5.0.0 the data repository also holds two things the same reports print, read as printed and checked against each report's own figures. **Cable and wireline subscribers out of service**: the number of subscribers whose telephone, television and/or internet service from cable and wireline companies is out, all providers combined (174 of the 178 reports print a figure, for 21 of 21 storms). It is printed for the whole reporting area or by state, never by county, and filing was voluntary before February 20, 2025. The reports define it three ways: "users who get service from cable system or wireline providers" (2017; 20 reports), "may include the loss of telephone, television, and/or Internet services" (97) and "This includes the loss of ..." (57); 4 reports print no definition. **911 call centres (PSAPs)**: their status, which all 178 reports print. Subscribers out as reported in aggregate; not attributable to any provider. Only one number on this page uses them: where a storm's peak report prints the cable and wireline figure by state only, the peaks table gives the sum of those state figures (marked †). The largest figure each storm's reports print, and an exploratory comparison with power outages, are on the Explore page. [`data/modules/wireline_psap/`](https://github.com/ts2427/when-the-network-goes-dark-data/tree/v5.0.0/data/modules/wireline_psap) · what each report prints: [`docs/wireline_psap_inventory.csv`](https://github.com/ts2427/when-the-network-goes-dark-data/blob/v5.0.0/docs/wireline_psap_inventory.csv) · the context tables: [`data/analysis/context/`](https://github.com/ts2427/when-the-network-goes-dark-data/tree/v5.0.0/data/analysis/context).
 
 **Datasheet.** What the data can and cannot be used for, its known limitations and how it is maintained: [`DATASHEET.md`](https://github.com/ts2427/when-the-network-goes-dark-data/blob/v5.0.0/DATASHEET.md) in the data repository.
 
