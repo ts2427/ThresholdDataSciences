@@ -58,8 +58,9 @@
 
 <main id="main">
 {% block content %}{% endblock %}
-{#- A closing fit-call button wherever the header shows one; pages with their own button, and the thanks page, turn it off. #}
-{% block closing_cta %}{% if self.header_cta()|trim %}
+{#- A closing fit-call button wherever the header shows one; pages with their own button, the thanks and 404 pages
+    and the policy pages turn it off. #}
+{% block closing_cta %}{% if self.header_cta()|trim and page_url not in ('/privacy/', '/terms/', '/disclaimer/', '/accessibility/') %}
 <section class="closing-cta" aria-label="Fit call">
   <div class="shell">
     <p class="btn-row"><a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a></p>
