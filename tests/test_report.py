@@ -275,6 +275,25 @@ def test_no_data_repository_link_targets_a_branch(pages):
     assert report.DATA_VERSION_TAGGED is True
 
 
+# Data repository links that may target a tag other than the current one (DATA_REF): (tag, path) -> reason. Every
+# other repository link on the three pages must target DATA_REF. Added in 5.0.0 (docs/open_items.md, item 1): the 4.0.0
+# and 4.0.1 checks looked for the current tag and for branches, not for other tags, and missed a v3.2.0 link.
+OTHER_VERSION_LINKS = {
+    # the context tables as added: the link text says "the version that added the context tables" (step 11)
+    ("v3.2.0", "data/analysis/context"): "the version that added the context tables",
+}
+
+
+def test_every_repository_link_targets_the_current_version_or_is_allowlisted(pages):
+    seen = set()
+    for name, p in pages.items():
+        for ref, path in re.findall(r"when-the-network-goes-dark-data/(?:tree|blob)/([^/\"#]+)/?([^\"#]*)", p):
+            if ref != report.DATA_REF:
+                assert (ref, path.rstrip("/")) in OTHER_VERSION_LINKS, f"{name}: {ref}/{path} is not {report.DATA_REF}"
+                seen.add((ref, path.rstrip("/")))
+    assert seen == set(OTHER_VERSION_LINKS), f"allowlist entries no longer on any page: {set(OTHER_VERSION_LINKS) - seen}"
+
+
 def test_the_cited_doi_names_its_own_version(pages):
     """4.0.1 is cited by 4.0.0's DOI until Zenodo mints 4.0.1's: the citation names 4.0.0, never 4.0.1, with it."""
     import yaml
