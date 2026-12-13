@@ -40,6 +40,8 @@ and the limits are written down.
 Also: [When the Network Goes Dark](/analysis/when-the-network-goes-dark/), an
 open study and dataset with a DOI, and [Threshold Effects](/threshold-effects/),
 a numbered essay series.
+
+[dataset-doi]
 </div>
 </div>
 

@@ -1,6 +1,7 @@
 ---
 draft: false
 title: "How I Work"
+template: "how_i_work.html"
 eyebrow: "Engagements"
 summary: "How a Threshold Data Sciences engagement runs: introductory call, written scope and fixed price, data handling, midpoint check-in, and handover of the report, code and data dictionary."
 lede: "How an engagement runs, what you receive, and the standards the work is held to."
@@ -33,6 +34,13 @@ ones that weaken the result. A null result is a result. Findings are what
 the evidence supports; they are not negotiable, and no outcome is promised
 in advance.
 
+## How pricing works {#pricing}
+
+Every engagement has a fixed price, set in the written scope before work
+starts. The scope arrives within three business days of the introductory call.
+Any change in scope is priced in writing first. The Paid Scoping fee is
+credited in full toward a follow-on engagement.
+
 ## Data handling {#data-handling}
 
 Client data is used only for the engagement, stored encrypted, never used in
@@ -45,10 +53,14 @@ Every number, method choice and conclusion in a deliverable is mine, and I
 check it by hand. Client data is never put into third-party tools without your
 written permission.
 
-## Questions
+## Questions {#questions}
 
 - **Why a fixed price?** You know the cost before work starts; any change in
   scope is priced in writing first.
 - **Who owns the code?** You do, on final payment.
 - **What if the data can't answer the question?** You'll hear that at
   scoping or the midpoint, not at delivery.
+- **Can you sign our NDA?** A mutual NDA is available on request, and access
+  is limited to what the question needs.
+- **Who does the work?** I do. Every number, method choice and conclusion in a
+  deliverable is mine.

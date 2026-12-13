@@ -126,6 +126,7 @@ def jsonld_graph(extra=None):
         "@id": f"{base}/#organization",
         "name": SITE["name"],
         "url": f"{base}/",
+        "logo": f"{base}/static/img/logo.svg",
         "founder": {"@id": f"{base}/#person"},
         "description": SITE["description"],
     }
@@ -211,6 +212,22 @@ def dataset_node(view):
         "includedInDataCatalog": {"@type": "DataCatalog", "name": "Zenodo", "url": "https://zenodo.org"},
         "subjectOf": {"@id": f"{base}{view['url']}#article"},
     }
+
+
+def faq_node(body_html, path):
+    """schema.org FAQPage from a page's "Questions" list: each item is <li><strong>Question</strong> answer</li>."""
+    m = re.search(r'<h2 id="questions">.*?</h2>\s*<ul>(.*?)</ul>', body_html, re.S)
+    if not m:
+        return None
+    qa = []
+    for item in re.findall(r"<li>(.*?)</li>", m.group(1), re.S):
+        q = re.search(r"<strong>(.*?)</strong>(.*)", item, re.S)
+        if q:
+            text = lambda s: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s))).strip()
+            qa.append({"@type": "Question", "name": text(q.group(1)),
+                       "acceptedAnswer": {"@type": "Answer", "text": text(q.group(2))}})
+    return {"@type": "FAQPage", "@id": f"{SITE['base_url']}{path}#faq", "url": f"{SITE['base_url']}{path}",
+            "mainEntity": qa} if qa else None
 
 
 def collection_node(name, path, description):
@@ -930,6 +947,11 @@ def main():
     for page in pages.values():
         page["body"] = page["body"].replace("<p>[research-list]</p>",
                                             research_html).replace("<p>[sample-pdf]</p>", sample_link)
+        if "<p>[dataset-doi]</p>" in page["body"]:  # About (Phase 2b): the dataset's DOI, as a link and copyable text
+            hd = next((p["dataset"] for p in analysis if p.get("report")), None)
+            doi_html = (f'<p class="doi-line">Dataset DOI (all versions): <a href="https://doi.org/{html.escape(hd["concept_doi"])}">'
+                        f'<code>{html.escape(hd["concept_doi"])}</code></a></p>') if hd else ""
+            page["body"] = page["body"].replace("<p>[dataset-doi]</p>", doi_html)
     services, entry_offers = load_services()
     work_live, work_in_progress, work_research = load_work(services, analysis)
     # A service card links to a worked example only if the service allows it (services.yaml worked_example)
