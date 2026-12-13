@@ -922,8 +922,8 @@ def main():
     SITE["has_methods"] = "methods" in pages
     sample_link = ""
     if SITE["sample_pdf"]:
-        sample_link = (f'<p><a class="text-link" href="{SITE["sample_pdf"]["url"]}">Download the sample analysis plan '
-                       f'(PDF, {SITE["sample_pdf"]["pages"]} pages)<span aria-hidden="true">&nbsp;&rarr;</span></a></p>')
+        sample_link = ('<p><a class="text-link" href="/sample-analysis-plan/">See a sample analysis plan'
+                       '<span aria-hidden="true">&nbsp;&rarr;</span></a></p>')
     research = load_yaml(CONTENT / "research.yaml") or []
     research_html = env.get_template("_research_list.html").render(
         research=research)
@@ -1104,14 +1104,29 @@ def main():
               tpl.render(site=SITE, target=new, label=label))
 
     # Markdown-driven pages
+    page_og = {"about": "Timothy D. Spivey, Principal", "how-i-work": "How an engagement runs"}
     for slug, page in pages.items():
         tpl = page.get("template", "page.html")
-        render(tpl, f"{slug}/index.html", page=page, page_url=f"/{slug}/")
+        extra = og(slug, page_og[slug]) if slug in page_og else {}
+        if tpl == "how_i_work.html":  # the first section is drawn as the diagram (_process.html) from the same list
+            first = page["body"].index('<h2 id="how-an-engagement-runs">')
+            page["body_rest"] = page["body"][page["body"].index("<h2", first + 3):]
+            faq = faq_node(page["body"], f"/{slug}/")
+            if faq:
+                extra["schema_extra"] = faq
+        render(tpl, f"{slug}/index.html", page=page, page_url=f"/{slug}/", **extra)
         urls.append(f"/{slug}/")
+
+    # The sample deliverable page (Phase 2b): the plan's own headings, with the PDF's page numbers
+    if SITE["sample_page"]:
+        render("sample.html", "sample-analysis-plan/index.html", page_url="/sample-analysis-plan/",
+               contents=site_extras.plan_contents(plan_md, sample_pdf.SECTIONS),
+               **og("sample-analysis-plan", "Sample deliverable: an analysis plan"))
+        urls.append("/sample-analysis-plan/")
 
     # Contact-form landing page (noindex, excluded from sitemap)
     if SITE.get("contact_form_action"):
-        render("thanks.html", "contact/thanks/index.html",
+        render("thanks.html", "contact/thanks/index.html", latest_issue=issues[0] if issues else None,
                page_url="/contact/thanks/")
 
     # 404

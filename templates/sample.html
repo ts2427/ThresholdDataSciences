@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sample deliverable: an analysis plan | {{ site.name }}{% endblock %}
+{% block meta_desc %}A sample deliverable from Threshold Data Sciences: the analysis plan for the Medicaid example, written and committed before any estimator was run on the real data. Demonstration on public data, not client work.{% endblock %}
+
+{% block content %}
+<section class="page-hero slim" aria-labelledby="hero-head">
+  <div class="shell">
+    <div class="hero-text">
+      <p class="eyebrow">Sample deliverable</p>
+      <h1 id="hero-head">Sample deliverable: an analysis plan</h1>
+      <p class="demo-label">Demonstration on public data, not client work</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-band" aria-label="About this sample">
+  <div class="shell"><div class="panel">
+    <div class="split-body">
+      <p class="lede">The analysis plan for the Medicaid example: staggered difference-in-differences on Census data,
+        50 states and DC, 2009–2019. Written before any estimator was run on the real data, and committed on its own.</p>
+      <p><a class="btn btn-primary" href="{{ site.sample_pdf.url }}">Download the sample analysis plan (PDF, {{ site.sample_pdf.pages }} pages)</a></p>
+      <a class="text-link" href="/analysis/medicaid-expansion-uninsured/">Read the Medicaid analysis<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    </div>
+  </div></div>
+</section>
+
+<section class="content-band" aria-labelledby="contents-head">
+  <div class="shell"><div class="panel split">
+    <div class="split-head">
+      <h2 id="contents-head" class="h3-size">Contents</h2>
+    </div>
+    <div class="split-body">
+      <ol class="sample-contents">
+        {% for h in contents %}
+        <li><span class="sc-title">{{ h.text }}</span>{% if h.page %}<span class="pg">page {{ h.page }}</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div></div>
+</section>
+{% endblock %}

@@ -74,4 +74,9 @@ def render(source: Path, out: Path, ttf) -> int:
     })
     out.parent.mkdir(parents=True, exist_ok=True)
     pdf.output(str(out))
+    # the plan's sections (its '##' headings) and the page each starts on, from the PDF's own outline
+    SECTIONS[:] = [(s.name, s.page_number) for s in pdf._outline if s.level == 1]
     return pdf.pages_count
+
+
+SECTIONS: list = []  # filled by render(): [(heading text, page)] for the sample page's contents block
