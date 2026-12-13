@@ -17,7 +17,7 @@ series_description: >-
 author:
   name: "Timothy D. Spivey"
   citation_name: "Spivey, T. D."   # used in the generated citation blocks
-  job_title: "Founder, Threshold Data Sciences"
+  job_title: "Principal, Threshold Data Sciences"
   # knowsAbout feeds the JSON-LD Person schema: methods only.
   knows_about:
     - "Event study methodology"
@@ -63,10 +63,10 @@ contact_form_action: "https://formsubmit.co/timothy@thresholddatasciences.com"
 # Prices. While show_prices is false, /services/ shows timelines and
 # "Priced in writing before work begins." The range line ("Most fixed-scope
 # projects fall between ...") additionally stays hidden while either value
-# is TODO.
+# is empty. Both are empty on purpose: no prices are published yet.
 show_prices: false
-price_range_low: "TODO"
-price_range_high: "TODO"
+price_range_low: ""
+price_range_high: ""
 
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"

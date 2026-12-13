@@ -85,10 +85,10 @@ def demo_a():
 
     body = f"""---
 draft: false
-title: "Did Medicaid expansion reduce uninsurance among low-income adults?"
+title: "Medicaid expansion and uninsurance among low-income adults"
 date: {DATE}
 updated: {DATE}
-summary: "A worked example of a staggered difference-in-differences analysis on public Census data: Medicaid expansion lowered the uninsured rate among adults under 138% of the poverty line by about {pp(-h['att'])} percentage points (95% interval {pp(-h['hi'])} to {pp(-h['lo'])})."
+summary: "A worked example of a staggered difference-in-differences analysis on public Census data: in Medicaid expansion states, the uninsured rate among adults under 138% of the poverty line fell about {pp(-h['att'])} percentage points more than in comparison states (95% interval {pp(-h['hi'])} to {pp(-h['lo'])})."
 method: >-
   Callaway–Sant'Anna difference-in-differences (R did 2.5.1), states that
   expanded in 2014, 2015, 2016 or 2019 compared with states not yet treated
@@ -159,8 +159,8 @@ it changed, over the same years, in states that had not yet expanded.
 
 ## Result
 
-**Expansion lowered the uninsured rate among low-income adults by
-{pp(-h['att'])} percentage points (95% interval {pp(-h['hi'])} to {pp(-h['lo'])}).**
+**In expansion states, the uninsured rate among low-income adults fell
+{pp(-h['att'])} percentage points more than in comparison states (95% interval {pp(-h['hi'])} to {pp(-h['lo'])}).**
 
 [figure:fig-1]
 
@@ -259,8 +259,6 @@ def demo_b():
     nv, a3, s3a = r["step2_naive"], r["step3a_final"], r["step3a_rule"]["sensitivity"]
     b3 = r["step3b_final"]["narrow_rule"]
     est, ft = r["step3d_estimate"], r["final_tables"]
-    mn, sens, ov = est["main"], est["sensitivity_judgment_calls_flipped"], est["overstatement"]
-    lim = est["limitation_80_85"]
     w = pd.DataFrame(ft["waterfall"])
     ba = pd.DataFrame(ft["before_after"])
     fs0 = ft["federalstate0_line"]
@@ -279,8 +277,11 @@ def demo_b():
             "employers_by_name_after": lv[-1], "employers_by_name_and_state_after": ls[-1]}]
     pd.DataFrame(wf).to_csv(DATA / "osha-employer-waterfall.csv", index=False)
 
+    # The site never names a carrier: telecom employers appear by sector.
+    sector = {"AT&T": "National telecommunications carrier"}
     ba_rows = "\n".join(
-        f"| {x['rank']} | {x['naive_employer']} | {n(x['naive_reports'])} | {x['resolved_employer']} | "
+        f"| {x['rank']} | {sector.get(x['naive_employer'], x['naive_employer'])} | {n(x['naive_reports'])} | "
+        f"{sector.get(x['resolved_employer'], x['resolved_employer'])} | "
         f"{n(x['resolved_reports'])} | {x['resolved_pct_of_reports']:.2f} | {x['resolved_raw_variants']} | "
         f"{x['resolved_states']} |" for x in ba.to_dict(orient="records"))
     hc_rows = "\n".join(
@@ -301,8 +302,7 @@ method: >-
   (case, punctuation, legal suffixes, "dba", store numbers); fuzzy entity
   resolution (rapidfuzz) blocked by state, with cross-state matching only
   for employers present in five or more states and a hand-approved list of
-  national aliases; matcher precision and recall estimated from a
-  stratified sample of 300 labeled candidate pairs.
+  national aliases.
 data_sources:
   - name: "U.S. Department of Labor, OSHA, Severe Injury Reports, January 2015 to November 2025"
     url: "https://www.osha.gov/severe-injury-reports"
@@ -383,22 +383,8 @@ parents).
 The raw top 15 is really six organizations: the Postal Service alone fills
 five places under five spellings.
 
-**How good is the matching?** The matcher is precise but conservative.
-Of 150 merges it made, {mn['precision_k_n'][0]} were right: precision {pct(mn['precision'])} (95% Wilson
-interval {pct(mn['precision_ci95_wilson'][0])} to {pct(mn['precision_ci95_wilson'][1])}). It finds an estimated {pct(mn['recall'])} of true
-matches (95% stratified-bootstrap interval {pct(mn['recall_ci95_stratified_bootstrap'][0])} to {pct(mn['recall_ci95_stratified_bootstrap'][1])}). In the band just
-above the threshold, nearly all misses are typos inside common words that
-the distinctive-part check rejects ("Manufacturin", "Distibution",
-"Serive"); but the larger estimated share is pairs scoring just under the
-threshold, a mix of typos and variants such as "+" vs "and" — and that
-share rests on few labeled matches, so it is uncertain. The missed matches
-mean the employer count above is overstated by at most about
-{ov['max_overstatement_pct']:.1f}% ({ov['max_overstatement_pct_ci95'][0]:.1f}–{ov['max_overstatement_pct_ci95'][1]:.1f}%). If every judgment-call label flipped, recall would be
-{pct(sens['recall'])}. In the lowest score band none of 50 sampled pairs matched; if
-the true rate there were at its upper 95% bound, recall would be
-{pct(lim['recall_if_at_wilson_upper'])}. The rule was not tuned on these labels.
-Accuracy figures are illustrative: they were estimated against match
-labels drafted by an AI model. In client work, labels are checked by hand.
+**How good is the matching?** Match accuracy has not yet been validated
+against hand-checked labels; in client work, labels are checked by hand.
 
 **A count ranking is not a safety ranking.** Report counts track how big an
 employer is, among other things. As an illustration only, here are the
