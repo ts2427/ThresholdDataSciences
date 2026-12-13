@@ -2,7 +2,7 @@
 draft: false
 title: "When the Network Goes Dark"
 date: "2026-11-22"
-updated: "2026-12-02"
+updated: "2026-12-13"
 summary: "FCC reports on cell sites out in 22 Gulf hurricanes, 2017–2026: half back within 2 days of the peak. Sites out are not people without service."
 cite_inline: true
 toc: true
@@ -944,6 +944,10 @@ Irma's largest figure comes from a report the FCC later corrected: its report of
 Each storm's cable and wireline figure against power outages over the same reports and counties, each as a percent of its own peak (pre-registered 2026-12-13; `results.json` `v5_0_cable_power_lag`). It shows when each came back, not why.
 
 [figure:fig-cable-power]
+
+**Result** (as pre-registered): the median lag from each series' peak to its first report at or below half of it, cable and wireline minus power, is 0.49 days over the 22 of 26 series where both reach half (from −1 to 2 days; positive: cable and wireline came back later).
+
+**Sensitivity.** Excluding series whose cable figure is zero in every report (Florence, Virginia): median 0.98 days, 21 series; fixed-footprint median 0.49.
 
 Source: FCC DIRS Communications Status Reports, "Cable Systems and Wireline (Combined)", as printed; [`data/modules/wireline_psap/cable_wireline.csv`](https://github.com/ts2427/when-the-network-goes-dark-data/blob/v5.0.0/data/modules/wireline_psap/cable_wireline.csv).
 

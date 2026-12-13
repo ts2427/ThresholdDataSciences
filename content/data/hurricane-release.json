@@ -1,7 +1,7 @@
 {
  "data_release": "5.0.0",
  "data_repository": "https://github.com/ts2427/when-the-network-goes-dark-data",
- "results_json_sha256": "0613c26b9561d67f143021e33d17c5329c229b0f2913530d3935ee53dc460f70",
+ "results_json_sha256": "33e7f1cc296fd39aaa21e60ff06f77696708dbfab30ce1a45e1ac90842752fa8",
  "download": {
   "path": "static/data/hurricane-dirs-county-day.csv",
   "release_path": "data/analysis/dirs_county_day.csv",
@@ -25,7 +25,7 @@
   "content/data/hurricane-wind-zone.csv": "e5fae3c96ffa7e7ae471ec50887cf22c01b5817873fb930201d7bc3618885c3c",
   "static/data/hurricane-county-lookup.json": "34f8bf45f4b2de3acd55bdf0a1becc0e444903185dab82c3e3e5cb9da97fe239",
   "static/data/hurricane-map.json": "9e2b74612185fdf77ae0a79dd4575ccde9d5bf69ef2df5473e4ffbb815ef3017",
-  "content/data/hurricane-story.json": "3b7d1a95e75bd89fccfee3905f7562c15fb3189f30a6843d0cdcb745a41164e9",
+  "content/data/hurricane-story.json": "4c39d5bd20bef6f5d78e31c85a5132bf90045d1963213a6c90eac16e19ce5ebb",
   "static/data/hurricane-story-causes.csv": "ec425f698ef795668b1d4c31615f9ba935f221b7f802bba39bed7e155eec7eb1",
   "static/data/hurricane-story-zones.csv": "8d3843e9a8f3b758b72bfc9c138d403b729514c8b6dbded398a9f633bdb61a29",
   "static/data/hurricane-story-recovery.csv": "0b032f39651b42db379a524601457bb7cbdc50edf1fc14fff054898673dbb109",
