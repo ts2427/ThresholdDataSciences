@@ -357,20 +357,23 @@ def peaks(rows: list, most_sites_storm: str, width: int = W) -> tuple:
 
 
 def peaks_share(rows: list, most_sites_storm: str) -> "Chart":
-    """Finding 5's share image: the same bars in two columns of 11, so the labels stay legible at 1200 x 630."""
+    """Finding 5's share image: the same bars in two columns of 11, so the labels stay legible at 1200 x 630. Each
+    label carries the storm's county count, as on the page (5.0.0), so a high share over few counties (Beryl's 28.7%
+    over 6) is not read as a large outage."""
     rows = sorted(rows, key=lambda r: -float(r["peak_pct_out"]))
     half = (len(rows) + 1) // 2
-    row_h, col_w = 17, W // 2
+    row_h, col_w, label_w = 17, W // 2, 172
     c = Chart("peaks-share", 10 + row_h * half)
     vmax = max(float(r["peak_pct_out"]) for r in rows)
     for i, r in enumerate(rows):
         x0, y = (i // half) * col_w, 4 + (i % half) * row_h
         hl = r["storm"] == most_sites_storm
         v = float(r["peak_pct_out"])
-        c.text(x0 + 118, y + 11, f"{r['storm']} {r['year']}", 11, "end", weight=600 if hl else 400)
-        w = max(1.0, (col_w - 170) * v / vmax)
-        c.rect(x0 + 124, y + 3, w, 10, BLUE if hl else tint(BLUE), None if hl else BLUE)
-        c.text(x0 + 128 + w, y + 11, pct(v), 11, weight=600 if hl else 400)
+        c.text(x0 + label_w, y + 11, f"{r['storm']} {r['year']} ({int(r['counties'])} counties)", 11, "end",
+               weight=600 if hl else 400)
+        w = max(1.0, (col_w - label_w - 52) * v / vmax)
+        c.rect(x0 + label_w + 6, y + 3, w, 10, BLUE if hl else tint(BLUE), None if hl else BLUE)
+        c.text(x0 + label_w + 10 + w, y + 11, pct(v), 11, weight=600 if hl else 400)
     return c
 
 
