@@ -6,7 +6,7 @@ template: "how_i_work.html"
 # below. "Written scope" names step 2, where the plan and price are fixed.
 diagram:
   - {name: "Introductory call", note: "20 minutes, free"}
-  - {name: "Written scope", note: "fixed price, within three business days"}
+  - {name: "Written scope", note: "fixed fee, within three business days"}
   - {name: "Data", note: "access limited to the question"}
   - {name: "Midpoint check-in", note: "early findings"}
   - {name: "Handover", note: "report, code, readout"}
