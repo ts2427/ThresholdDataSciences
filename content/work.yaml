@@ -105,3 +105,21 @@
   services_title: "Who files the most severe-injury reports?"
   services_line: "105,996 OSHA severe-injury reports and 71,454 raw employer names, resolved step by step, with each merge rule stated."
   target_date: ""
+
+- title: "Forecasting tourist development tax revenue for Gulf Coast counties"
+  url: "/analysis/gulf-coast-tourist-tax-forecast/"
+  question: "What happens next?"
+  draft: true   # hidden everywhere while the analysis page is a draft (build.py load_work skips draft items)
+  what: "Forecast with a backtest: monthly bed-tax collections for nine Florida Gulf Coast counties, 12 months ahead, with 80% and 95% ranges and a storm-year scenario."
+  summary: "Seasonal naive, ETS and seasonal ARIMA forecasts tested at 55 past forecast dates, with the analysis plan committed before any model was fitted."
+  methods:
+    - "Rolling-origin backtesting"
+    - "Prediction intervals"
+    - "Scenario analysis"
+  markers:
+    - "Reproducible code"
+  data_note: "Public data: Florida Department of Revenue Form 3 and NOAA/NHC HURDAT2."
+  status: "live"
+  format: "Brief"
+  link_text: "Read the forecast"
+  target_date: ""
