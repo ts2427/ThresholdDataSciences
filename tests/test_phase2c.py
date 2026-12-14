@@ -117,5 +117,5 @@ def test_home_form_hidden_fields_match_the_contact_page(dist):
     assert action == SITE["contact_form_action"]
     home = (dist / "index.html").read_text(encoding="utf-8")
     form = home[home.index("<form"):home.index("</form>")]
-    for label in ("Name", "Email", "Which question is closest?", "The decision and the data, briefly"):
-        assert f"<label>{label}" in form, label
+    for label in ("Name", "Work email", "Organization", "Area of interest", "Project summary"):
+        assert re.search(rf"<label>(<span>)?{re.escape(label)}", form), label

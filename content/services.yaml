@@ -1,5 +1,5 @@
 # The three services, in the order they appear on /services/ and the home
-# page. Each renders as a section at /services/#<slug>. `home_sentence` is the home page's line (v4 mockup). `card_line` (one
+# page. Each renders as a section at /services/#<slug>. `area_name` (the practice area), `question`, `home_sentence` and `explore_link` are the home page's column (14 Dec). `card_line` (one
 # sentence) and `methods_line` are the short forms used on the home cards.
 
 services:
@@ -10,7 +10,9 @@ services:
       You changed something — a price, a policy, a process, a program. I
       measure whether it made a difference, how much, and how sure you can be.
     card_line: "I measure whether a change made a difference, how much, and how sure you can be."
-    home_sentence: "Measure whether a change in price, policy, process or program made a difference, and how sure you can be."
+    area_name: "Impact Evaluation"
+    home_sentence: "Rigorous measurement of whether a policy, program, pricing or operational change achieved its intended effect, and with what degree of confidence."
+    explore_link: "Explore impact evaluation"
     methods_line: "Event studies · Difference-in-differences · Survival models · Equivalence testing"
     methods:
       - "Event studies"
@@ -35,7 +37,9 @@ services:
       counting. Duplicates, definitions, joins and dates are where most bad
       conclusions start.
     card_line: "Before a number drives a decision, find out what it is actually counting."
-    home_sentence: "Find out what a number is actually counting before it drives a decision."
+    area_name: "Data & Measurement Audit"
+    home_sentence: "Independent review of the data, definitions and methods behind a key figure before it informs a decision, a filing or a public statement."
+    explore_link: "Explore data audits"
     methods_line: "Data profiling · Entity resolution · Metric definitions · Python and SQL"
     methods:
       - "Data-quality profiling"
@@ -63,7 +67,9 @@ services:
       back — with models that are calibrated, checked for fairness and tied
       to a decision rule.
     card_line: "Who is likely to leave, what it is worth to act, and where effort pays back."
-    home_sentence: "Estimate who is likely to leave, what it is worth to act, and where effort pays back."
+    area_name: "Predictive Modeling"
+    home_sentence: "Calibrated forecasts of risk, retention and demand, tied to a clear rule for where action pays back."
+    explore_link: "Explore predictive modeling"
     methods_line: "Calibrated classification · Lifetime value · Uplift · Forecasting"
     methods:
       - "Calibrated classification"

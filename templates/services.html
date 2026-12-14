@@ -24,7 +24,8 @@
   <div class="shell"><div class="panel service-grid">
     <div>
       <p class="eyebrow">{{ s.question }}</p>
-      <h2 id="{{ s.slug }}-head">{{ s.offer.name }}</h2>
+      <h2 id="{{ s.slug }}-head">{{ s.area_name }}</h2>
+      <p class="engagement-line">Engagement: {{ s.offer.name }}, {{ s.offer.timeline }}</p>
       <p class="service-summary-lg">{{ s.summary }}</p>
       <dl class="facts">
         <dt>Scope</dt><dd class="strong">{{ s.offer.scope }}</dd>

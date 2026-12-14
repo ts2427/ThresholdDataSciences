@@ -1205,3 +1205,8 @@ html { scroll-padding-top: 96px; }
   .site-header .lockup-c .w2 { font-size: 8.5px !important; letter-spacing: 0.18em; }
   .header-inner { gap: 8px; }
 }
+/* Practice-area columns and form hints (14 Dec copy) */
+.questions .area-question { font-style: italic; color: var(--muted); margin-top: -6px; }
+.hint { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+.form-field .hint { margin: -2px 0 6px; }
+.engagement-line { font-size: 16px; color: var(--muted); margin: -6px 0 14px; }

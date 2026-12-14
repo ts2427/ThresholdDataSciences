@@ -72,6 +72,9 @@ price_range_high: ""
 # The home hero's availability line; empty hides it (hidden since Phase 2c, 13 Dec; the code still shows it when set).
 availability_line: ""
 
+# The contact intro on the home page and the contact page; {response_time} is filled in from response_time below.
+contact_intro: "Briefly describe the decision you are facing and the data available. I reply within {response_time} to arrange a 20-minute introductory call, at no cost, to determine whether an independent analysis is the right fit."
+
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"
 
