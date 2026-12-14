@@ -11,8 +11,8 @@ lede: "Threshold Data Sciences is my independent analytics practice. I take a sm
 <div class="row-body" markdown="1">
 I have spent nearly twenty years in telecom and cable operations — building
 reporting pipelines, sitting in escalation calls, and watching compliance
-decisions get made under real pressure. That is why the questions I take on are
-the ones operators recognize.
+decisions get made under real pressure. That is why I care how numbers are
+made and used.
 
 My doctoral research is on mandatory disclosure and cybersecurity governance.
 The same habits carry into this practice: the plan comes before the results,

@@ -391,7 +391,7 @@ def render_report(piece, deferred):
     common = dict(r=r, meters=meters, citation_meta=[], og_image_width=1200, og_image_height=630)
     render("report_story.html", f"analysis/{report.SLUG}/index.html", s=story, charts=chart_html, current="story",
            page_url=pages["story"], moved_stubs=stubs, redirect_json=redirect, cite_suffix="",
-           page_title=f"{piece['title']}: cell-site outages in Gulf hurricanes | {SITE['name']}",
+           page_title=f"{piece['title']}: cell-site outages in Gulf and Southeast hurricanes | {SITE['name']}",
            page_desc=piece["summary"], og_image=piece.get("og_image"), og_image_alt=piece.get("og_image_alt"),
            schema_extra=[article, dataset_node(piece)], **{**common, "citation_meta": citation_meta})
     page_node = lambda u, name: {"@type": "WebPage", "name": name, "url": base + u,  # noqa: E731

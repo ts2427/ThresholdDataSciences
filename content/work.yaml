@@ -53,7 +53,7 @@
   status: "live"
   featured: true
   format: "Report"
-  home_line: "Open study and dataset: 22 hurricanes and 174 FCC outage reports, checked against a second extraction and their printed totals."
+  home_line: "Open study and dataset: 22 Gulf and Southeast hurricanes and 174 FCC outage reports, checked against a second extraction and their printed totals."
   home_label: "Data audit · DOI 10.5281/zenodo.24477809"
   link_text: "Read the study"
   target_date: ""

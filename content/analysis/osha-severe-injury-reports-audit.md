@@ -3,7 +3,7 @@ draft: false
 title: "Who files the most severe-injury reports? It depends on how you count employers"
 date: 2026-11-19
 updated: 2026-11-19
-summary: "A worked data audit of OSHA's Severe Injury Reports: the raw file lists 71,454 employer names; after removing duplicates, normalizing names and matching variants, it is about 56,083 employers, and the top of the ranking changes completely. Counts of reports filed are not a safety ranking."
+summary: "A worked data audit of OSHA's Severe Injury Reports: the raw file lists 71,454 employer names; after removing duplicates, normalizing names and matching variants, it is 56,083 employers, and the ranking below the top spot changes. Counts of reports filed are not a safety ranking."
 method: >-
   Step by step, each step's effect reported: same-incident duplicates
   removed by a stated rule and confirmed by hand; employer names normalized
@@ -47,7 +47,7 @@ OSHA-approved State Plans are not included.** 2,492 reports carry the file's
 undocumented `FederalState = 0` flag, mostly in State Plan states (2,491
 after duplicates are removed, since one of the 39 duplicate reports carried
 the flag); they appear as a separate line wherever they matter. Reports dipped from
-11,065 in 2019 to 8,908 in 2020, which reflects the pandemic, not a safety trend.
+11,065 in 2019 to 8,908 in 2020, a drop that coincides with the pandemic; this file cannot say why.
 Everything below counts **reports filed**.
 
 ## Design

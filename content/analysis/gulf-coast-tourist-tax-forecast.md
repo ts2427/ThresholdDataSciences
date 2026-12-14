@@ -74,7 +74,7 @@ figures:
     suffix: "%"
     x_label: "Change in July 2026 to June 2027 collections, median scenario (%)"
     title: "Past landfalls: small median change in the year's total, wide spread, with Ian as the large exception"
-    caption: "A planning scenario, not a prediction: a hurricane landfall near each county in September 2026, with the median shortfall seen after past landfalls applied to September, October and November. The 25th and 75th percentile results are in the data table."
+    caption: "A planning scenario, not a prediction: a hurricane landfall near each county in September 2026, with the median change seen after past landfalls applied to September, October and November. The 25th and 75th percentile results are in the data table."
     source: "Florida Department of Revenue, Form 3; NOAA/NHC HURDAT2; scenario by Threshold Data Sciences."
     source_url: ""
     data_public: true

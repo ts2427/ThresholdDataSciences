@@ -299,7 +299,7 @@ draft: false
 title: "Who files the most severe-injury reports? It depends on how you count employers"
 date: {DATE}
 updated: {DATE}
-summary: "A worked data audit of OSHA's Severe Injury Reports: the raw file lists {n(nv['distinct_raw_employer_names'])} employer names; after removing duplicates, normalizing names and matching variants, it is about {n(final_by_name)} employers, and the top of the ranking changes completely. Counts of reports filed are not a safety ranking."
+summary: "A worked data audit of OSHA's Severe Injury Reports: the raw file lists {n(nv['distinct_raw_employer_names'])} employer names; after removing duplicates, normalizing names and matching variants, it is {n(final_by_name)} employers, and the ranking below the top spot changes. Counts of reports filed are not a safety ranking."
 method: >-
   Step by step, each step's effect reported: same-incident duplicates
   removed by a stated rule and confirmed by hand; employer names normalized
@@ -343,7 +343,7 @@ OSHA-approved State Plans are not included.** {n(fs0['naive_federalstate0_report
 undocumented `FederalState = 0` flag, mostly in State Plan states ({n(fs0['resolved_federalstate0_reports'])}
 after duplicates are removed, since one of the {a3['rows_removed']} duplicate reports carried
 the flag); they appear as a separate line wherever they matter. Reports dipped from
-{n(yr.get(2019, 0))} in 2019 to {n(yr.get(2020, 0))} in 2020, which reflects the pandemic, not a safety trend.
+{n(yr.get(2019, 0))} in 2019 to {n(yr.get(2020, 0))} in 2020, a drop that coincides with the pandemic; this file cannot say why.
 Everything below counts **reports filed**.
 
 ## Design
