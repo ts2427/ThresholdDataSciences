@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Forecasting tourist development tax revenue for Gulf Coast counties"
 date: 2026-12-14
 updated: 2026-12-14
@@ -81,7 +81,7 @@ figures:
     verified: true
 ---
 
-*Demonstration on public data, not client work.*
+*Demonstration · public data · not client work.*
 
 ## The question
 

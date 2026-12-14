@@ -1024,7 +1024,7 @@ def main():
     # Phase 2c (mockups_v4/HomeD): each question's related item is its home_card example (never one for a service
     # with worked_example: false; checked above); "Also in the research" lists the briefs and the newest issue.
     home_related = {w["question"]: w for w in work_live if w.get("home_card") and w["question"] not in hidden}
-    briefs = [w for w in work_live if w.get("format") == "Brief"]
+    briefs = [w for w in work_live if w.get("format") == "Brief" and w.get("question") not in hidden]  # none for a hidden service
     render("home.html", "index.html", **og("home", "Analysis you can defend."),
            press=press, services=services, home_related=home_related, briefs=briefs,
            latest_issue=issues[0] if issues else None, study=study,
