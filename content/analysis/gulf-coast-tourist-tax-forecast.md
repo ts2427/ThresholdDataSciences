@@ -81,8 +81,6 @@ figures:
     verified: true
 ---
 
-*Demonstration · public data · not client work.*
-
 ## The question
 
 How much tourist development tax ("bed tax") will a Florida Gulf Coast county collect in each of the next 12
@@ -191,3 +189,12 @@ to be a true zero or a county's tax rate changed in the window.
   [forecast_plan.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/forecast_plan.md)
 - The data audit, including the completeness rule:
   [data_audit.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/data_audit.md)
+
+## If this were your data
+
+If a budget or a staffing plan rests on a monthly series, I would forecast it
+the same way: the plan written before any model is fitted, a backtest that
+shows how accurate the method would have been, and a stated range with every
+number.
+
+[This is the shape of a Forecast Sprint (3–5 weeks) →](/services/#forecasting)

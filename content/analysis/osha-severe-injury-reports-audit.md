@@ -154,3 +154,5 @@ the results files are at
 Before a number like "reports per employer" drives a decision, I would find
 out what it is actually counting: the duplicates, the spellings, the
 definitions and the coverage — and say how much each one moves the answer.
+
+[This is the shape of a Data Snapshot Audit (2–3 weeks) →](/services/#data-audit)
