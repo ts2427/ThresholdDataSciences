@@ -1,0 +1,24 @@
+county,months,missing_months,longest_missing_run,missing_last_12,usable,reason
+Escambia,180,3,1,1,False,1 missing in July 2025 to June 2026
+Santa Rosa,180,20,16,12,False,20 missing months (more than 9); 16 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Okaloosa,180,46,31,12,False,46 missing months (more than 9); 31 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Walton,180,34,20,12,False,34 missing months (more than 9); 20 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Bay,180,40,39,12,False,40 missing months (more than 9); 39 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Gulf,180,4,4,4,False,4 consecutive missing months (more than 2); 4 missing in July 2025 to June 2026
+Franklin,180,0,0,0,True,
+Wakulla,180,0,0,0,True,
+Jefferson,180,0,0,0,True,
+Taylor,180,5,2,0,True,
+Dixie,180,0,0,0,True,
+Levy,180,0,0,0,True,
+Citrus,180,0,0,0,True,
+Hernando,180,13,12,0,False,13 missing months (more than 9); 12 consecutive missing months (more than 2)
+Pasco,180,11,9,0,False,11 missing months (more than 9); 9 consecutive missing months (more than 2)
+Pinellas,180,1,1,1,False,1 missing in July 2025 to June 2026
+Hillsborough,180,24,12,12,False,24 missing months (more than 9); 12 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Manatee,180,16,16,0,False,16 missing months (more than 9); 16 consecutive missing months (more than 2)
+Sarasota,180,17,12,12,False,17 missing months (more than 9); 12 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Charlotte,180,17,16,12,False,17 missing months (more than 9); 16 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
+Lee,180,2,1,0,True,
+Collier,180,1,1,0,True,
+Monroe,180,34,18,12,False,34 missing months (more than 9); 18 consecutive missing months (more than 2); 12 missing in July 2025 to June 2026
