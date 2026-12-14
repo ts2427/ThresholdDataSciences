@@ -19,21 +19,6 @@
 #           question, and never counts as a worked example for any service (no service card links to it)
 # Any non-draft page in content/analysis/ joins /research/ automatically.
 
-- title: "Who Leaves, Who to Save, and What It Costs"
-  url: "https://timothydspivey.com/retention-playbook"
-  section: research   # KKBox data: academic and educational use only, so not a service example
-  what: "Long-form research playbook: nine chapters on real public data, from who is likely to leave to whom it pays to contact."
-  summary: "A retention playbook from churn analysis to the targeting decision: calibrated models, profit-based contact rules, uplift on a randomized experiment and a fairness audit."
-  methods:
-    - "Calibrated classification"
-    - "Profit-based targeting"
-    - "Uplift modeling"
-    - "Fairness audit"
-  markers: []
-  data_note: "Independent research on public data, hosted on my academic site."
-  status: "live"
-  target_date: ""
-
 - title: "When the Network Goes Dark"
   url: "/analysis/when-the-network-goes-dark/"
   question: "Can you trust the number?"

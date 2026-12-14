@@ -1101,14 +1101,7 @@ def main():
                    f"Threshold Effects issues in the {cat} category."))
         urls.append(cat_url)
 
-    # Analysis
-    render("analysis_index.html", "analysis/index.html",
-           pieces=analysis, page_url="/analysis/",
-           schema_extra=collection_node(
-               "Analysis", "/analysis/",
-               "Longer data work from Threshold Data Sciences: named "
-               "sources and visible methods notes."))
-    urls.append("/analysis/")
+    # Analysis pages (the /analysis/ index is a moved-page stub to /research/, 14 Dec; see the retired URLs below)
     deferred = []
     for piece in analysis:
         if piece.get("report"):
@@ -1130,6 +1123,7 @@ def main():
     # server-side redirects). Not in the sitemap.
     for old, new, label in (("/advisory/", "/services/", "Services"),
                             ("/work/", "/research/", "Research"),
+                            ("/analysis/", "/research/", "Research"),  # 14 Dec: it duplicated /research/
                             # renamed category (14 Dec): AI Governance -> Technology Governance
                             ("/threshold-effects/category/ai-governance/",
                              "/threshold-effects/category/technology-governance/", "Technology Governance")):

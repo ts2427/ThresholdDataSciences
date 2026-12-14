@@ -79,7 +79,7 @@
       {% endfor %}
       {% for r in publications %}
       <li>
-        <p class="m"><span class="type-label">Article</span>{% if site.show_dates %} · <time datetime="{{ r.year }}">{{ r.year }}</time>{% endif %} · {{ r.venue }}{% if r.coauthors %} · with {{ r.coauthors }}{% endif %}</p>
+        <p class="m"><span class="type-label">Article</span> · <time datetime="{{ r.year }}">{{ r.year }}</time> · {{ r.venue }}{% if r.coauthors %} · with {{ r.coauthors }}{% endif %}</p>
         <p class="t">{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</p>
       </li>
       {% endfor %}

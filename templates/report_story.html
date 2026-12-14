@@ -1,4 +1,5 @@
 {% extends "report.html" %}
+{% block closing_cta %}{% include "_closing_band.html" %}{% endblock %}
 {% block report_body %}
 <div class="report-col report-story" data-moved="{{ redirect_json }}">
   {{ moved_stubs | safe }}

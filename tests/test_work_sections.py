@@ -80,8 +80,8 @@ def _check_service_links(root: Path, hidden_questions: set):
     linked = re.findall(r'<a href="([^"]+)"', card)
     assert linked
     for url in linked:
-        if url.startswith("/threshold-effects/"):
-            continue                                                              # the newest essay
+        if url.startswith("/threshold-effects/") or url == "/research/":
+            continue                                                              # the featured essay; all research
         assert url in live, url
         assert live[url] not in hidden_questions, url
     return services, boxed
@@ -91,11 +91,8 @@ def test_research_section_and_service_links(tmp_path):
     root = copy_repo(tmp_path)
     assert build(root).returncode == 0
     work = (root / "dist" / "research" / "index.html").read_text(encoding="utf-8")
-    assert '<h2 id="research-head">Independent research</h2>' in work
-    research = work[work.index('id="research-head"'):]
-    assert "https://timothydspivey.com/retention-playbook" in research          # listed under Independent research
-    finished = work[work.index('id="live-head"'):work.index('id="research-head"')]
-    assert "retention-playbook" not in finished                                   # not among service examples
+    # 14 Dec: the off-site retention playbook is no longer listed, so the "Independent research" section is gone
+    assert 'id="research-head"' not in work and "retention-playbook" not in work
     # 14 Dec: every service, Forecasting & Planning included, has its own worked example
     services, boxed = _check_service_links(root, set())
     assert set(boxed) == {s["question"] for s in services}
@@ -119,8 +116,9 @@ def test_hidden_service_links_to_no_example(tmp_path):
 def test_research_item_cannot_claim_a_service(tmp_path):
     root = copy_repo(tmp_path)
     p = root / "content" / "work.yaml"
-    s = p.read_text(encoding="utf-8")
-    p.write_text(s.replace("  section: research", '  question: "What happens next?"\n  section: research', 1), encoding="utf-8")
+    # no section: research item is listed now (14 Dec); add one that claims a service question
+    p.write_text(p.read_text(encoding="utf-8") + '\n- title: "Hosted elsewhere"\n  url: "https://example.org/x"\n'
+                 '  question: "What happens next?"\n  section: research\n  status: "live"\n', encoding="utf-8")
     r = build(root)
     assert r.returncode != 0 and "research item" in (r.stdout + r.stderr)
 
