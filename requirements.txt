@@ -4,7 +4,7 @@ PyYAML==6.0.2
 # Per-issue share-card generation (pure pip wheels; no system packages):
 Pillow==11.1.0
 fonttools==4.56.0
-Brotli==1.2.0
+Brotli==1.2.1
 # The sample deliverable PDF (sample_pdf.py; pure pip wheel, needs only Pillow and fonttools):
 fpdf2==2.9.0
 # Optional, local tooling only (not needed for the build or the deploy):
