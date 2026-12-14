@@ -63,7 +63,7 @@ def demo_a():
     treated = next(x for x in m["robustness"] if x["check"] == "Equal state weights")["treated_states"]
     c2015 = pd.DataFrame(m["pretest_investigation"]["cells"])
     c2015 = c2015[(c2015.group == 2015) & (c2015.z.abs() > 1.96)].sort_values("e")
-    cells_2015 = "; ".join(f"e = {int(r.e)}: {pp(r.att)} points (z = {pp(r.z)})" for r in c2015.itertuples())
+    cells_2015 = "; ".join(f"e = {pp(r.e, 0)}: {pp(r.att)} points (z = {pp(r.z)})" for r in c2015.itertuples())
     bench = m["benchmarks"]
     sec = m["secondary_overall"]
 
@@ -88,9 +88,9 @@ draft: false
 title: "Medicaid expansion and uninsurance among low-income adults"
 date: {DATE}
 updated: {DATE}
-summary: "A worked example of a staggered difference-in-differences analysis on public Census data: in Medicaid expansion states, the uninsured rate among adults under 138% of the poverty line fell about {pp(-h['att'])} percentage points more than in comparison states (95% interval {pp(-h['hi'])} to {pp(-h['lo'])})."
+summary: "A worked example of a staggered difference-in-differences analysis on public Census data: in Medicaid expansion states, the uninsured rate among adults under 138% of the poverty line fell about {pp(-h['att'])} percentage points more than in comparison states ({pp(h['att'])} points, 95% interval {pp(h['lo'])} to {pp(h['hi'])})."
 method: >-
-  Callaway–Sant'Anna difference-in-differences (R did 2.5.1), states that
+  Callaway–Sant'Anna difference-in-differences (the R package did, version 2.5.1), states that
   expanded in 2014, 2015, 2016 or 2019 compared with states not yet treated
   and never treated, 2009–2019, doubly robust, weighted by each state's
   low-income adult population, standard errors clustered by state with a
@@ -160,7 +160,7 @@ it changed, over the same years, in states that had not yet expanded.
 ## Result
 
 **In expansion states, the uninsured rate among low-income adults fell
-{pp(-h['att'])} percentage points more than in comparison states (95% interval {pp(-h['hi'])} to {pp(-h['lo'])}).**
+{pp(-h['att'])} percentage points more than in comparison states ({pp(h['att'])} points, 95% interval {pp(h['lo'])} to {pp(h['hi'])}).**
 
 [figure:fig-1]
 
@@ -254,7 +254,8 @@ says how sure you can be.
 
 # ------------------------------------------------------------------ Demo B --
 
-def demo_b():
+def demo_b(year_counts=None):
+    """year_counts: {year: reports}; read from data/interim/osha_resolved.csv (not published) when None."""
     r = json.loads((ROOT / "results/osha_audit.json").read_text(encoding="utf-8"))
     nv, a3, s3a = r["step2_naive"], r["step3a_final"], r["step3a_rule"]["sensitivity"]
     b3 = r["step3b_final"]["narrow_rule"]
@@ -263,8 +264,11 @@ def demo_b():
     ba = pd.DataFrame(ft["before_after"])
     fs0 = ft["federalstate0_line"]
     hc = pd.DataFrame(r["step3e_headcounts"]["table"])
-    res = pd.read_csv(ROOT / "data/interim/osha_resolved.csv", dtype=str, keep_default_na=False)
-    yr = pd.to_datetime(res.EventDate, format="mixed").dt.year.value_counts().sort_index()
+    if year_counts is None:
+        res = pd.read_csv(ROOT / "data/interim/osha_resolved.csv", dtype=str, keep_default_na=False)
+        yr = pd.to_datetime(res.EventDate, format="mixed").dt.year.value_counts().sort_index()
+    else:
+        yr = pd.Series(year_counts)
 
     lv, ls = w.employers_by_name.tolist(), w.employers_by_name_and_state.tolist()
     names = ["Duplicates removed", "Names normalized", "Fuzzy matching", "National aliases"]
@@ -285,7 +289,7 @@ def demo_b():
         f"{n(x['resolved_reports'])} | {x['resolved_pct_of_reports']:.2f} | {x['resolved_raw_variants']} | "
         f"{x['resolved_states']} |" for x in ba.to_dict(orient="records"))
     hc_rows = "\n".join(
-        f"| {x['employer']} | {n(x['reports'])} | {n(x['headcount'])} | {x['scope']} | {x['source']} ({x['as_of']}) |"
+        f"| {x['employer']} | {n(x['reports'])} | {n(x['headcount'])} | {x['scope'].replace('NO parks', 'no parks')} | {x['source']} ({x['as_of']}) |"
         for x in hc.to_dict(orient="records"))
     final_by_name = int(w.employers_by_name.iloc[-1])
     final_by_state = int(w.employers_by_name_and_state.iloc[-1])
@@ -336,8 +340,9 @@ OSHA's Severe Injury Reports: {n(nv['reports'])} reports of amputations, in-pati
 hospitalizations and losses of an eye, January 2015 to November 2025.
 **They cover federal-OSHA jurisdictions only; states with their own
 OSHA-approved State Plans are not included.** {n(fs0['naive_federalstate0_reports'])} reports carry the file's
-undocumented `FederalState = 0` flag, mostly in State Plan states; they
-appear as a separate line wherever they matter. Reports dipped from
+undocumented `FederalState = 0` flag, mostly in State Plan states ({n(fs0['resolved_federalstate0_reports'])}
+after duplicates are removed, since one of the {a3['rows_removed']} duplicate reports carried
+the flag); they appear as a separate line wherever they matter. Reports dipped from
 {n(yr.get(2019, 0))} in 2019 to {n(yr.get(2020, 0))} in 2020, which reflects the pandemic, not a safety trend.
 Everything below counts **reports filed**.
 
@@ -380,11 +385,13 @@ parents).
 {ba_rows}
 | — | `FederalState = 0` reports | {n(fs0['naive_federalstate0_reports'])} | `FederalState = 0` reports | {n(fs0['resolved_federalstate0_reports'])} | — | — | — |
 
-The raw top 15 is really six organizations: the Postal Service alone fills
+Telecommunications carriers are not named on this site.
+
+The raw top 15 is really seven organizations: the Postal Service alone fills
 five places under five spellings.
 
 **How good is the matching?** Match accuracy has not yet been validated
-against hand-checked labels; in client work, labels are checked by hand.
+against hand-checked labels; in a paid engagement, labels are checked by hand.
 
 **A count ranking is not a safety ranking.** Report counts track how big an
 employer is, among other things. As an illustration only, here are the
