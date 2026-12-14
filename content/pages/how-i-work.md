@@ -42,7 +42,7 @@ ones that weaken the result. A null result is a result. Findings are what
 the evidence supports; they are not negotiable, and no outcome is promised
 in advance.
 
-## How pricing works {#pricing}
+## How the fee works {#pricing}
 
 Every engagement has a fixed fee, set in the written scope before work
 starts. The scope arrives within three business days of the introductory call.
@@ -68,6 +68,6 @@ written permission.
 - **Who owns the code?** You do, on final payment.
 - **What if the data can't answer the question?** You'll hear that at
   scoping or the midpoint, not at delivery.
-- **Can you sign our NDA?** A mutual NDA is available on request, and access
-  is limited to what the question needs.
+- **Can you sign our NDA?** Yes. A mutual NDA can be in place before any data
+  is shared.
 - **Who does the work?** I do; see [Who does the work](#who-does-the-work).
