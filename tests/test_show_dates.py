@@ -88,5 +88,5 @@ def test_dates_on(on):
     assert re.search(r'<p class="byline">By Timothy D\. Spivey ·\s*<time datetime="\d{4}-\d{2}-\d{2}">', issue)
     assert DATE.search(visible(on, "threshold-effects/index.html"))
     assert DATE.search(visible(on, "research/index.html"))
-    assert re.search(r'Article · <time datetime=', (on / "index.html").read_text(encoding="utf-8"))
+    assert re.search(r'Article · No\. \d{3} · <time datetime=', (on / "index.html").read_text(encoding="utf-8"))
     assert re.search(r", <time datetime=\"\d{4}\">\d{4}</time>", (on / "about" / "index.html").read_text(encoding="utf-8"))

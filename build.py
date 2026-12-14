@@ -1022,12 +1022,14 @@ def main():
 
     # Home
     # Phase 2c (mockups_v4/HomeD): each question's related item is its home_card example (never one for a service
-    # with worked_example: false; checked above); "Also in the research" lists the briefs and the newest issue.
+    # with worked_example: false; checked above); "Also in the research" shows the featured essay (site.yaml
+    # home_featured_issue; the newest issue if unset or not published) and a link to all research (14 Dec).
     home_related = {w["question"]: w for w in work_live if w.get("home_card") and w["question"] not in hidden}
-    briefs = [w for w in work_live if w.get("format") == "Brief" and w.get("question") not in hidden]  # none for a hidden service
+    featured_issue = next((i for i in issues if i.get("number") == SITE.get("home_featured_issue")),
+                          issues[0] if issues else None)
     render("home.html", "index.html", **og("home", "Analysis you can defend."),
-           press=press, services=services, home_related=home_related, briefs=briefs,
-           latest_issue=issues[0] if issues else None, study=study,
+           press=press, services=services, home_related=home_related,
+           featured_issue=featured_issue, study=study,
            n_storms=story["values"]["n_storms"]["value"], storm_years=chart["years"], page_url="/")
 
     # Services
