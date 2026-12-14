@@ -3,7 +3,7 @@
 {% block meta_desc %}Three fixed-scope services from Threshold Data Sciences: Impact & Evaluation Analysis (did it work?), Data & Measurement Audit (can you trust the number?), and Predictive & Retention Models (what happens next?).{% endblock %}
 
 {% block content %}
-<section class="page-hero slim" aria-labelledby="hero-head">
+<section class="page-hero" aria-labelledby="hero-head">
   <div class="shell">
     <div class="hero-text">
       <p class="eyebrow">Services</p>
@@ -20,15 +20,15 @@
 </section>
 
 {% for s in services %}
-<section class="content-band service-block" id="{{ s.slug }}" aria-labelledby="{{ s.slug }}-head">
+<section class="section section-white service-block" id="{{ s.slug }}" aria-labelledby="{{ s.slug }}-head">
   <div class="shell"><div class="panel service-grid">
     <div>
       <p class="eyebrow">{{ s.question }}</p>
       <h2 id="{{ s.slug }}-head">{{ s.offer.name }}</h2>
-      <p>{{ s.summary }}</p>
+      <p class="service-summary-lg">{{ s.summary }}</p>
       <dl class="facts">
-        <dt>Scope</dt><dd>{{ s.offer.scope }}</dd>
-        <dt>Timeline</dt><dd>{{ s.offer.timeline }}</dd>
+        <dt>Scope</dt><dd class="strong">{{ s.offer.scope }}</dd>
+        <dt>Timeline</dt><dd class="strong">{{ s.offer.timeline }}</dd>
         <dt>Methods</dt><dd>{{ s.methods_line }}</dd>
       </dl>
     </div>
@@ -52,7 +52,7 @@
 </section>
 {% endfor %}
 
-<section class="band" id="ways-in" aria-labelledby="ways-head">
+<section class="section section-paper ways" id="ways-in" aria-labelledby="ways-head">
   <div class="shell">
     <div class="section-head">
       <p class="eyebrow">Ways to start</p>
@@ -70,7 +70,7 @@
   </div>
 </section>
 
-<section class="content-band" aria-labelledby="data-head">
+<section class="section section-white" aria-labelledby="data-head">
   <div class="shell"><div class="panel">
   <div class="split">
     <div class="split-head"><h2 id="data-head">Your data</h2></div>
@@ -100,7 +100,7 @@
 
 {% if report_reuse %}
 {# 4.0.1: moved here from the "When the Network Goes Dark" report, which no longer carries a services pitch #}
-<section class="content-band" aria-labelledby="if-this-were-your-data">
+<section class="section section-paper" aria-labelledby="if-this-were-your-data">
   <div class="shell"><div class="prose-panel prose report-reuse">
   {{ report_reuse | safe }}
   <p><a class="text-link" href="/analysis/when-the-network-goes-dark/">The report this describes: When the Network Goes Dark<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
