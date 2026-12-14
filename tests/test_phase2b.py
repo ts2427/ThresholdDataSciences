@@ -105,7 +105,7 @@ def test_sample_page_contents_match_the_plan_headings(dist):
     assert listed == headings
     pages = [int(p) for p in re.findall(r'<span class="pg">page (\d+)</span>', page)]
     assert len(pages) == len(headings) and pages == sorted(pages)
-    assert "Demonstration on public data, not client work" in page
+    assert "Demonstration · public data · not client work" in page
 
 
 def test_jsonld_is_valid_and_profiles_match_site_yaml(dist):

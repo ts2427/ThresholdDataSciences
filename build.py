@@ -87,10 +87,10 @@ def parse_md(path):
 
 
 def fmt_date(d):
-    """'24 August 2026' — the one date format on the site (Phase 2b); no zero-padding, portable across platforms."""
+    """'August 24, 2026' — the one date format on the site (14 Dec, US style); no zero-padding, portable."""
     if isinstance(d, str):
         d = datetime.strptime(d, "%Y-%m-%d").date()
-    return f"{d.day} {d.strftime('%B')} {d.year}"
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
 env.filters["display_date"] = fmt_date  # templates: {{ iso | display_date }}
@@ -480,9 +480,8 @@ SITE["show_price_range"] = (
     and not _is_placeholder(SITE.get("price_range_low"))
     and not _is_placeholder(SITE.get("price_range_high")))
 
-DEMO_TAG = "Demonstration · Public data · Not client work"
+DEMO_TAG = "Demonstration · public data · not client work"  # the one label for demonstrations (cards, eyebrows, headers)
 WORK_LABEL = "Demonstrations built on public data. None is client work."  # said once, on /research/
-FEATURED_LABEL = "Demonstration · Public data"  # the home page's featured example stands alone there
 WORK_MARKERS = ("Open dataset", "DOI", "Reproducible code", "Datasheet")  # shown only where true
 SITE["demo_tag"] = DEMO_TAG
 
@@ -823,7 +822,8 @@ def build_rss(issues):
 
 def build_sitemap(urls):
     base = SITE["base_url"]
-    entries = "".join(f"<url><loc>{base}{u}</loc></url>" for u in urls)
+    lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%d")  # the build date, for every URL (14 Dec)
+    entries = "".join(f"<url><loc>{base}{u}</loc><lastmod>{lastmod}</lastmod></url>" for u in urls)
     write(
         "sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1127,7 +1127,10 @@ def main():
     # Retired URLs: meta-refresh + canonical stubs (GitHub Pages has no
     # server-side redirects). Not in the sitemap.
     for old, new, label in (("/advisory/", "/services/", "Services"),
-                            ("/work/", "/research/", "Research")):
+                            ("/work/", "/research/", "Research"),
+                            # renamed category (14 Dec): AI Governance -> Technology Governance
+                            ("/threshold-effects/category/ai-governance/",
+                             "/threshold-effects/category/technology-governance/", "Technology Governance")):
         tpl = env.get_template("redirect.html")
         write(old.strip("/") + "/index.html",
               tpl.render(site=SITE, target=new, label=label))

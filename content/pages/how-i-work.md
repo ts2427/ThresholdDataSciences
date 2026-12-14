@@ -3,7 +3,7 @@ draft: false
 title: "How I Work"
 template: "how_i_work.html"
 # The engagement diagram's short labels (home page and this page), in step order; each note condenses the step
-# below. "Written scope" names step 2, where the plan and price are fixed.
+# below. "Written scope" names step 2, where the plan and fee are fixed.
 diagram:
   - {name: "Introductory call", note: "20 minutes, free"}
   - {name: "Written scope", note: "fixed fee, within three business days"}
@@ -11,7 +11,7 @@ diagram:
   - {name: "Midpoint check-in", note: "early findings"}
   - {name: "Handover", note: "report, code, readout"}
 eyebrow: "Engagements"
-summary: "How a Threshold Data Sciences engagement runs: introductory call, written scope and fixed price, data handling, midpoint check-in, and handover of the report, code and data dictionary."
+summary: "How a Threshold Data Sciences engagement runs: introductory call, written scope and fixed fee, data handling, midpoint check-in, and handover of the report, code and data dictionary."
 lede: "How an engagement runs, what you receive, and the standards the work is held to."
 ---
 
@@ -19,7 +19,7 @@ lede: "How an engagement runs, what you receive, and the standards the work is h
 
 1. **Introductory call** — 20 minutes, free.
 2. **Scope** — a written question, method, data needed, assumptions,
-   deliverables, timeline, what is out of scope, and a fixed price, within
+   deliverables, timeline, what is out of scope, and a fixed fee, within
    three business days.
 3. **Data** — a mutual NDA on request; access limited to what the question
    needs.
@@ -44,7 +44,7 @@ in advance.
 
 ## How pricing works {#pricing}
 
-Every engagement has a fixed price, set in the written scope before work
+Every engagement has a fixed fee, set in the written scope before work
 starts. The scope arrives within three business days of the introductory call.
 Any change in scope is priced in writing first. The Paid Scoping fee is
 credited in full toward a follow-on engagement.
@@ -55,7 +55,7 @@ Client data is used only for the engagement, stored encrypted, never used in
 public work, and deleted or returned at the end unless agreed otherwise in
 writing.
 
-## Who does the work
+## Who does the work {#who-does-the-work}
 
 Every number, method choice and conclusion in a deliverable is mine, and I
 check it by hand. Client data is never put into third-party tools without your
@@ -63,12 +63,11 @@ written permission.
 
 ## Questions {#questions}
 
-- **Why a fixed price?** You know the cost before work starts; any change in
+- **Why a fixed fee?** You know the cost before work starts; any change in
   scope is priced in writing first.
 - **Who owns the code?** You do, on final payment.
 - **What if the data can't answer the question?** You'll hear that at
   scoping or the midpoint, not at delivery.
 - **Can you sign our NDA?** A mutual NDA is available on request, and access
   is limited to what the question needs.
-- **Who does the work?** I do. Every number, method choice and conclusion in a
-  deliverable is mine.
+- **Who does the work?** I do; see [Who does the work](#who-does-the-work).

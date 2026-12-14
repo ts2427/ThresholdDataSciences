@@ -5,25 +5,25 @@ summary: "What Threshold Data Sciences collects through this site, why, how long
 lede: "This site is built to collect as little as possible. This page describes, accurately, the whole of what it does collect."
 ---
 
-*Last updated: 14 December 2026*
+*Last updated: December 14, 2026*
 
 ## What this site collects
 
-**The contact form.** If you use the [contact form](/contact/), the site
-collects what you type into it:
+**The contact forms.** If you use a contact form, the site collects what
+you type into it. Both forms (the one on the home page and the one on the
+[contact page](/contact/)) collect:
 
 - your name;
 - your work email address;
 - your organization (optional);
-- your area of interest;
-- when you need an answer;
-- your project summary; and
-- a budget range (optional, on the contact page).
+- your area of interest; and
+- your project summary.
+
+The [contact page](/contact/)'s form also asks when you need an answer and,
+optionally, for a budget range.
 
 Form submissions are delivered to my email by FormSubmit, a third-party form
-service. The site is hosted on GitHub Pages, which may log basic technical
-data such as IP addresses; see
-[GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+service.
 
 A submission is used for exactly one purpose — reading and replying to your inquiry.
 FormSubmit's own handling is described in its
@@ -33,8 +33,7 @@ FormSubmit's own handling is described in its
 hosts, keeps standard short-lived server logs (requested URLs, timestamps,
 IP addresses) for operating and securing the service; its practices are
 described in [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-Threshold Data Sciences does not receive or use those logs to identify
-visitors.
+I do not receive those logs or use them to identify visitors.
 
 ## Analytics
 
@@ -50,8 +49,8 @@ Google's analytics script from `www.googletagmanager.com` and sends Google:
 It sets two first-party cookies, `_ga` and `_ga_E94NHRG3TP`, which tell
 repeat visits apart. They expire after up to two years. Google keeps this
 data for 2 months. Google signals and ads personalization are turned off,
-and no Google Ads account is linked. Threshold Data Sciences sees only
-aggregate reports and does not use the data to identify anyone. Google's use
+and no Google Ads account is linked. I see only aggregate reports and do
+not use the data to identify anyone. Google's use
 of the data is described in
 [How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
@@ -72,11 +71,10 @@ from it, and are then deleted.
 
 ## Your requests
 
-To ask what information Threshold Data Sciences holds from your submissions,
-or to have it deleted, write via the [contact page](/contact/). Deletion
-requests are honored.
+To ask what information I hold from your submissions, or to have it
+deleted, write via the [contact page](/contact/). I honor deletion requests.
 
 ## Changes
 
-If the site's data practices change, this page will be updated at the same
+If the site's data practices change, I will update this page at the same
 time.

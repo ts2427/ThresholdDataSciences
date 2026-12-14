@@ -24,7 +24,7 @@ NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts
           "demos/docs/analysis_plan.md"]
 SITE = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
 TITLE = "Founder & Principal Data Scientist"
-DEGREE = "PhD Candidate in Business Administration (Business Analytics concentration), University of South Alabama"
+DEGREE = "PhD candidate (ABD) in Business Administration, Business Analytics concentration, University of South Alabama"
 
 
 @pytest.fixture(scope="module")
@@ -59,7 +59,7 @@ def test_title_and_degree_wording(dist):
 
 def test_service_area_on_home_and_about(dist):
     area = SITE["service_area"]
-    assert area == "Pensacola, FL and surrounding areas"
+    assert area == "Based in Pensacola, Florida; working remotely"
     assert area in text(dist, "index.html") and area in text(dist, "about/index.html")
 
 

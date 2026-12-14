@@ -42,8 +42,9 @@ CONSTANTS = {
     "95": "interval level (definition)",
     "0": "P0, the plan's first rule period (label)", "1": "P1 (label)", "2": "P2 (label)", "3": "P3 (label)",
     "2022": "the plan's Question 5, verbatim, and results.json v2_5 page_text ('storms from 2022 on'), stored text",
-    "2025": "the plan's Question 5 (2022–2025) and chapter_9's headline (2024–2025), stored text",
-    "2024": "chapter_9's headline (the 2024–2025 rules), stored text",
+    "2025": "the plan's Question 5 (2022–2025), chapter_9's headline and the story's question 6 (2024–2025: the rules "
+            "that took effect then, MDRI from May 1, 2024 and mandatory DIRS from February 20, 2025), stored text",
+    "2024": "chapter_9's headline (the 2024–2025 rules) and the story's question 6, stored text",
     "26": "FCC 26-34, the order's number (a name, not a value)",
     "6": "Finding 6 (label)", "4": "Finding 4 (label)",
 }
@@ -98,9 +99,9 @@ def test_local_nav_marks_the_current_page(pages):
 
 def test_the_site_button_is_left_out_on_the_report_pages_only(site, pages):
     for p in pages.values():
-        assert "Book an introductory call" not in p.split("<main", 1)[0]
+        assert "Request an introductory call" not in p.split("<main", 1)[0]
     services = (site / "services" / "index.html").read_text(encoding="utf-8")
-    assert "Book an introductory call" in services.split("<main", 1)[0]
+    assert "Request an introductory call" in services.split("<main", 1)[0]
     assert 'id="if-this-were-your-data"' in services  # moved there from the report
 
 

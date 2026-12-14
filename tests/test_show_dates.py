@@ -17,7 +17,7 @@ NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts
           "sample_pdf.py", "site.yaml", "templates", "static", "content", "pdf_fonts", "demos/results/osha_audit.json",
           "demos/docs/analysis_plan.md"]
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
-DATE = re.compile(rf"\b\d{{1,2}} ({MONTHS}) \d{{4}}\b")
+DATE = re.compile(rf"\b({MONTHS}) \d{{1,2}}, \d{{4}}\b")  # the site's one date format, "December 14, 2026" (14 Dec)
 POLICY = ["privacy", "terms", "disclaimer", "accessibility"]
 
 
@@ -68,7 +68,7 @@ def test_dates_off(off):
     for slug in POLICY:
         assert "Last updated" in visible(off, f"{slug}/index.html"), slug
     assert DATE.search(visible(off, "analysis/when-the-network-goes-dark/methods/index.html")) or \
-        re.search(rf"({MONTHS}) \d{{1,2}}, \d{{4}}", visible(off, "analysis/when-the-network-goes-dark/index.html"))
+        DATE.search(visible(off, "analysis/when-the-network-goes-dark/index.html"))
     # kept for feeds and search engines
     assert "<pubDate>" in (off / "threshold-effects" / "feed.xml").read_text(encoding="utf-8")
     assert '"datePublished"' in issue

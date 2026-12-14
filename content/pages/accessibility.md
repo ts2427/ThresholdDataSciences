@@ -5,7 +5,7 @@ eyebrow: "Policy"
 summary: "This site targets WCAG 2.2 AA. How to report an accessibility problem."
 ---
 
-*Last updated: 12 December 2026*
+*Last updated: December 12, 2026*
 
 ## The target
 

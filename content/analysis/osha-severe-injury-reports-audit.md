@@ -44,8 +44,9 @@ OSHA's Severe Injury Reports: 105,996 reports of amputations, in-patient
 hospitalizations and losses of an eye, January 2015 to November 2025.
 **They cover federal-OSHA jurisdictions only; states with their own
 OSHA-approved State Plans are not included.** 2,492 reports carry the file's
-undocumented `FederalState = 0` flag, mostly in State Plan states; they
-appear as a separate line wherever they matter. Reports dipped from
+undocumented `FederalState = 0` flag, mostly in State Plan states (2,491
+after duplicates are removed, since one of the 39 duplicate reports carried
+the flag); they appear as a separate line wherever they matter. Reports dipped from
 11,065 in 2019 to 8,908 in 2020, which reflects the pandemic, not a safety trend.
 Everything below counts **reports filed**.
 
@@ -102,11 +103,13 @@ parents).
 | 15 | DHL Supply Chain | 65 | National telecommunications carrier | 110 | 0.10 | 16 | 15 |
 | — | `FederalState = 0` reports | 2,492 | `FederalState = 0` reports | 2,491 | — | — | — |
 
-The raw top 15 is really six organizations: the Postal Service alone fills
+Telecommunications carriers are not named on this site.
+
+The raw top 15 is really seven organizations: the Postal Service alone fills
 five places under five spellings.
 
 **How good is the matching?** Match accuracy has not yet been validated
-against hand-checked labels; in client work, labels are checked by hand.
+against hand-checked labels; in a paid engagement, labels are checked by hand.
 
 **A count ranking is not a safety ranking.** Report counts track how big an
 employer is, among other things. As an illustration only, here are the
@@ -126,7 +129,7 @@ and how much of a workforce sits in federal-OSHA states, matter too.
 | Tyson Foods, Inc. | 201 | 120,000 | U.S. team members (all Tyson entities) | Tyson Foods, Inc., Form 10-K, fiscal 2024 (Sept 28, 2024) |
 | Kroger | 167 | 409,000 | Total (stated as 'over') | The Kroger Co., Form 10-K, fiscal 2024 (Feb 1, 2025) |
 | Target Corporation | 131 | 440,000 | Total incl. seasonal | Target Corporation, Form 10-K, fiscal 2024 (Feb 1, 2025) |
-| Walt Disney Parks and Resorts U.S., Inc. | 131 | 171,000 | Disney company-wide U.S. — NO parks figure is published; not comparable | The Walt Disney Company, Form 10-K, fiscal 2024 (Sept 28, 2024) |
+| Walt Disney Parks and Resorts U.S., Inc. | 131 | 171,000 | Disney company-wide U.S. — no parks figure is published; not comparable | The Walt Disney Company, Form 10-K, fiscal 2024 (Sept 28, 2024) |
 | American Airlines | 129 | 133,300 | Group total, full-time equivalents | American Airlines Group Inc., Form 10-K, 2024 (Dec 31, 2024) |
 
 ## What this does not show
