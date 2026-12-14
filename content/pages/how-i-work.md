@@ -2,6 +2,14 @@
 draft: false
 title: "How I Work"
 template: "how_i_work.html"
+# The engagement diagram's short labels (home page and this page), in step order; each note condenses the step
+# below. "Written scope" names step 2, where the plan and price are fixed.
+diagram:
+  - {name: "Introductory call", note: "20 minutes, free"}
+  - {name: "Written scope", note: "fixed price, within three business days"}
+  - {name: "Data", note: "access limited to the question"}
+  - {name: "Midpoint check-in", note: "early findings"}
+  - {name: "Handover", note: "report, code, readout"}
 eyebrow: "Engagements"
 summary: "How a Threshold Data Sciences engagement runs: introductory call, written scope and fixed price, data handling, midpoint check-in, and handover of the report, code and data dictionary."
 lede: "How an engagement runs, what you receive, and the standards the work is held to."

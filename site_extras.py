@@ -88,21 +88,6 @@ def recovery_chart(recovery_csv: Path, peaks_csv: Path, study_url: str) -> dict:
     return {"svg": svg, "caption_html": caption, "n_storms": n, "n_lines": n_lines, "years": (y_lo, y_hi)}
 
 
-def latest_items(issues, analysis, dataset_item, fmt_date, limit=4):
-    """The newest dated items across the site: (iso date, type, title, url, display date), newest first."""
-    items = [{"iso": i["iso_date"], "type": "Essay", "title": i["title"], "url": i["url"]} for i in issues]
-    for p in analysis:
-        if p.get("iso_date"):
-            items.append({"iso": p["iso_date"], "type": "Study" if p.get("report") else "Analysis",
-                          "title": p["title"], "url": p["url"]})
-    if dataset_item:
-        items.append(dataset_item)
-    items.sort(key=lambda it: it["iso"], reverse=True)
-    for it in items:
-        it["display"] = fmt_date(it["iso"])
-    return items[:limit]
-
-
 def last_updated(repo: Path, paths) -> str | None:
     """ISO date of the latest commit touching any of `paths`; None when git is unavailable or the clone is shallow."""
     try:
@@ -178,4 +163,11 @@ def engagement_steps(how_md: Path) -> list:
         steps.append({"name": m.group(1), "line": line[:1].upper() + line[1:]})
     if len(steps) != 5:
         raise SystemExit(f"BUILD FAILED: how-i-work.md lists {len(steps)} engagement steps; the diagram expects 5.")
+    import yaml                                          # the short labels (front matter `diagram`), Phase 2c
+    front = yaml.safe_load(text.split("---", 2)[1]) or {} if text.startswith("---") else {}
+    short = front.get("diagram") or []
+    if len(short) != len(steps):
+        raise SystemExit("BUILD FAILED: how-i-work.md's `diagram` labels must match its five steps.")
+    for s, d in zip(steps, short):
+        s["short_name"], s["note"] = d["name"], d["note"]
     return steps

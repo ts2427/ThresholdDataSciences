@@ -9,6 +9,8 @@
 # markers:   only what is true of the example, from: Open dataset, DOI, Reproducible code, Datasheet
 # featured:  the home page's worked example (exactly one)
 # home_card: the example the home page's question card links to (one per question)
+# format:    Report or Brief: the type label on the home page and the Research page (Phase 2c);
+#            short_title: an optional shorter title for the home page's question card
 # home_line, home_label, link_text: the home page's "Work in public" card (v2 mockup); every live item with a home_line
 #            is shown there, in file order
 # services_example, services_title (optional shorter title, also used on the home card), services_line: the worked-example box on /services/ for the item's question (one per question)
@@ -50,6 +52,7 @@
   status: "live"
   featured: true
   home_card: true
+  format: "Report"
   home_line: "Open study and dataset: 22 hurricanes and 174 FCC outage reports, checked against a second extraction and their printed totals."
   home_label: "Data audit · DOI 10.5281/zenodo.24477809"
   link_text: "Read the study"
@@ -69,6 +72,8 @@
   data_note: "Public data: Census American Community Survey microdata and KFF expansion dates."
   status: "live"
   home_card: true
+  format: "Brief"
+  short_title: "Medicaid expansion and uninsurance"
   home_line: "One policy question, one design: staggered difference-in-differences on Census data for the 50 states and DC, 2009–2019."
   home_label: "Impact evaluation"
   link_text: "Read the Medicaid analysis"
@@ -89,6 +94,7 @@
     - "Reproducible code"
   data_note: "Public data: OSHA Severe Injury Reports (federal-OSHA jurisdictions only) and company Form 10-K filings."
   status: "live"
+  format: "Brief"
   home_line: "One federal file: 105,996 OSHA severe-injury reports and 71,454 raw employer names, resolved step by step."
   home_label: "Data audit"
   link_text: "Read the OSHA audit"
