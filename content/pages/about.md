@@ -2,7 +2,6 @@
 title: "Timothy D. Spivey"
 template: "about.html"
 eyebrow: "About"
-role: "Principal, Threshold Data Sciences"
 summary: "Threshold Data Sciences is the independent practice of Timothy D. Spivey, who takes a small number of fixed-scope analytics engagements at a time."
 lede: "Threshold Data Sciences is my independent analytics practice. I take a small number of fixed-scope engagements at a time and do every one of them myself."
 ---
@@ -25,7 +24,7 @@ and the limits are written down.
 <h2 id="credentials">Credentials</h2>
 <div class="row-body">
 <dl class="cred">
-<dt>Doctoral candidate</dt><dd>Business Administration, Business Analytics emphasis — University of South Alabama</dd>
+<dt>PhD</dt><dd>PhD Candidate in Business Administration (Business Analytics concentration), University of South Alabama</dd>
 <dt>MBA</dt><dd>Business Analytics — University of West Florida</dd>
 <dt>Operations</dt><dd>Nearly twenty years in telecom and cable operations</dd>
 </dl>

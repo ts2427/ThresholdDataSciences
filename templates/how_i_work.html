@@ -11,14 +11,14 @@
   </div>
 </section>
 
-<section class="content-band" aria-labelledby="how-an-engagement-runs">
-  <div class="shell"><div class="panel">
-    <div class="section-head"><h2 id="how-an-engagement-runs">How an engagement runs</h2></div>
-    {% include "_process.html" %}
-  </div></div>
+<section class="section section-white" aria-labelledby="how-an-engagement-runs">
+  <div class="shell">
+    <h2 id="how-an-engagement-runs">How an engagement runs</h2>
+    {% with long = true %}{% include "_process.html" %}{% endwith %}
+  </div>
 </section>
 
-<section class="content-band">
+<section class="section section-paper">
   <div class="shell">
     <div class="prose-panel prose">
     {{ page.body_rest | safe }}
