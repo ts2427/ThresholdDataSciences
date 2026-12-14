@@ -26,7 +26,7 @@ REPORT_PAGES = {SLUG}
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
 # The git ref the data-repository links point at: the release's tag, set before the tag exists (round 2, 2026-11-28;
 # the links resolve once the release is tagged). tests/test_report.py fails on a branch ref.
-DATA_REF = "v4.0.1"
+DATA_REF = "v5.0.0"
 DATA_VERSION_TAGGED = True
 CITE_MARKER = "<!-- how-to-cite -->"
 
@@ -220,10 +220,11 @@ def split(body: str) -> dict:
                  "External checks added later: Michael, Helene, Irma and Ida.", "Excluded reports",
                  "Context tables.", "Cause-field limitations.", "Gap audit."):
         p[f"detail:{name}"] = c.details(name)
-    for label in ("Analysis plan.", "Data and licenses.", "Reproduce it.", "Datasheet.", "Disclosure."):
+    for label in ("Analysis plan.", "Data and licenses.", "Reproduce it.", "Datasheet.", "Disclosure.",
+                  "Also in the dataset."):
         p[f"para:{label}"] = c.para(label)
     for hid in ("what-it-adds-up-to", "look-up-a-county", "storm-coverage-and-known-gaps", "related-work", "sources",
-                "references", "download-the-data", "if-this-were-your-data"):
+                "references", "download-the-data", "if-this-were-your-data", "cable-and-wireline-by-storm"):
         p[hid] = c.heading(hid, 2)
     p["cut"] = {}
     for hid in CUT:
@@ -365,6 +366,7 @@ def methods_body(p: dict, story: dict, cite_html: str, version_lines: str, teste
            f'<a href="{DATA_REPO}/blob/{DATA_REF}/DATASHEET.md">DATASHEET.md</a> and '
            f'<a href="{DATA_REPO}/blob/{DATA_REF}/LICENSE-DATA.md">LICENSE-DATA.md</a>.</p>'),
         "about-the-data": (_h2_to_h3(p["why-this-page-exists"]) + _h2_to_h3(p["the-data"])
+                           + p["para:Also in the dataset."]  # 5.0.0: the cable/wireline and PSAP module
                            + _h2_to_h3(p["sources"])
                            + f'<h3 id="glossary">Glossary</h3><dl class="glossary">{gl}</dl>'),
         "how-it-was-checked": (p["detail:Validation."] + p["detail:Reading the reports."]
@@ -458,7 +460,8 @@ def explore_body(p: dict, grid_svg: str, state_tables: str, peaks_table: str) ->
         '<p class="sites-note">Sites out are not people without service. '
         f'<a href="{PAGES["methods"]}#limitations">Limitations →</a></p>',
         map_block, lookup,
-        '<h2 id="peak-by-storm">Peak by storm</h2>' + peaks_table])
+        '<h2 id="peak-by-storm">Peak by storm</h2>' + peaks_table,
+        p["cable-and-wireline-by-storm"]])  # 5.0.0: the module's per-storm table, with its source line
 
 
 # --------------------------------------------------------------------------------------------------- anchors ----

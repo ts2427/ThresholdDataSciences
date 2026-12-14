@@ -177,16 +177,30 @@ def article_node(view, in_series=False):
     return node
 
 
+LCSH = {"@type": "DefinedTermSet", "name": "Library of Congress Subject Headings",
+        "url": "http://id.loc.gov/authorities/subjects"}
+
+
+def defined_terms(subjects):
+    """Controlled subject headings (each {"name", "url"}, the URL an id.loc.gov authority) as schema.org DefinedTerms."""
+    return [{"@type": "DefinedTerm", "@id": s["url"], "name": s["name"], "url": s["url"],
+             "termCode": s["url"].rstrip("/").rsplit("/", 1)[-1], "inDefinedTermSet": LCSH} for s in subjects]
+
+
 def dataset_node(view):
-    """schema.org Dataset for a page whose front matter has a `dataset` block (data archived with a DOI)."""
+    """schema.org Dataset for a page whose front matter has a `dataset` block (data archived with a DOI). Keywords
+    are listed one by one; controlled subject headings, if the block has them, are DefinedTerms in about and are
+    added to keywords (5.0.0, the FAIR gaps)."""
     base, d = SITE["base_url"], view["dataset"]
     orcid = SITE["author"].get("orcid")
+    terms = defined_terms(d.get("subjects") or [])
     return {
         "@type": "Dataset",
         "@id": f"{base}{view['url']}#dataset",
         "name": d["name"],
         "description": d["description"],
-        "keywords": d["keywords"],
+        "keywords": list(d["keywords"]) + terms,
+        **({"about": terms} if terms else {}),
         "url": f"https://doi.org/{d['concept_doi']}",
         "sameAs": ([f"https://doi.org/{d['version_doi']}"] if d.get("version_doi") else []) + [d["repository"]],
         "identifier": ([{"@type": "PropertyValue", "propertyID": "DOI", "value": d["version_doi"],
