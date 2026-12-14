@@ -24,7 +24,7 @@ and the limits are written down.
 <h2 id="credentials">Credentials</h2>
 <div class="row-body">
 <dl class="cred">
-<dt>PhD</dt><dd>PhD Candidate in Business Administration (Business Analytics concentration), University of South Alabama</dd>
+<dt>Doctoral</dt><dd>PhD candidate (ABD) in Business Administration, Business Analytics concentration, University of South Alabama</dd>
 <dt>MBA</dt><dd>Business Analytics — University of West Florida</dd>
 <dt>Operations</dt><dd>Nearly twenty years in telecom and cable operations</dd>
 </dl>

@@ -24,7 +24,7 @@ NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts
           "demos/docs/analysis_plan.md"]
 SITE = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
 TITLE = "Founder & Principal Data Scientist"
-DEGREE = "PhD Candidate in Business Administration (Business Analytics concentration), University of South Alabama"
+DEGREE = "PhD candidate (ABD) in Business Administration, Business Analytics concentration, University of South Alabama"
 
 
 @pytest.fixture(scope="module")
