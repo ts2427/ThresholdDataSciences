@@ -33,3 +33,11 @@ model had been fitted and every result above was final, and it changes none of t
   naive method ran about 9.5% low in the backtest; 40 of its 43 complete 12-month totals came in above their
   forecast, so its 80% range lies entirely above the forecast total. It is published as computed (decided 14 Dec
   2026).
+
+**The 12-month miss by origin year, 14 Dec 2026.** Also not part of the plan, and it changes no range.
+`src/annual_miss.py` writes `results/annual_miss_by_origin_year.csv`: for each county and calendar year of the
+origin, over the same complete origins as the annual ranges, the number of origins and the median, smallest and
+largest miss (actual 12-month total ÷ forecast − 1, percent; positive means collections came in above the
+forecast). It shows where the ranges' upper ends come from: in every county with a range, most of the origins
+above its 90th percentile start between December 2020 and December 2021, the windows that caught the 2021 surge
+in collections. The forecast page's sentences on this are computed from that file.

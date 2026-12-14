@@ -125,7 +125,7 @@ after the plan ([recorded in the deviations file](https://github.com/ts2427/Thre
 its forecast in the backtest and applies that spread to this year's forecast total, rather than adding up the
 monthly ranges. Lee: 80% range $46.44 million to $77.60 million; 95% range $32.50 million to $89.36 million. Collier: 80% range $54.77 million to $85.82 million; 95% range $50.12 million to $97.52 million. Citrus: 80% range $2.84 million to $3.92 million; 95% range $2.70 million to $4.24 million. Where a method ran low or
 high in the backtest, the annual range shifts with it. For Collier, the seasonal naive method ran about 9.5% low,
-so its 80% range lies entirely above the forecast. The past 12-month windows overlap (consecutive ones share 11
+so its 80% range lies entirely above the forecast. The upper ends are set mainly by forecast windows starting December 2020 to 2021, which caught the 2021 surge in collections: in every county with a range, most of the windows above its 90th percentile start then. In those windows, 12-month collections came in as much as 58% to 132% above the forecast in five counties (Lee, Wakulla, Franklin, Collier, Jefferson). Since then most misses have been smaller: at the median of each origin year from 2023 on, Franklin's 12-month totals ran 4–7% below the forecast, and from 2022 on, Collier's ran 1% below to 10% above. The miss by county and origin year is in [annual_miss_by_origin_year.csv](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/results/annual_miss_by_origin_year.csv). The past 12-month windows overlap (consecutive ones share 11
 months), so these ranges rest on about four to five independent years. A county needs at least 24 complete past
 windows for a range; Taylor has 22, so its range is not shown.
 
@@ -207,6 +207,8 @@ to be a true zero or a county's tax rate changed in the window.
   [demos/fl_tdt_forecast](https://github.com/ts2427/ThresholdDataSciences/tree/main/demos/fl_tdt_forecast)
 - The analysis plan, committed before any model was fitted:
   [forecast_plan.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/forecast_plan.md)
+- The 12-month miss by county and origin year, behind those ranges:
+  [annual_miss_by_origin_year.csv](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/results/annual_miss_by_origin_year.csv)
 - The annual ranges, added after the plan:
   [forecast_fy2027_annual.csv](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/results/forecast_fy2027_annual.csv) and the method in
   [deviations.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/deviations.md)

@@ -159,3 +159,15 @@ def test_annual_ranges():
             assert all(pd.isna(x) for x in ranges), r.county
             assert r.note == f"not shown: {r.n_origins} complete origins, {MIN_ORIGINS} required", r.county
     assert t.loc[t.county == "Taylor", "n_origins"].item() == 22
+
+
+def test_annual_miss_by_origin_year():
+    """The miss table (an addition after the plan) recomputes from the backtest, and its origins add up to each
+    county's complete origins in the annual-range file."""
+    from fl_tdt_forecast.src.annual_miss import miss_by_origin_year
+    stored = pd.read_csv(RES / "annual_miss_by_origin_year.csv")
+    fresh = miss_by_origin_year()
+    pd.testing.assert_frame_equal(stored, fresh, check_dtype=False)
+    annual = pd.read_csv(RES / "forecast_fy2027_annual.csv").set_index("county")["n_origins"]
+    assert stored.groupby("county")["n_origins"].sum().to_dict() == annual.to_dict()
+    assert (stored.min_miss_pct <= stored.median_miss_pct).all() and (stored.median_miss_pct <= stored.max_miss_pct).all()
