@@ -61,15 +61,8 @@
           <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-hint"></textarea>
         </div>
         <div class="form-field">
-          <label for="cf-budget">Budget range <span class="optional">(optional)</span></label>
-          <select id="cf-budget" name="budget">
-            <option value="">Prefer not to say</option>
-            <option>Under $2,500</option>
-            <option>$2,500–$7,500</option>
-            <option>$7,500–$15,000</option>
-            <option>Over $15,000</option>
-            <option>Not sure yet</option>
-          </select>
+          <label for="cf-referral">How did you hear about me? <span class="optional">(optional)</span></label>
+          <input id="cf-referral" name="referral" type="text">
         </div>
         <p class="form-privacy">Please don't include confidential information. A mutual NDA can be put in place before any data is shared.</p>
         <button type="submit" class="btn btn-primary">Send inquiry</button>
@@ -79,8 +72,7 @@
       {% endif %}
     </div>
 
-    <aside class="contact-aside" aria-label="Response time and email">
-      <p class="contact-response">You'll hear back within {{ site.response_time }}.</p>
+    <aside class="contact-aside" aria-label="Email">
       {% if site.contact_email %}
       <p class="contact-email">Or email directly:<br>
         <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>

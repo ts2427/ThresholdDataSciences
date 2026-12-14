@@ -20,7 +20,7 @@ you type into it. Both forms (the one on the home page and the one on the
 - your project summary.
 
 The [contact page](/contact/)'s form also asks when you need an answer and,
-optionally, for a budget range.
+optionally, how you heard about me.
 
 Form submissions are delivered to my email by FormSubmit, a third-party form
 service.
