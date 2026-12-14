@@ -119,21 +119,17 @@ def plan_contents(plan_md: Path, sections) -> list:
     return heads
 
 
-def og_card(out: Path, title: str, serif_ttf: Path, sans_ttf: Path) -> None:
-    """A 1200x630 PNG: Ink ground, the mark and name in white, the title in Source Serif 4, an orange step."""
+def og_card(out: Path, title: str, ttf) -> None:
+    """A 1200x630 PNG (Phase 2c): Paper ground, lockup B (logo.py), the page title in Source Serif 4 in Ink; the mark's
+    orange rise is the only colour."""
+    import logo
     from PIL import Image, ImageDraw, ImageFont
-    ink, white, signal = (15, 35, 56), (255, 255, 255), (199, 98, 27)
-    img = Image.new("RGB", (1200, 630), ink)
+    img = Image.new("RGB", (1200, 630), (245, 243, 238))
+    logo.draw_lockup_b(img, 80, 70, 40, ttf)
     d = ImageDraw.Draw(img)
-    s = 72 / 64                                   # the mark: 64-unit viewBox at 72 px
-    ox, oy = 80, 70
-    d.rectangle([ox + 2 * s, oy + 41 * s, ox + 29 * s, oy + 48 * s], fill=white)
-    d.rectangle([ox + 29 * s, oy + 16 * s, ox + 36 * s, oy + 48 * s], fill=signal)
-    d.rectangle([ox + 36 * s, oy + 16 * s, ox + 62 * s, oy + 23 * s], fill=white)
-    d.text((ox + 92, oy + 18), "Threshold Data Sciences", font=ImageFont.truetype(str(sans_ttf), 34), fill=white)
-    font = ImageFont.truetype(str(serif_ttf), 68)
-    words, lines, line = title.split(), [], ""
-    for w in words:
+    font = ImageFont.truetype(str(ttf("source-serif-4-700.woff2")), 72)
+    lines, line = [], ""
+    for w in title.split():
         trial = f"{line} {w}".strip()
         if d.textlength(trial, font=font) <= 1040 or not line:
             line = trial
@@ -141,14 +137,10 @@ def og_card(out: Path, title: str, serif_ttf: Path, sans_ttf: Path) -> None:
             lines.append(line)
             line = w
     lines.append(line)
-    y = 230
+    y = 250
     for ln in lines[:3]:
-        d.text((80, y), ln, font=font, fill=white)
-        y += 84
-    # the step: a flat line, one orange rise, a flat line
-    d.rectangle([80, 556, 700, 562], fill=white)
-    d.rectangle([696, 520, 704, 562], fill=signal)
-    d.rectangle([700, 520, 1120, 526], fill=white)
+        d.text((80, y), ln, font=font, fill=(15, 35, 56))
+        y += 88
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "PNG", optimize=True)
 

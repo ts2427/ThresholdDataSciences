@@ -1113,7 +1113,7 @@ def main():
               tpl.render(site=SITE, target=new, label=label))
 
     # Markdown-driven pages
-    page_og = {"about": "Timothy D. Spivey, Principal", "how-i-work": "How an engagement runs"}
+    page_og = {"about": f"Timothy D. Spivey, {SITE['author']['job_title']}", "how-i-work": "How an engagement runs"}
     for slug, page in pages.items():
         tpl = page.get("template", "page.html")
         extra = og(slug, page_og[slug]) if slug in page_og else {}
@@ -1166,8 +1166,7 @@ def main():
         print(f"wrote static/samples/sample-analysis-plan.pdf ({SITE['sample_pdf']['pages']} pages)")
 
     for slug, title in og_jobs:  # the main pages' share images (Phase 2b)
-        site_extras.og_card(DIST / "static" / "img" / "og" / f"page-{slug}.png", title,
-                            _ttf("source-serif-4-700.woff2"), _ttf("ibm-plex-sans-600.woff2"))
+        site_extras.og_card(DIST / "static" / "img" / "og" / f"page-{slug}.png", title, _ttf)
 
     # Per-issue share cards (after copytree so dist/static exists).
     for issue in issues:
