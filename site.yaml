@@ -17,7 +17,7 @@ series_description: >-
 author:
   name: "Timothy D. Spivey"
   citation_name: "Spivey, T. D."   # used in the generated citation blocks
-  job_title: "Principal, Threshold Data Sciences"
+  job_title: "Founder & Principal Data Scientist"
   # knowsAbout feeds the JSON-LD Person schema: methods only.
   knows_about:
     - "Event study methodology"
@@ -48,9 +48,6 @@ hurricane_version_doi: "10.5281/zenodo.24757924"
 # presentation-only release and Zenodo minting its own DOI; the citation then names this version, never the page's.
 # 4.0.1's own DOI (record 24757924, read from Zenodo's API on 2026-12-02: version 4.0.1, resource type Dataset).
 hurricane_version_doi_version: "4.0.1"
-# The release date of that version (from the note above: 4.0.1, 2026-12-01). The home page's "Latest" list dates the
-# Dataset row with it; update it with hurricane_version_doi at each release. Empty: no Dataset row.
-hurricane_version_doi_date: "2026-12-01"
 
 contact_email: "timothy@thresholddatasciences.com"
 
@@ -71,11 +68,14 @@ show_prices: false
 price_range_low: ""
 price_range_high: ""
 
-# The home hero's availability line (with its small Signal dot); empty hides it.
-availability_line: "Taking new engagements now · fixed scope, quoted in writing"
+# The home hero's availability line; empty hides it (hidden since Phase 2c, 13 Dec; the code still shows it when set).
+availability_line: ""
 
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"
+
+# Where the practice works: the home hero's name line and About (Tim, 13 Dec).
+service_area: "Pensacola, FL and surrounding areas"
 
 # Shown only in the footer's bottom line, beside the copyright. Change to the
 # registered LLC name only once Sunbiz shows it active.
