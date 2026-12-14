@@ -26,7 +26,7 @@ import page_guard  # noqa: E402
 import report  # noqa: E402
 
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "site.yaml", "templates", "static",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "logo.py", "site.yaml", "templates", "static",
           "content", "demos/results/osha_audit.json"]
 STORY = json.loads((ROOT / "content" / "data" / "hurricane-story.json").read_text(encoding="utf-8"))
 OLD_IDS = [ln.strip() for ln in (ROOT / "content" / "data" / "hurricane-anchors-4.0.0.txt").read_text(

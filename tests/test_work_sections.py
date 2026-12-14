@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "site.yaml", "templates", "static", "content",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "logo.py", "site.yaml", "templates", "static", "content",
           "demos/results/osha_audit.json"]
 
 
@@ -73,15 +73,25 @@ def test_research_section_and_hidden_service_link(tmp_path):
             assert f'href="{boxed[s["question"]]}"' in box, s["slug"]
     assert boxed                                                                   # other services keep theirs
 
-    # Home: no service column links to an example; the Work in public cards link only to live examples, none of
-    # them tied to a hidden service
+    # Home (Phase 2c): a question column links only to a live example for its own question, and a hidden service's
+    # column links to none; "Also in the research" links only to live examples (or the newest essay), none tied to
+    # a hidden service
     home = (root / "dist" / "index.html").read_text(encoding="utf-8")
-    columns = _between(home, 'class="service-cards"', 'id="process-head"')
-    assert not [u for u in live if f'href="{u}"' in columns]
-    cards = _between(home, 'class="card-grid"', "</ul>")
-    linked = re.findall(r'<a class="text-link" href="([^"]+)"', cards)
+    columns = _between(home, 'class="questions"', 'data-block="selected-work"')
+    for item in re.findall(r"<li>(.*?)</li>", columns, re.S):
+        question = re.search(r"<h3>(.*?)</h3>", item).group(1).replace("&#39;", "'")
+        examples = [u for u in live if f'href="{u}"' in item]
+        if question in hidden_questions:
+            assert not examples, question
+        for url in examples:
+            assert live[url] == question, (question, url)
+    assert any(f'href="{u}"' in columns for u in live)                            # other questions keep theirs
+    card = _between(home, 'class="also-list"', "</ul>")
+    linked = re.findall(r'<a href="([^"]+)"', card)
     assert linked
     for url in linked:
+        if url.startswith("/threshold-effects/"):
+            continue                                                              # the newest essay
         assert url in live, url
         assert live[url] not in hidden_questions, url
 

@@ -16,7 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "sample_pdf.py",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "logo.py", "sample_pdf.py",
           "site.yaml", "templates", "static", "content", "pdf_fonts", "demos/results/osha_audit.json",
           "demos/docs/analysis_plan.md"]
 MAIN_PAGES = ["index.html", "services/index.html", "about/index.html", "research/index.html", "how-i-work/index.html",
@@ -51,13 +51,15 @@ def test_chart_draws_one_line_per_storm_with_enough_points(dist):
             if 0 <= float(row["days_since_peak"]) <= 14:
                 series.setdefault(row["storm"], []).append(row)
     expected = sorted(s for s, pts in series.items() if len(pts) >= 2)
-    home = read(dist, "index.html")
-    drawn = sorted(re.findall(r'class="storm-line" data-storm="([^"]+)"', home))
+    page = read(dist, "research/index.html")                                    # Phase 2c: Research, not home
+    drawn = sorted(re.findall(r'class="storm-line" data-storm="([^"]+)"', page))
     assert drawn == expected
     storms = {row["storm"] for row in csv.DictReader((ROOT / "static" / "data" / "hurricane-story-recovery.csv")
                                                        .open(encoding="utf-8"))}
-    assert f"one line per hurricane: {len(storms)} Gulf and Southeast storms" in home
-    assert 'role="img"' in home and "Half restored" in home and "Days after the peak" in home
+    assert (f"one line for each of the {len(expected)} storms with at least two reports in that window, out of "
+            f"{len(storms)} Gulf and Southeast hurricanes") in page
+    assert 'role="img"' in page and "Half restored" in page and "Days after the peak" in page
+    assert 'class="storm-line"' not in read(dist, "index.html")
 
 
 def test_chart_fails_the_build_without_its_csv(tmp_path):
@@ -67,20 +69,26 @@ def test_chart_fails_the_build_without_its_csv(tmp_path):
         (shutil.copytree if src.is_dir() else shutil.copyfile)(src, tmp_path / name)
     (tmp_path / "static" / "data" / "hurricane-story-recovery.csv").unlink()
     r = subprocess.run([BUILD_PYTHON, "build.py"], cwd=tmp_path, capture_output=True, text=True)
-    assert r.returncode != 0 and "home chart's data is missing" in (r.stdout + r.stderr)
+    assert r.returncode != 0 and "restoration chart's data is missing" in (r.stdout + r.stderr)
 
 
-def test_latest_is_newest_first_with_dates_and_bylines(dist):
-    home = read(dist, "index.html")
-    panel = home[home.index('id="latest-head"'):]
-    panel = panel[:panel.index("</ol>")]
-    rows = re.findall(r'<span class="latest-type">([^<]+)</span> · <time datetime="(\d{4}-\d{2}-\d{2})">'
-                      r'(\d{1,2} [A-Z][a-z]+ \d{4})</time></span>\s*<a href="[^"]+">[^<]+</a>\s*'
-                      r'<span class="latest-meta">By Timothy D\. Spivey</span>', panel)
-    assert len(rows) == 4 == panel.count("<li>")
-    dates = [r[1] for r in rows]
-    assert dates == sorted(dates, reverse=True)
-    assert {r[0] for r in rows} <= {"Essay", "Study", "Analysis", "Dataset"}
+def test_also_in_the_research_lists_the_briefs_and_the_newest_issue(dist):
+    """Phase 2c: the home page's "Also in the research" card replaces "Latest": the briefs from work.yaml, then the
+    newest non-draft Threshold Effects issue as "Article · <date>"."""
+    items = yaml.safe_load((ROOT / "content" / "work.yaml").read_text(encoding="utf-8"))
+    briefs = [w["url"] for w in items if w.get("format") == "Brief" and w.get("status") == "live"]
+    issues = []
+    for p in (ROOT / "content" / "threshold-effects").glob("*.md"):
+        meta = yaml.safe_load(p.read_text(encoding="utf-8-sig").split("---", 2)[1])
+        if not meta.get("draft"):
+            issues.append((int(meta["number"]), meta))
+    newest = max(issues, key=lambda x: x[0])[1]
+    card = read(dist, "index.html")
+    card = card[card.index('class="also-list"'):]
+    card = card[:card.index("</ul>")]
+    links = re.findall(r'<a href="([^"]+)">', card)
+    assert links == briefs + [f"/threshold-effects/no-{int(newest['number']):03d}/"]
+    assert re.search(r'Article · <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>', card)
 
 
 def test_sample_page_contents_match_the_plan_headings(dist):
