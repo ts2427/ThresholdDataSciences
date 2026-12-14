@@ -36,3 +36,10 @@ disallows `/dataPortal/`, where the Form 3 workbooks are.
 - Test request, 2026-12-14: `https://floridarevenue.com/dataPortal/GTA/Form%203/F3FY2025.xlsx` returned HTTP 200,
   an Excel 2007+ workbook of 154,668 bytes.
 - If the site ever refuses automated access, the work stops and the refusal is recorded here.
+
+## NOAA National Hurricane Center: HURDAT2 (read 2026-12-14)
+- Source: the Atlantic best-track file linked from https://www.nhc.noaa.gov/data/ ("hurdat2-1851-2025-092326.txt"),
+  used only for hurricane landfall dates and positions (the storm windows in `forecast_plan.md`).
+- robots.txt (https://www.nhc.noaa.gov/robots.txt): `User-agent: *` with an empty `Disallow`, so nothing is
+  disallowed. NOAA data are U.S. Government works.
+- Fetched once by `src/storms.py`, stored unchanged in `data/raw/`, with a row in `data/manifest.csv`.
