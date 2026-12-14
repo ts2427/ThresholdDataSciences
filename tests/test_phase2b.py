@@ -76,7 +76,8 @@ def test_also_in_the_research_lists_the_briefs_and_the_newest_issue(dist):
     """Phase 2c: the home page's "Also in the research" card replaces "Latest": the briefs from work.yaml, then the
     newest non-draft Threshold Effects issue as "Article · <date>"."""
     items = yaml.safe_load((ROOT / "content" / "work.yaml").read_text(encoding="utf-8"))
-    briefs = [w["url"] for w in items if w.get("format") == "Brief" and w.get("status") == "live"]
+    briefs = [w["url"] for w in items if w.get("format") == "Brief" and w.get("status") == "live"
+              and not w.get("draft")]                      # draft items are hidden (build.py load_work)
     issues = []
     for p in (ROOT / "content" / "threshold-effects").glob("*.md"):
         meta = yaml.safe_load(p.read_text(encoding="utf-8-sig").split("---", 2)[1])
