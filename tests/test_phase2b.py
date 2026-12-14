@@ -72,28 +72,23 @@ def test_chart_fails_the_build_without_its_csv(tmp_path):
     assert r.returncode != 0 and "restoration chart's data is missing" in (r.stdout + r.stderr)
 
 
-def test_also_in_the_research_lists_the_briefs_and_the_newest_issue(dist):
-    """Phase 2c: the home page's "Also in the research" card replaces "Latest": the briefs from work.yaml, then the
-    newest non-draft Threshold Effects issue as "Article · <date>"."""
-    items = yaml.safe_load((ROOT / "content" / "work.yaml").read_text(encoding="utf-8"))
-    briefs = [w["url"] for w in items if w.get("format") == "Brief" and w.get("status") == "live"
-              and not w.get("draft")]                      # draft items are hidden (build.py load_work)
-    issues = []
-    for p in (ROOT / "content" / "threshold-effects").glob("*.md"):
-        meta = yaml.safe_load(p.read_text(encoding="utf-8-sig").split("---", 2)[1])
-        if not meta.get("draft"):
-            issues.append((int(meta["number"]), meta))
-    newest = max(issues, key=lambda x: x[0])[1]
+def test_also_in_the_research_lists_the_featured_essay_and_all_research(dist):
+    """14 Dec: the home page's "Also in the research" card shows only the featured essay (site.yaml
+    home_featured_issue, No. 008) as "Article · No. 008", then a link to all research. The demonstrations are not
+    listed there: each practice column links its own."""
+    site = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
+    n = int(site["home_featured_issue"])
+    assert n == 8
     card = read(dist, "index.html")
     card = card[card.index('class="also-list"'):]
     card = card[:card.index("</ul>")]
     links = re.findall(r'<a href="([^"]+)">', card)
-    assert links == briefs + [f"/threshold-effects/no-{int(newest['number']):03d}/"]
-    site = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
+    assert links == [f"/threshold-effects/no-{n:03d}/", "/research/"]
+    assert "The Dashboard Is Green" in card
     if site.get("show_dates", True):                                       # the date shows only when dates are on
-        assert re.search(r'Article · <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>', card)
+        assert re.search(r'Article · No\. 008 · <time datetime="\d{4}-\d{2}-\d{2}">[A-Z][a-z]+ \d{1,2}, \d{4}</time>', card)
     else:
-        assert '<span class="m">Article</span>' in card and "<time" not in card
+        assert '<span class="m">Article · No. 008</span>' in card and "<time" not in card
 
 
 def test_sample_page_contents_match_the_plan_headings(dist):

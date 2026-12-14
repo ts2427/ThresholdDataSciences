@@ -11,7 +11,7 @@ method: >-
   low-income adult population, standard errors clustered by state with a
   multiplier bootstrap. The analysis plan, including the headline estimand,
   robustness checks and benchmarks, was written and committed before any
-  estimator was run. Sensitivity to pre-trend violations: HonestDiD
+  estimate was run. Sensitivity to pre-trend violations: HonestDiD
   relative-magnitudes bounds.
 data_sources:
   - name: "U.S. Census Bureau, American Community Survey 1-year Public Use Microdata Sample, 2009–2019 and 2021–2024 (Census Data API)"
@@ -172,3 +172,5 @@ The same design answers "did our change work?" for a price, a policy or a
 program rolled out to some places or groups before others: it separates
 the change you made from everything else that moved at the same time, and
 says how sure you can be.
+
+[This is the shape of an Impact Study (3–5 weeks) →](/services/#impact-evaluation)

@@ -25,8 +25,8 @@ content.
 
 ## Demonstrations
 
-Worked examples and analysis on this site are demonstrations built on public
-data. They are provided as is, without warranty of any kind,
+The demonstrations and the independent research on this site are built on
+public data. They are provided as is, without warranty of any kind,
 and are not advice for any particular situation. See the
 [disclaimer](/disclaimer/).
 

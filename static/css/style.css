@@ -1074,7 +1074,7 @@ h3 { font-size: 26px; font-weight: 600; }
 .questions .related a { color: var(--ink); }
 .type-label { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
-/* home: selected work */
+/* home: independent research (the study) */
 .selected { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: start; }
 .selected > .lead { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; }
 .selected > .lead h2 { margin: 0; }

@@ -96,7 +96,7 @@ method: >-
   low-income adult population, standard errors clustered by state with a
   multiplier bootstrap. The analysis plan, including the headline estimand,
   robustness checks and benchmarks, was written and committed before any
-  estimator was run. Sensitivity to pre-trend violations: HonestDiD
+  estimate was run. Sensitivity to pre-trend violations: HonestDiD
   relative-magnitudes bounds.
 data_sources:
   - name: "U.S. Census Bureau, American Community Survey 1-year Public Use Microdata Sample, 2009–2019 and 2021–2024 (Census Data API)"
@@ -248,6 +248,8 @@ The same design answers "did our change work?" for a price, a policy or a
 program rolled out to some places or groups before others: it separates
 the change you made from everything else that moved at the same time, and
 says how sure you can be.
+
+[This is the shape of an Impact Study (3–5 weeks) →](/services/#impact-evaluation)
 """
     (ANALYSIS / "medicaid-expansion-uninsured.md").write_text(body, encoding="utf-8")
 
@@ -299,7 +301,7 @@ draft: false
 title: "Who files the most severe-injury reports? It depends on how you count employers"
 date: {DATE}
 updated: {DATE}
-summary: "A worked data audit of OSHA's Severe Injury Reports: the raw file lists {n(nv['distinct_raw_employer_names'])} employer names; after removing duplicates, normalizing names and matching variants, it is about {n(final_by_name)} employers, and the top of the ranking changes completely. Counts of reports filed are not a safety ranking."
+summary: "A worked data audit of OSHA's Severe Injury Reports: the raw file lists {n(nv['distinct_raw_employer_names'])} employer names; after removing duplicates, normalizing names and matching variants, it is {n(final_by_name)} employers, and the ranking below the top spot changes. Counts of reports filed are not a safety ranking."
 method: >-
   Step by step, each step's effect reported: same-incident duplicates
   removed by a stated rule and confirmed by hand; employer names normalized
@@ -343,7 +345,7 @@ OSHA-approved State Plans are not included.** {n(fs0['naive_federalstate0_report
 undocumented `FederalState = 0` flag, mostly in State Plan states ({n(fs0['resolved_federalstate0_reports'])}
 after duplicates are removed, since one of the {a3['rows_removed']} duplicate reports carried
 the flag); they appear as a separate line wherever they matter. Reports dipped from
-{n(yr.get(2019, 0))} in 2019 to {n(yr.get(2020, 0))} in 2020, which reflects the pandemic, not a safety trend.
+{n(yr.get(2019, 0))} in 2019 to {n(yr.get(2020, 0))} in 2020, a drop that coincides with the pandemic; this file cannot say why.
 Everything below counts **reports filed**.
 
 ## Design
@@ -427,6 +429,8 @@ the results files are at
 Before a number like "reports per employer" drives a decision, I would find
 out what it is actually counting: the duplicates, the spellings, the
 definitions and the coverage — and say how much each one moves the answer.
+
+[This is the shape of a Data Snapshot Audit (2–3 weeks) →](/services/#data-audit)
 """
     (ANALYSIS / "osha-severe-injury-reports-audit.md").write_text(body, encoding="utf-8")
 

@@ -9,7 +9,7 @@ description: >-
   Spivey: impact evaluation, data and measurement audits, and forecasting and
   planning, in fixed-scope engagements, for decisions that will be scrutinized.
 series_description: >-
-  Threshold Effects — a numbered research series from Threshold Data Sciences
+  Threshold Effects — a numbered essay series from Threshold Data Sciences
   on regulation, disclosure, governance, and the organizational capacity that
   decides outcomes.
 
@@ -81,6 +81,9 @@ response_time: "two business days"
 # updated" lines and the hurricane report's pages (report.py), which keep theirs. Newest-first ordering, the RSS
 # feed, the sitemap and the JSON-LD (datePublished) still use the dates. true: every date shows as before.
 show_dates: false
+
+# The essay featured in the home page's "Also in the research" card (Threshold Effects issue number, 14 Dec).
+home_featured_issue: 8
 
 # Where the practice works: the home hero's name line and About (Tim, 13 Dec).
 service_area: "Based in Pensacola, Florida; working remotely"

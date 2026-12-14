@@ -391,7 +391,7 @@ def render_report(piece, deferred):
     common = dict(r=r, meters=meters, citation_meta=[], og_image_width=1200, og_image_height=630)
     render("report_story.html", f"analysis/{report.SLUG}/index.html", s=story, charts=chart_html, current="story",
            page_url=pages["story"], moved_stubs=stubs, redirect_json=redirect, cite_suffix="",
-           page_title=f"{piece['title']}: cell-site outages in Gulf hurricanes | {SITE['name']}",
+           page_title=f"{piece['title']}: cell-site outages in Gulf and Southeast hurricanes | {SITE['name']}",
            page_desc=piece["summary"], og_image=piece.get("og_image"), og_image_alt=piece.get("og_image_alt"),
            schema_extra=[article, dataset_node(piece)], **{**common, "citation_meta": citation_meta})
     page_node = lambda u, name: {"@type": "WebPage", "name": name, "url": base + u,  # noqa: E731
@@ -1022,12 +1022,14 @@ def main():
 
     # Home
     # Phase 2c (mockups_v4/HomeD): each question's related item is its home_card example (never one for a service
-    # with worked_example: false; checked above); "Also in the research" lists the briefs and the newest issue.
+    # with worked_example: false; checked above); "Also in the research" shows the featured essay (site.yaml
+    # home_featured_issue; the newest issue if unset or not published) and a link to all research (14 Dec).
     home_related = {w["question"]: w for w in work_live if w.get("home_card") and w["question"] not in hidden}
-    briefs = [w for w in work_live if w.get("format") == "Brief" and w.get("question") not in hidden]  # none for a hidden service
+    featured_issue = next((i for i in issues if i.get("number") == SITE.get("home_featured_issue")),
+                          issues[0] if issues else None)
     render("home.html", "index.html", **og("home", "Analysis you can defend."),
-           press=press, services=services, home_related=home_related, briefs=briefs,
-           latest_issue=issues[0] if issues else None, study=study,
+           press=press, services=services, home_related=home_related,
+           featured_issue=featured_issue, study=study,
            n_storms=story["values"]["n_storms"]["value"], storm_years=chart["years"], page_url="/")
 
     # Services
@@ -1099,14 +1101,7 @@ def main():
                    f"Threshold Effects issues in the {cat} category."))
         urls.append(cat_url)
 
-    # Analysis
-    render("analysis_index.html", "analysis/index.html",
-           pieces=analysis, page_url="/analysis/",
-           schema_extra=collection_node(
-               "Analysis", "/analysis/",
-               "Longer data work from Threshold Data Sciences: named "
-               "sources and visible methods notes."))
-    urls.append("/analysis/")
+    # Analysis pages (the /analysis/ index is a moved-page stub to /research/, 14 Dec; see the retired URLs below)
     deferred = []
     for piece in analysis:
         if piece.get("report"):
@@ -1128,6 +1123,7 @@ def main():
     # server-side redirects). Not in the sitemap.
     for old, new, label in (("/advisory/", "/services/", "Services"),
                             ("/work/", "/research/", "Research"),
+                            ("/analysis/", "/research/", "Research"),  # 14 Dec: it duplicated /research/
                             # renamed category (14 Dec): AI Governance -> Technology Governance
                             ("/threshold-effects/category/ai-governance/",
                              "/threshold-effects/category/technology-governance/", "Technology Governance")):

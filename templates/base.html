@@ -90,15 +90,7 @@
 {#- The closing band: home, Services and About give their own; the policy pages, the thanks and 404 pages, Contact and
     the report pages (no header button) have none. #}
 {% block closing_cta %}{% if self.header_cta()|trim and page_url not in ('/privacy/', '/terms/', '/disclaimer/', '/accessibility/') %}
-<section class="closing-band" aria-labelledby="close-head">
-  <div class="shell closing-inner">
-    <div>
-      <h2 id="close-head">Start with an introductory call.</h2>
-      <p>20 minutes, free. By the end you will know whether the question is one I can help with.</p>
-    </div>
-    <a class="btn btn-primary" href="/contact/">Request an introductory call</a>
-  </div>
-</section>
+{% include "_closing_band.html" %}
 {% endif %}{% endblock %}
 
 <footer class="site-footer">

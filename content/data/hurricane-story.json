@@ -328,7 +328,7 @@
   }
  ],
  "caveat": "These are provider-reported counts of cell sites out, in the counties the FCC listed for each storm. A site out is not the same as people without service, and in every storm the FCC's reports ended before every site was back.",
- "how_made": "The FCC's Disaster Information Reporting System status reports for 22 hurricanes and tropical storms, 2017–2026, were compiled (178 reports in scope; 174 with county rows in the study states; 916 counties). The county outage tables were linked to power outages (DOE EAGLE-I), storm wind fields (NOAA HURDAT2) and social vulnerability (CDC SVI 2022). Every county row was checked by script against a second, separately coded extraction and against the reports' printed totals. This work has not been peer reviewed.",
+ "how_made": "The FCC's Disaster Information Reporting System status reports for 22 Gulf and Southeast hurricanes, 2017–2026, were compiled (178 reports in scope; 174 with county rows in the study states; 916 counties). The county outage tables were linked to power outages (DOE EAGLE-I), storm wind fields (NOAA HURDAT2) and social vulnerability (CDC SVI 2022). Every county row was checked by script against a second, separately coded extraction and against the reports' printed totals. This work has not been peer reviewed.",
  "findings": [
   {
    "n": 1,

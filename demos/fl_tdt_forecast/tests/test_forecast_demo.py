@@ -136,3 +136,38 @@ def test_selection_follows_the_plan():
         best = g.mase.idxmin()
         want = best if g.loc[best, "mase"] < g.loc["seasonal_naive", "mase"] else "seasonal_naive"
         assert sel.loc[c, "method"] == want, c
+
+
+def test_annual_ranges():
+    """Annual ranges (an addition after the plan, docs/deviations.md): nine rows; every published range is ordered
+    and rests on at least 24 complete origins; a county under 24 has no range, only its total and the note; and
+    n_origins is the number of backtest origins whose 12 following months are all reported."""
+    from fl_tdt_forecast.src.annual_range import MIN_ORIGINS, complete_origin_ratios
+    t = pd.read_csv(RES / "forecast_fy2027_annual.csv", keep_default_na=True)
+    assert len(t) == 9 and t.county.is_unique
+    sel = pd.read_csv(RES / "selection.csv")
+    assert sorted(t.county) == sorted(sel.county)
+    ratios = complete_origin_ratios(pd.read_csv(RES / "backtest_forecasts.csv"), sel)
+    counts = ratios.groupby("county").size()
+    for r in t.itertuples():
+        assert r.n_origins == counts.get(r.county, 0), r.county
+        ranges = [r.lo95, r.lo80, r.hi80, r.hi95]
+        if r.n_origins >= MIN_ORIGINS:
+            assert r.lo95 <= r.lo80 <= r.hi80 <= r.hi95, r.county
+            assert not (isinstance(r.note, str) and r.note), r.county
+        else:
+            assert all(pd.isna(x) for x in ranges), r.county
+            assert r.note == f"not shown: {r.n_origins} complete origins, {MIN_ORIGINS} required", r.county
+    assert t.loc[t.county == "Taylor", "n_origins"].item() == 22
+
+
+def test_annual_miss_by_origin_year():
+    """The miss table (an addition after the plan) recomputes from the backtest, and its origins add up to each
+    county's complete origins in the annual-range file."""
+    from fl_tdt_forecast.src.annual_miss import miss_by_origin_year
+    stored = pd.read_csv(RES / "annual_miss_by_origin_year.csv")
+    fresh = miss_by_origin_year()
+    pd.testing.assert_frame_equal(stored, fresh, check_dtype=False)
+    annual = pd.read_csv(RES / "forecast_fy2027_annual.csv").set_index("county")["n_origins"]
+    assert stored.groupby("county")["n_origins"].sum().to_dict() == annual.to_dict()
+    assert (stored.min_miss_pct <= stored.median_miss_pct).all() and (stored.median_miss_pct <= stored.max_miss_pct).all()
