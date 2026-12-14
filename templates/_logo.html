@@ -1,6 +1,6 @@
 {#- The logo lockups (Phase 2c). Geometry and tracking come from logo.py, the same source the share images, the sample
     PDF and the icons use. The words are aria-hidden: the enclosing link or element carries the name. -#}
-{%- macro lockup_b(fg="#0F2338", size1=22, mark_size=38) -%}
+{%- macro lockup_b(fg="#0F2338", size1=30, mark_size=44) -%}
 <span class="lockup lockup-b">{{ logo.mark_svg(fg, mark_size) | safe }}<span class="words" aria-hidden="true"><span class="w1" style="font-size:{{ size1 }}px">Threshold</span><span class="w2" style="font-size:{{ (size1 * logo.B_RATIO) | round(2) }}px;letter-spacing:{{ logo.b_track_2() }}em">Data Sciences</span></span></span>
 {%- endmacro -%}
 {%- macro lockup_c(fg="#0F2338", size1=24, mark_size=32) -%}

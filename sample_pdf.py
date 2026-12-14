@@ -38,7 +38,7 @@ class _Doc(FPDF):
         self.set_xy(tx, y + 1.4)
         self.cell(0, 4.6, "THRESHOLD")
         self.set_text_color(*MUTED)
-        self.set_font("Sans", "", size2)
+        self.set_font("SansMedium", "", size2)
         self.set_char_spacing(logo.b_track_2() * size2)
         self.set_xy(tx, y + 6.4)
         self.cell(0, 2.2, "DATA SCIENCES")
@@ -66,6 +66,7 @@ def render(source: Path, out: Path, ttf) -> int:
         "Serif": {"": "source-serif-4-600.woff2", "B": "source-serif-4-700.woff2"},
         "Sans": {"": "ibm-plex-sans-400.woff2", "B": "ibm-plex-sans-600.woff2", "I": "ibm-plex-sans-400i.woff2",
                  "BI": "ibm-plex-sans-600.woff2"},
+        "SansMedium": {"": "ibm-plex-sans-500.woff2"},
         "Mono": {"": "ibm-plex-mono-400.woff2", "B": "ibm-plex-mono-500.woff2", "I": "ibm-plex-mono-400.woff2",
                  "BI": "ibm-plex-mono-500.woff2"},
     }.items():

@@ -86,8 +86,13 @@ def test_logo_partial_in_header_footer_and_share_images(dist):
     for part in (header, footer):                                          # the refined geometry, from logo.py
         assert re.sub(r' fill="[^"]+"/>', "", part).count(rects) >= 1
     assert f"letter-spacing:{logo.b_track_2()}em" in header
-    w1, w2 = logo.widths(22)
-    assert abs(w1 - w2) / w1 < 0.02                                         # the two lines match within 2%
+    # DATA SCIENCES at 0.42 of THRESHOLD's size, 0.38em, Plex Sans 500 (13 Dec; no width matching)
+    size2 = re.search(r'<span class="w2" style="font-size:([\d.]+)px;letter-spacing:([\d.]+)em">', header)
+    assert float(size2.group(1)) == round(30 * 0.42, 2) and float(size2.group(2)) == 0.38
+    assert 12 <= float(size2.group(1)) <= 13
+    assert (ROOT / "static" / "fonts" / "ibm-plex-sans-500.woff2").exists()
+    css = (ROOT / "static" / "css" / "style.css").read_text(encoding="utf-8")
+    assert re.search(r"\.lockup-b \.w2 \{[^}]*font-weight: 500", css) and re.search(r"\.lockup-c \.w2 \{[^}]*font-weight: 500", css)
     from PIL import Image
     with Image.open(dist / "static" / "img" / "og" / "page-home.png") as im:
         im = im.convert("RGB")
