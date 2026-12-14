@@ -53,14 +53,14 @@
         <p class="t"><a href="{{ w.url }}">{{ w.title }}</a></p>
         {% if w.what %}<p>{{ w.what }}</p>{% endif %}
         {% if w.methods %}<p class="m">{{ w.methods | join(" · ") }}</p>{% endif %}
-        <p class="small-note">Demonstration on public data, not client work.</p>
+        <p class="small-note">{{ site.demo_tag }}</p>
       </li>
       {% endfor %}
       {% if site.sample_page %}
       <li>
         <p class="m"><span class="type-label">Brief</span> · Sample deliverable</p>
         <p class="t"><a href="{{ site.sample_page }}">Sample deliverable: an analysis plan</a></p>
-        <p class="small-note">Demonstration on public data, not client work.</p>
+        <p class="small-note">{{ site.demo_tag }}</p>
       </li>
       {% endif %}
     </ul>

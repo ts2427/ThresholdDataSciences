@@ -42,7 +42,7 @@
       {% set ex = services_examples.get(s.question) %}
       {% if ex and s.worked_example is not sameas false %}
       <div class="example-box">
-        <p class="meta">Worked example · public data, not client work</p>
+        <p class="meta">{{ site.demo_tag }}</p>
         <h3>{{ ex.services_title or ex.title }}</h3>
         <p>{{ ex.services_line }}</p>
         <a class="text-link" href="{{ ex.url }}">{{ ex.link_text }}<span aria-hidden="true">&nbsp;&rarr;</span></a>
@@ -92,7 +92,7 @@
       <ul class="dash-list">
         <li>A written scope and fixed fee within three business days of the introductory call</li>
         <li>A midpoint check-in with early findings and any course correction</li>
-        <li>A written report, the reproducible code and a data dictionary</li>
+        <li>A written report (a findings memo for audits), the reproducible code and a data dictionary</li>
         <li>A 60-minute readout and 30 days of follow-up questions</li>
       </ul>
     </div>
@@ -116,7 +116,7 @@
   <div class="shell closing-inner">
     <div>
       <h2 id="close-head">Not sure where your project fits?</h2>
-      <p>That is what the introductory call is for. Twenty minutes, free.</p>
+      <p>That is what the introductory call is for. 20 minutes, free.</p>
     </div>
     <a class="btn btn-primary" href="/contact/">Book an introductory call</a>
   </div>

@@ -361,7 +361,7 @@ def methods_body(p: dict, story: dict, cite_html: str, version_lines: str, teste
     questions = "".join(f"<li>{md(q)}</li>" for q in story["plan_questions"])
     sec = {
         "download-and-cite": cite_html + _strip_h2(p["download-the-data"]) + p["para:Data and licenses."]
-        + (f'<p>The file descriptions, the codebook and the licence are in the data repository: '
+        + (f'<p>The file descriptions, the codebook and the license are in the data repository: '
            f'<a href="{DATA_REPO}/blob/{DATA_REF}/CODEBOOK.md">CODEBOOK.md</a>, '
            f'<a href="{DATA_REPO}/blob/{DATA_REF}/DATASHEET.md">DATASHEET.md</a> and '
            f'<a href="{DATA_REPO}/blob/{DATA_REF}/LICENSE-DATA.md">LICENSE-DATA.md</a>.</p>'),
