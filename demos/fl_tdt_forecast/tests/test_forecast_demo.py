@@ -81,10 +81,15 @@ def test_plan_predates_the_first_model_output():
     assert _plan_time() < started
     # With git history available, the plan's own commit also predates the model run, and contains no model output.
     repo = HERE.parents[1]
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=repo, capture_output=True, text=True)
+    if shallow.returncode != 0 or shallow.stdout.strip() == "true":
+        # In a shallow clone every file looks as if it was added in the one commit present, so the history check
+        # would compare the wrong commit. The plan's stated timestamp has already been checked above.
+        pytest.skip("shallow clone: no git history for the plan's commit")
     log = subprocess.run(["git", "log", "--diff-filter=A", "--format=%H %cI", "--",
                           "demos/fl_tdt_forecast/docs/forecast_plan.md"], cwd=repo, capture_output=True, text=True)
     if log.returncode != 0 or not log.stdout.strip():
-        pytest.skip("no git history for the plan (shallow clone)")
+        pytest.fail("the plan's adding commit was not found in the git history")
     sha, when = log.stdout.strip().splitlines()[-1].split()
     assert datetime.fromisoformat(when) < started
     files = subprocess.run(["git", "show", "--name-only", "--format=", sha], cwd=repo, capture_output=True,
