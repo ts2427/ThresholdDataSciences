@@ -19,11 +19,11 @@
     <ul class="issue-list">
       {% for p in pieces %}
       <li class="issue-row">
-        <span class="issue-no"><time datetime="{{ p.iso_date }}">{{ p.iso_date[:4] }}</time></span>
+        <span class="issue-no">{% if site.show_dates %}<time datetime="{{ p.iso_date }}">{{ p.iso_date[:4] }}</time>{% endif %}</span>
         <div>
           {% include "_demo_tag.html" %}
           <h2 class="issue-title"><a href="{{ p.url }}">{{ p.title }}</a></h2>
-          <p class="issue-line"><time datetime="{{ p.iso_date }}">{{ p.display_date }}</time></p>
+          {% if site.show_dates %}<p class="issue-line"><time datetime="{{ p.iso_date }}">{{ p.display_date }}</time></p>{% endif %}
           <p class="issue-summary">{{ p.summary }}</p>
         </div>
       </li>

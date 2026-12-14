@@ -441,6 +441,10 @@ SITE["year"] = date.today().year
 # Production only: the deploy workflow sets SITE_ENV=production. Local builds, previews, audits and tests leave
 # the Google Analytics tag out (templates/_analytics.html), so they never send hits to the live property.
 SITE["production"] = os.environ.get("SITE_ENV") == "production"
+# Dates on pages (site.yaml show_dates; absent = shown). When false, no page shows a date or "Last updated" line
+# except the policy pages (their own text) and the hurricane report's pages (report.py). Ordering, the RSS feed, the
+# sitemap and the JSON-LD still use the dates.
+SITE["show_dates"] = bool(SITE.get("show_dates", True))
 
 if not SITE.get("contact_email") and not SITE.get("contact_form_action"):
     print("=" * 70)
@@ -945,7 +949,7 @@ def main():
                        '<span aria-hidden="true">&nbsp;&rarr;</span></a></p>')
     research = load_yaml(CONTENT / "research.yaml") or []
     research_html = env.get_template("_research_list.html").render(
-        research=research)
+        research=research, site=SITE)
     for page in pages.values():
         page["body"] = page["body"].replace("<p>[research-list]</p>",
                                             research_html).replace("<p>[sample-pdf]</p>", sample_link)

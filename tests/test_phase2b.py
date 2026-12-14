@@ -88,7 +88,11 @@ def test_also_in_the_research_lists_the_briefs_and_the_newest_issue(dist):
     card = card[:card.index("</ul>")]
     links = re.findall(r'<a href="([^"]+)">', card)
     assert links == briefs + [f"/threshold-effects/no-{int(newest['number']):03d}/"]
-    assert re.search(r'Article · <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>', card)
+    site = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
+    if site.get("show_dates", True):                                       # the date shows only when dates are on
+        assert re.search(r'Article · <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]+ \d{4}</time>', card)
+    else:
+        assert '<span class="m">Article</span>' in card and "<time" not in card
 
 
 def test_sample_page_contents_match_the_plan_headings(dist):

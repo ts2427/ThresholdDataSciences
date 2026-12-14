@@ -14,7 +14,7 @@
         {% for s in services %}<a href="#{{ s.slug }}">{{ s.question }}</a>{% endfor %}
         <a href="#ways-in">Ways to start</a>
       </nav>
-      {% if updated %}<p class="last-updated">Last updated: <time datetime="{{ updated }}">{{ updated | display_date }}</time></p>{% endif %}
+      {% if updated and site.show_dates %}<p class="last-updated">Last updated: <time datetime="{{ updated }}">{{ updated | display_date }}</time></p>{% endif %}
     </div>
   </div>
 </section>

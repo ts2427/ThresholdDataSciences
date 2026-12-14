@@ -3,7 +3,7 @@
   {% for r in research | sort(attribute="year") %}
   <li>
     {% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}<span class="pub-title">{{ r.title }}</span>{% endif %}
-    <span>{{ r.venue }}, <time datetime="{{ r.year }}">{{ r.year }}</time>{% if r.coauthors %} · with {{ r.coauthors }}{% endif %}</span>
+    <span>{{ r.venue }}{% if site.show_dates %}, <time datetime="{{ r.year }}">{{ r.year }}</time>{% endif %}{% if r.coauthors %} · with {{ r.coauthors }}{% endif %}</span>
   </li>
   {% endfor %}
 </ul>
