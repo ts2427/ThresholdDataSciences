@@ -120,8 +120,28 @@ For July 2026 to June 2027, Florida's 2026–27 fiscal year:
 - **Citrus County:** about **$3.27 million**, against $2.98 million collected in 2025–26. March 2027: $356,000 (80%
   range $229,000 to $584,000; 95% range $182,000 to $726,000).
 
-The ranges are for each month. The range for the year's total is not the sum of the monthly ranges, and it is not
-reported here.
+The ranges above are for each month. For the year's total there is also an annual range, an addition made
+after the plan ([recorded in the deviations file](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/deviations.md)): it takes how far each past 12-month total landed from
+its forecast in the backtest and applies that spread to this year's forecast total, rather than adding up the
+monthly ranges. Lee: 80% range $46.44 million to $77.60 million; 95% range $32.50 million to $89.36 million. Collier: 80% range $54.77 million to $85.82 million; 95% range $50.12 million to $97.52 million. Citrus: 80% range $2.84 million to $3.92 million; 95% range $2.70 million to $4.24 million. Where a method ran low or
+high in the backtest, the annual range shifts with it. For Collier, the seasonal naive method ran about 9.5% low,
+so its 80% range lies entirely above the forecast. The past 12-month windows overlap (consecutive ones share 11
+months), so these ranges rest on about four to five independent years. A county needs at least 24 complete past
+windows for a range; Taylor has 22, so its range is not shown.
+
+| County | Method | Forecast total | 80% range | 95% range | Complete origins |
+|---|---|---|---|---|---|
+| Franklin | Seasonal naive | $2.98 million | $2.75 million to $4.96 million | $2.69 million to $5.27 million | 55 |
+| Wakulla | ETS | $334,800 | $315,900 to $467,000 | $291,600 to $530,500 | 55 |
+| Jefferson | ETS | $79,900 | $63,000 to $114,700 | $48,000 to $168,800 | 55 |
+| Taylor | Seasonal naive | $657,500 | not shown: 22 complete origins, 24 required | — | 22 |
+| Dixie | ETS | $119,400 | $98,900 to $142,900 | $97,000 to $150,100 | 55 |
+| Levy | ETS | $666,900 | $549,000 to $728,300 | $488,200 to $867,200 | 55 |
+| Citrus | ETS | $3.27 million | $2.84 million to $3.92 million | $2.70 million to $4.24 million | 55 |
+| Lee | ETS | $59.15 million | $46.44 million to $77.60 million | $32.50 million to $89.36 million | 31 |
+| Collier | Seasonal naive | $53.98 million | $54.77 million to $85.82 million | $50.12 million to $97.52 million | 43 |
+
+The annual ranges are also in [forecast_fy2027_annual.csv](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/results/forecast_fy2027_annual.csv).
 
 [figure:fig-1]
 
@@ -187,6 +207,9 @@ to be a true zero or a county's tax rate changed in the window.
   [demos/fl_tdt_forecast](https://github.com/ts2427/ThresholdDataSciences/tree/main/demos/fl_tdt_forecast)
 - The analysis plan, committed before any model was fitted:
   [forecast_plan.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/forecast_plan.md)
+- The annual ranges, added after the plan:
+  [forecast_fy2027_annual.csv](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/results/forecast_fy2027_annual.csv) and the method in
+  [deviations.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/deviations.md)
 - The data audit, including the completeness rule:
   [data_audit.md](https://github.com/ts2427/ThresholdDataSciences/blob/main/demos/fl_tdt_forecast/docs/data_audit.md)
 
