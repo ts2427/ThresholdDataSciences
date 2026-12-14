@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/static/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Threshold Effects"
         href="{{ site.base_url }}/threshold-effects/feed.xml">
   <link rel="stylesheet" href="/static/css/style.css">
@@ -33,10 +34,7 @@
   {% include "_analytics.html" %}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-{%- macro mark(fg) -%}
-<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="41" width="27" height="7" fill="{{ fg }}"/><rect x="29" y="16" width="7" height="32" fill="#C7621B"/><rect x="36" y="16" width="26" height="7" fill="{{ fg }}"/></svg>
-{%- endmacro %}
+{%- from "_logo.html" import lockup_b, lockup_c %}
 {%- set research_current = page_url.startswith('/research') or page_url.startswith('/analysis') or page_url.startswith('/threshold-effects') %}
 {%- set nav = [("/services/", "Services", page_url.startswith('/services')),
                ("/research/", "Research", research_current),
@@ -44,8 +42,9 @@
                ("/about/", "About", page_url.startswith('/about'))] %}
 
 <header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="shell header-inner">
-    <a class="brand" href="/">{{ mark("#FFFFFF") }}<span class="brand-word">Threshold Data Sciences</span></a>
+    <a class="brand" href="/" aria-label="Threshold Data Sciences, home">{{ lockup_b() }}{{ lockup_c() }}</a>
     <nav aria-label="Main" class="nav-wrap">
       <ul class="site-nav">
         {% for href, label, current in nav %}<li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
@@ -71,6 +70,13 @@
     panel.setAttribute("data-open", open ? "true" : "false");
   }
   button.addEventListener("click", function () { set(button.getAttribute("aria-expanded") !== "true"); });
+  // The header is sticky: a focused element whose top would sit under it scrolls to just below it (WCAG 2.4.11).
+  var header = document.querySelector(".site-header");
+  document.addEventListener("focusin", function (e) {
+    if (!header || header.contains(e.target)) return;
+    var h = header.getBoundingClientRect().bottom, r = e.target.getBoundingClientRect();
+    if (r.top < h && r.bottom > 0) window.scrollBy(0, r.top - h - 8);
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") { set(false); button.focus(); }
   });
@@ -100,7 +106,7 @@
     {% include "_step.html" %}
     <nav aria-label="Footer" class="footer-grid">
       <div class="footer-brand">
-        <p class="footer-brand-name">{{ mark("#FFFFFF") }}<span>Threshold Data Sciences</span></p>
+        <p class="footer-brand-name on-dark">{{ lockup_b("#FFFFFF", 24, 40) }}<span class="visually-hidden">Threshold Data Sciences</span></p>
         <p>Independent analytics practice of Timothy&nbsp;D.&nbsp;Spivey.</p>
         {% if site.contact_email %}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>{% endif %}
       </div>
@@ -133,7 +139,7 @@
         </ul>
       </div>
     </nav>
-    <p class="footer-fine"><span>&copy; {{ site.year }} Threshold Data Sciences</span><span class="footer-legal">{{ site.legal_line }}</span></p>
+    <p class="footer-fine"><span class="footer-legal">{{ site.legal_line }}</span><span>&copy; {{ site.year }} Threshold Data Sciences</span></p>
   </div>
 </footer>
 </body>

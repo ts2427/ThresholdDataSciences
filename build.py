@@ -28,6 +28,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import figures as figlib
 import page_guard
 import report
+import logo
 import report_charts
 import site_extras
 
@@ -45,6 +46,7 @@ env = Environment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
+env.globals["logo"] = logo  # the mark and lockups (templates/_logo.html)
 
 
 # ---------------------------------------------------------------- helpers ----
@@ -1162,7 +1164,7 @@ def main():
     # Pages requires it there to keep the custom domain across deploys).
     shutil.copytree(STATIC, DIST / "static",
                     ignore=shutil.ignore_patterns("CNAME"))
-    for fav in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
+    for fav in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "favicon.ico"):
         src = STATIC / "img" / fav
         if src.exists():
             shutil.copy(src, DIST / fav)
