@@ -822,7 +822,8 @@ def build_rss(issues):
 
 def build_sitemap(urls):
     base = SITE["base_url"]
-    entries = "".join(f"<url><loc>{base}{u}</loc></url>" for u in urls)
+    lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%d")  # the build date, for every URL (14 Dec)
+    entries = "".join(f"<url><loc>{base}{u}</loc><lastmod>{lastmod}</lastmod></url>" for u in urls)
     write(
         "sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n'
