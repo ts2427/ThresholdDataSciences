@@ -1,0 +1,275 @@
+{
+  "generated_utc_started": "2026-12-14T14:40:56Z",
+  "generated_utc": "2026-12-14T14:47:38Z",
+  "plan": "docs/forecast_plan.md",
+  "usable_counties": [
+    "Franklin",
+    "Wakulla",
+    "Jefferson",
+    "Taylor",
+    "Dixie",
+    "Levy",
+    "Citrus",
+    "Lee",
+    "Collier"
+  ],
+  "origins": [
+    "2020-12",
+    "2025-06",
+    55
+  ],
+  "selection": [
+    {
+      "county": "Franklin",
+      "method": "seasonal_naive",
+      "mase": 2.043883853487348,
+      "mase_seasonal_naive": 2.043883853487348,
+      "mase_ratio_to_naive": 1.0,
+      "bias_pct": -6.534277844047535,
+      "coverage80": 0.8409090909090909,
+      "coverage95": 0.9590909090909091,
+      "calibrated80": true,
+      "calibrated95": true
+    },
+    {
+      "county": "Wakulla",
+      "method": "ets",
+      "mase": 1.2930892891505916,
+      "mase_seasonal_naive": 1.3478976116710177,
+      "mase_ratio_to_naive": 0.9593379185140932,
+      "bias_pct": -5.110216316411401,
+      "coverage80": 0.8560606060606061,
+      "coverage95": 0.9136363636363637,
+      "calibrated80": true,
+      "calibrated95": true
+    },
+    {
+      "county": "Jefferson",
+      "method": "ets",
+      "mase": 1.4962273721123474,
+      "mase_seasonal_naive": 1.9041609609487788,
+      "mase_ratio_to_naive": 0.7857672764002198,
+      "bias_pct": 1.899236292537372,
+      "coverage80": 0.7742424242424243,
+      "coverage95": 0.8878787878787879,
+      "calibrated80": true,
+      "calibrated95": false
+    },
+    {
+      "county": "Taylor",
+      "method": "seasonal_naive",
+      "mase": 1.402358863156262,
+      "mase_seasonal_naive": 1.402358863156262,
+      "mase_ratio_to_naive": 1.0,
+      "bias_pct": -6.465297239954786,
+      "coverage80": 0.8616666666666667,
+      "coverage95": 0.9533333333333334,
+      "calibrated80": true,
+      "calibrated95": true
+    },
+    {
+      "county": "Dixie",
+      "method": "ets",
+      "mase": 1.3783171126931542,
+      "mase_seasonal_naive": 1.4602918102373796,
+      "mase_ratio_to_naive": 0.943864166757944,
+      "bias_pct": 1.525509478430923,
+      "coverage80": 0.896969696969697,
+      "coverage95": 0.9954545454545455,
+      "calibrated80": false,
+      "calibrated95": false
+    },
+    {
+      "county": "Levy",
+      "method": "ets",
+      "mase": 1.595994745974523,
+      "mase_seasonal_naive": 1.706172476330468,
+      "mase_ratio_to_naive": 0.9354240372034903,
+      "bias_pct": 8.444690120856714,
+      "coverage80": 0.8984848484848484,
+      "coverage95": 0.9742424242424242,
+      "calibrated80": false,
+      "calibrated95": true
+    },
+    {
+      "county": "Citrus",
+      "method": "ets",
+      "mase": 1.2883904052628505,
+      "mase_seasonal_naive": 1.401255595852594,
+      "mase_ratio_to_naive": 0.9194542445191302,
+      "bias_pct": -0.5722225074799968,
+      "coverage80": 0.9454545454545454,
+      "coverage95": 0.9863636363636363,
+      "calibrated80": false,
+      "calibrated95": false
+    },
+    {
+      "county": "Lee",
+      "method": "ets",
+      "mase": 2.0598779659721203,
+      "mase_seasonal_naive": 2.6383684447487146,
+      "mase_ratio_to_naive": 0.7807393126126888,
+      "bias_pct": 18.941673792941295,
+      "coverage80": 0.85062893081761,
+      "coverage95": 0.9465408805031447,
+      "calibrated80": true,
+      "calibrated95": true
+    },
+    {
+      "county": "Collier",
+      "method": "seasonal_naive",
+      "mase": 1.5941446496889682,
+      "mase_seasonal_naive": 1.5941446496889682,
+      "mase_ratio_to_naive": 1.0,
+      "bias_pct": -9.54518024913574,
+      "coverage80": 0.9182098765432098,
+      "coverage95": 0.9753086419753086,
+      "calibrated80": false,
+      "calibrated95": true
+    }
+  ],
+  "forecast_total_fy2027": {
+    "Franklin": {
+      "forecast": 2977414.630200001
+    },
+    "Wakulla": {
+      "forecast": 334787.91042193776
+    },
+    "Jefferson": {
+      "forecast": 79938.54874143604
+    },
+    "Taylor": {
+      "forecast": 657467.0
+    },
+    "Dixie": {
+      "forecast": 119389.08834044561
+    },
+    "Levy": {
+      "forecast": 666895.0364153397
+    },
+    "Citrus": {
+      "forecast": 3269922.2119966103
+    },
+    "Lee": {
+      "forecast": 59149772.14105135
+    },
+    "Collier": {
+      "forecast": 53976492.56000002
+    }
+  },
+  "scenario": [
+    {
+      "county": "Franklin",
+      "baseline_total": 2977414.630200001,
+      "change_p25": -31341.43421844321,
+      "change_p25_pct": -1.0526392226512946,
+      "change_median": 19071.16979597909,
+      "change_median_pct": 0.6405278459553357,
+      "change_p75": 52652.49867898924,
+      "change_p75_pct": 1.7683965862508182
+    },
+    {
+      "county": "Wakulla",
+      "baseline_total": 334787.91042193776,
+      "change_p25": -3866.983165963681,
+      "change_p25_pct": -1.1550546019090324,
+      "change_median": 2432.6972939219395,
+      "change_median_pct": 0.7266383337606123,
+      "change_p75": 6611.983085633684,
+      "change_p75_pct": 1.9749766582970432
+    },
+    {
+      "county": "Jefferson",
+      "baseline_total": 79938.54874143604,
+      "change_p25": -1086.71833508133,
+      "change_p25_pct": -1.3594421617489674,
+      "change_median": 813.8961528162481,
+      "change_median_pct": 1.018152275254362,
+      "change_p75": 2069.9720589435965,
+      "change_p75_pct": 2.5894541388773415
+    },
+    {
+      "county": "Taylor",
+      "baseline_total": 657467.0,
+      "change_p25": -10651.871440824003,
+      "change_p25_pct": -1.6201378078023694,
+      "change_median": 2507.0376924635643,
+      "change_median_pct": 0.38131764673566343,
+      "change_p75": 11324.162604770503,
+      "change_p75_pct": 1.722392546663255
+    },
+    {
+      "county": "Dixie",
+      "baseline_total": 119389.08834044561,
+      "change_p25": -1470.506333544171,
+      "change_p25_pct": -1.231692405047041,
+      "change_median": 517.3817216576463,
+      "change_median_pct": 0.4333576282803159,
+      "change_p75": 1848.2329353970777,
+      "change_p75_pct": 1.5480752563640685
+    },
+    {
+      "county": "Levy",
+      "baseline_total": 666895.0364153397,
+      "change_p25": -6719.844416622439,
+      "change_p25_pct": -1.0076314936669204,
+      "change_median": 4153.873752178061,
+      "change_median_pct": 0.6228676966177095,
+      "change_p75": 11377.103482947054,
+      "change_p75_pct": 1.7059811307189632
+    },
+    {
+      "county": "Citrus",
+      "baseline_total": 3269922.2119966103,
+      "change_p25": -37362.471129583646,
+      "change_p25_pct": -1.1426103958225406,
+      "change_median": 15083.92652360431,
+      "change_median_pct": 0.4612931301015287,
+      "change_p75": 50067.37012875673,
+      "change_p75_pct": 1.5311486598999449
+    },
+    {
+      "county": "Lee",
+      "baseline_total": 59149772.14105135,
+      "change_p25": -443231.8569862516,
+      "change_p25_pct": -0.7493382323253923,
+      "change_median": 250165.10521810947,
+      "change_median_pct": 0.4229350277488033,
+      "change_p75": 711101.3012659324,
+      "change_p75_pct": 1.2022046332996965
+    },
+    {
+      "county": "Collier",
+      "baseline_total": 53976492.56000002,
+      "change_p25": -316224.53326209926,
+      "change_p25_pct": -0.585856024102688,
+      "change_median": 222592.9691467417,
+      "change_median_pct": 0.41238872440499613,
+      "change_p75": 581480.4231560804,
+      "change_p75_pct": 1.0772845651460392
+    }
+  ],
+  "shortfall_profile": [
+    {
+      "window_month": 0,
+      "n": 12,
+      "p25": -0.05928949555078366,
+      "median": -0.03995826334133498,
+      "p75": -0.023619981178680045
+    },
+    {
+      "window_month": 1,
+      "n": 13,
+      "p25": -0.1518380564302175,
+      "median": -0.012404101223681045,
+      "p75": 0.07759047993030427
+    },
+    {
+      "window_month": 2,
+      "n": 15,
+      "p25": 0.03582499314137751,
+      "median": 0.13471293010221808,
+      "p75": 0.19931864606323907
+    }
+  ]
+}
