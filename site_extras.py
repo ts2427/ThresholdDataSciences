@@ -1,12 +1,11 @@
 """Phase 2b (direction C) build helpers, kept out of build.py so its changes stay small.
 
-- recovery_chart(): the home hero's chart, an inline SVG drawn from static/data/hurricane-story-recovery.csv
+- recovery_chart(): the restoration chart (the Research page's illustration since Phase 2c), an inline SVG drawn from static/data/hurricane-story-recovery.csv
   (read-only here; it is written by the hurricane report's release) and the storm years in
   static/data/hurricane-story-peaks.csv. A missing CSV stops the build: never an empty chart.
-- latest_items(): the home page's "Latest" list, newest first, from issues, dated analysis pages and the dataset release.
 - last_updated(): the latest commit date of a page's content files (None on a shallow clone, where git dates are wrong).
 - plan_contents(): the sample analysis plan's own section headings, with their page numbers in the PDF.
-- og_card(): a 1200x630 share image (Ink, white mark and name, the page title in Source Serif 4, an orange step).
+- og_card(): a 1200x630 share image (Paper, lockup B, the page title in Source Serif 4; the rise is the only colour).
 """
 import csv
 import re
@@ -17,9 +16,10 @@ from pathlib import Path
 W, H = 560, 340
 X0, X1, Y0, Y1 = 44, 544, 300, 16      # plot area: x for days 0..14, y for 0..100 %
 DAYS = 14
-LINE = "rgba(255,255,255,0.55)"
-GRID = "rgba(255,255,255,0.12)"
-LABEL = "rgba(255,255,255,0.7)"
+# On a white ground (Phase 2c): Ink lines, Ink gridlines, Muted labels
+LINE = "rgba(15,35,56,0.5)"
+GRID = "rgba(15,35,56,0.12)"
+LABEL = "#51626F"
 SIGNAL = "#C7621B"
 FONT = "IBM Plex Sans, sans-serif"
 
@@ -35,8 +35,8 @@ def _y(pct: float) -> float:
 def recovery_chart(recovery_csv: Path, peaks_csv: Path, study_url: str) -> dict:
     """Return {"svg", "caption_html", "n_storms", "n_lines", "years"} for the hero chart."""
     if not recovery_csv.exists():
-        raise SystemExit(f"BUILD FAILED: the home chart's data is missing: {recovery_csv}. "
-                         "It comes with the hurricane report's release (static/data/); the home page is not built "
+        raise SystemExit(f"BUILD FAILED: the restoration chart's data is missing: {recovery_csv}. "
+                         "It comes with the hurricane report's release (static/data/); the Research page is not built "
                          "with an empty chart.")
     series: dict = {}
     with recovery_csv.open(encoding="utf-8") as f:
@@ -60,7 +60,7 @@ def recovery_chart(recovery_csv: Path, peaks_csv: Path, study_url: str) -> dict:
     y50 = _y(50)
     parts.append(f'<line x1="{X0}" x2="{X1}" y1="{y50:.1f}" y2="{y50:.1f}" stroke="{SIGNAL}" stroke-width="2" '
                  'stroke-dasharray="6 5"/>')
-    parts.append(f'<text x="{X1}" y="{y50 - 8:.1f}" text-anchor="end" font-size="12" font-weight="600" fill="#FFFFFF" '
+    parts.append(f'<text x="{X1}" y="{y50 - 8:.1f}" text-anchor="end" font-size="12" font-weight="600" fill="#0F2338" '
                  f'font-family="{FONT}">Half restored</text>')
     n_lines = 0
     for storm, pts in series.items():
@@ -77,14 +77,15 @@ def recovery_chart(recovery_csv: Path, peaks_csv: Path, study_url: str) -> dict:
     parts.append(f'<text x="{(X0 + X1) / 2:.1f}" y="338" text-anchor="middle" font-size="12" fill="{LABEL}" '
                  f'font-family="{FONT}">Days after the peak</text>')
     n = len(series)
-    label = (f"Line chart: share of peak cell-site outages restored in the days after the peak, one line for each "
-             f"of {n} Gulf and Southeast hurricanes, {y_lo} to {y_hi}, from 0 to {DAYS} days. A dashed line marks "
-             "half restored.")
+    label = (f"Line chart: share of peak cell-site outages restored in the {DAYS} days after each storm's peak, one line "
+             f"for each of the {n_lines} storms with at least two reports in that window, out of {n} Gulf and Southeast "
+             f"hurricanes, {y_lo} to {y_hi}. A dashed line marks half restored.")
     svg = (f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{escape(label)}">'
            + "".join(parts) + "</svg>")
-    caption = (f"Share of peak cell-site outages restored, one line per hurricane: {n} Gulf and Southeast storms, "
-               f"{y_lo}–{y_hi}. From <a href=\"{escape(study_url)}\">When the Network Goes Dark</a>, an open study "
-               "and dataset.")
+    caption = (f"Share of peak cell-site outages restored in the {DAYS} days after each storm's peak: one line for each "
+               f"of the {n_lines} storms with at least two reports in that window, out of {n} Gulf and Southeast "
+               f"hurricanes, {y_lo}–{y_hi}. From <a href=\"{escape(study_url)}\">When the Network Goes Dark</a>, an "
+               "open study and dataset.")
     return {"svg": svg, "caption_html": caption, "n_storms": n, "n_lines": n_lines, "years": (y_lo, y_hi)}
 
 

@@ -1033,9 +1033,12 @@ def main():
     # Research (Phase 2: was /work/, which now redirects here)
     render("work.html", "research/index.html", **og("research", "Research: open studies, data audits and essays"),
            updated=site_extras.last_updated(HERE, ["content/work.yaml", "content/analysis", "content/threshold-effects"]),
-           live=[w for w in work_live if not study or w.get("url") != study["url"]],
+           live=[{**w, "iso_date": next((p["iso_date"] for p in analysis if p["url"] == w.get("url")), None),
+                  "display_date": next((p["display_date"] for p in analysis if p["url"] == w.get("url")), None)}
+                 for w in work_live if not study or w.get("url") != study["url"]],
            in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
-           study=study, issues=issues[:3], page_url="/research/",
+           study=study, chart=chart, issues=issues, publications=sorted(research, key=lambda r: -int(r["year"])),
+           page_url="/research/",
            schema_extra=collection_node(
                "Research", "/research/",
                "Studies, analyses and writing on public data from Threshold Data Sciences."))
