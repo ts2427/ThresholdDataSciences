@@ -793,3 +793,114 @@ def map_chart(fig, rows):
 
 RENDERERS.update({"multiples": multiples_chart, "heatmap": heatmap_chart,
                   "calibration": calibration_chart, "map": map_chart})
+
+
+# ======================================================================
+# Chart types added for the Forecasting & Planning demonstration (2026-12-14).
+# Appended only: nothing above this line changed. Data in Ink and Slate; Signal
+# once per chart, for a line (never for text). Each SVG carries <title> and <desc>.
+# ======================================================================
+
+def _money(v):
+    """Dollar axis labels: $1.2M, $850K, $0."""
+    v = float(v)
+    if abs(v) >= 1e6:
+        return f"${v / 1e6:.1f}M"
+    if abs(v) >= 1e3:
+        return f"${v / 1e3:.0f}K"
+    return f"${v:.0f}"
+
+
+def fan_chart(fig, rows):
+    """A forecast fan: reported months (column `actual`) as an Ink line, then the forecast (`forecast`) as a Slate
+    line inside its 95% (`lo95`, `hi95`) and 80% (`lo80`, `hi80`) ranges, shaded Slate. One vertical Signal line
+    marks where the forecast starts. Rows are months in order (column `date`, YYYY-MM-DD); a row has either an
+    actual or a forecast. Direct labels; no legend."""
+    W, H, LM, RM, TOP, BOT = 720, 340, 70, 96, 24, 44
+    plot_w, plot_h = W - LM - RM, H - TOP - BOT
+    n = len(rows)
+    vals = [_num(r[c]) for r in rows for c in ("actual", "forecast", "hi95", "lo95") if str(r.get(c, "")).strip()]
+    vmax = max(vals) * 1.05
+    ticks = _ticks(vmax, 4)
+    vmax = max(vmax, ticks[-1])
+
+    def X(i):
+        return LM + plot_w * i / max(1, n - 1)
+
+    def Y(v):
+        return TOP + plot_h * (1 - _num(v) / vmax)
+
+    p = [_svg_open_described(W, H, fig)]
+    for t in ticks:
+        p.append(f'<line x1="{LM}" y1="{Y(t):.1f}" x2="{W - RM}" y2="{Y(t):.1f}" stroke="{RULE}" stroke-width="1"/>')
+        p.append(_text(LM - 8, Y(t) + 4, _money(t), 11, "end", fill=MUTED))
+    fc = [i for i, r in enumerate(rows) if str(r.get("forecast", "")).strip()]
+    act = [i for i, r in enumerate(rows) if str(r.get("actual", "")).strip()]
+    for lo, hi, op in (("lo95", "hi95", 0.14), ("lo80", "hi80", 0.28)):
+        top = " ".join(f"{X(i):.1f},{Y(rows[i][hi]):.1f}" for i in fc)
+        bot = " ".join(f"{X(i):.1f},{Y(rows[i][lo]):.1f}" for i in reversed(fc))
+        p.append(f'<polygon points="{top} {bot}" fill="{SLATE}" fill-opacity="{op}"/>')
+    if act:  # a month with no reported figure breaks the line rather than being bridged
+        d = " ".join(f"{'M' if k == 0 or act[k - 1] != i - 1 else 'L'}{X(i):.1f} {Y(rows[i]['actual']):.1f}"
+                     for k, i in enumerate(act))
+        p.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="2"/>')
+    if fc:
+        d = " ".join(f"{'M' if k == 0 else 'L'}{X(i):.1f} {Y(rows[i]['forecast']):.1f}" for k, i in enumerate(fc))
+        p.append(f'<path d="{d}" fill="none" stroke="{SLATE}" stroke-width="2.5"/>')
+        x0 = (X(fc[0]) + X(fc[0] - 1)) / 2 if fc[0] > 0 else X(fc[0])
+        p.append(f'<line x1="{x0:.1f}" y1="{TOP - 6}" x2="{x0:.1f}" y2="{H - BOT}" stroke="{SIGNAL}" stroke-width="2"/>')
+        p.append(_text(x0 + 6, TOP + 4, fig.get("start_label", "forecast starts"), 11, fill=INK))
+        last = fc[-1]
+        p.append(_text(X(last) + 8, Y(rows[last]["forecast"]) + 4, "forecast", 11, fill=SLATE, weight="600"))
+        p.append(_text(X(last) + 8, Y(rows[last]["hi80"]) + 4, "80% range", 10, fill=MUTED))
+        p.append(_text(X(last) + 8, Y(rows[last]["hi95"]) - 2, "95% range", 10, fill=MUTED))
+    if act:  # label the reported line at its start, above its first months
+        i = act[0]
+        top = min(Y(rows[j]["actual"]) for j in act[:4])
+        p.append(_text(X(i) + 4, top - 22, "reported", 11, "start", fill=INK, weight="600"))
+    for i, r in enumerate(rows):
+        d = datetime.strptime(str(r["date"])[:10], "%Y-%m-%d")
+        if d.month in (1, 7):
+            p.append(_text(X(i), H - BOT + 18, d.strftime("%b %Y"), 10.5, "middle", fill=MUTED))
+    p.append("</svg>")
+    return "".join(p)
+
+
+def dot_ref_chart(fig, rows):
+    """One Ink dot per row (label column fig['x'], value column fig['y']) on a shared horizontal scale, with a
+    reference value fig['ref'] drawn as the chart's single Signal line and labelled in Ink (fig['ref_label']).
+    Values print beside their dots with fig.get('suffix', '')."""
+    xcol, ycol, ref = fig["x"], fig["y"], float(fig["ref"])
+    vals = [_num(r[ycol]) for r in rows] + [ref]
+    lo, hi = min(vals), max(vals)
+    pad = (hi - lo) * 0.12 or 1.0
+    lo, hi = lo - pad, hi + pad
+    W, LM, RM, TOP, PITCH = 720, 150, 70, 40, 36
+    H = TOP + PITCH * len(rows) + 40
+    plot_w = W - LM - RM
+    suffix = fig.get("suffix", "")
+    digits = int(fig.get("digits", 2))
+
+    def X(v):
+        return LM + plot_w * (_num(v) - lo) / (hi - lo)
+
+    p = [_svg_open_described(W, H, fig)]
+    xr = X(ref)
+    p.append(f'<line x1="{xr:.1f}" y1="{TOP - 16}" x2="{xr:.1f}" y2="{H - 34}" stroke="{SIGNAL}" stroke-width="2"/>')
+    p.append(_text(xr + 6, TOP - 20, fig.get("ref_label", ""), 11, fill=INK))
+    for k, r in enumerate(rows):
+        y = TOP + PITCH * k + PITCH / 2
+        p.append(f'<line x1="{LM}" y1="{y:.1f}" x2="{W - RM}" y2="{y:.1f}" stroke="{RULE}" stroke-width="1"/>')
+        p.append(_text(LM - 12, y + 4, r[xcol], 12.5, "end", SANS))
+        x = X(r[ycol])
+        p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{INK}"/>')
+        right = x > LM + plot_w * 0.8
+        p.append(_text(x + (-12 if right else 12), y + 4, f"{_num(r[ycol]):.{digits}f}{suffix}", 11.5,
+                       "end" if right else "start", fill=INK, weight="500"))
+    if fig.get("x_label"):
+        p.append(_text(LM + plot_w / 2, H - 12, fig["x_label"], 11, "middle", fill=MUTED))
+    p.append("</svg>")
+    return "".join(p)
+
+
+RENDERERS.update({"fan": fan_chart, "dot_ref": dot_ref_chart})

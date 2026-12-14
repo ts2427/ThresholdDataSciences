@@ -1,0 +1,10 @@
+county,method,mase_ratio_to_seasonal_naive,mase,bias_pct,coverage80_pct,coverage95_pct
+Franklin,seasonal naive,1.0,2.044,-6.5,84.1,95.9
+Wakulla,ETS,0.959,1.293,-5.1,85.6,91.4
+Jefferson,ETS,0.786,1.496,1.9,77.4,88.8
+Taylor,seasonal naive,1.0,1.402,-6.5,86.2,95.3
+Dixie,ETS,0.944,1.378,1.5,89.7,99.5
+Levy,ETS,0.935,1.596,8.4,89.8,97.4
+Citrus,ETS,0.919,1.288,-0.6,94.5,98.6
+Lee,ETS,0.781,2.06,18.9,85.1,94.7
+Collier,seasonal naive,1.0,1.594,-9.5,91.8,97.5

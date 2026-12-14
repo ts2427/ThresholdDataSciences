@@ -1,0 +1,2 @@
+# Raw downloads are stored byte for byte: no line-ending conversion, so the manifest SHA-256 values hold.
+data/raw/** -text

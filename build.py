@@ -723,6 +723,8 @@ def load_work(services, analysis):
     by_question = {s["question"]: s for s in services}
     live, in_progress, research = [], [], []
     for item in load_yaml(CONTENT / "work.yaml") or []:
+        if item.get("draft"):                       # hidden while its page is a draft
+            continue
         status = item.get("status")
         if item.get("section") == "research":       # hosted elsewhere; never a service's worked example
             if status != "live" or not item.get("url"):
