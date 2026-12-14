@@ -55,7 +55,7 @@ Client data is used only for the engagement, stored encrypted, never used in
 public work, and deleted or returned at the end unless agreed otherwise in
 writing.
 
-## Who does the work
+## Who does the work {#who-does-the-work}
 
 Every number, method choice and conclusion in a deliverable is mine, and I
 check it by hand. Client data is never put into third-party tools without your
@@ -70,5 +70,4 @@ written permission.
   scoping or the midpoint, not at delivery.
 - **Can you sign our NDA?** A mutual NDA is available on request, and access
   is limited to what the question needs.
-- **Who does the work?** I do. Every number, method choice and conclusion in a
-  deliverable is mine.
+- **Who does the work?** I do; see [Who does the work](#who-does-the-work).
