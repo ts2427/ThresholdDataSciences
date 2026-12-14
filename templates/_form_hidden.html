@@ -1,0 +1,7 @@
+{# FormSubmit's hidden fields and the honeypot, shared by the contact page's form and the home page's short form. #}
+<input type="hidden" name="_subject" value="Inquiry via thresholddatasciences.com">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="{{ site.base_url }}/contact/thanks/">
+<p class="visually-hidden" aria-hidden="true">
+  <label>Leave this field empty: <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+</p>

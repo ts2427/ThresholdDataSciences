@@ -1,56 +1,125 @@
 {% extends "base.html" %}
-{% block title %}Work | {{ site.name }}{% endblock %}
-{% block meta_desc %}Worked examples from Threshold Data Sciences, built on public data. Demonstrations, not client work.{% endblock %}
+{% block title %}Research | {{ site.name }}{% endblock %}
+{% block meta_desc %}Open studies, data audits and essays from Threshold Data Sciences, all on public data. Demonstrations, not client work.{% endblock %}
 
 {% block content %}
-<section class="page-head">
+<section class="page-hero" aria-labelledby="hero-head">
   <div class="shell">
-    <p class="eyebrow">Work</p>
-    <h1>Worked examples</h1>
-    <p class="demo-tag work-label">{{ work_label }}</p>
-    <p class="page-lede">Each example takes one of the three questions from
-      data to decision, so you can see the method before you hire it.</p>
+    <p class="eyebrow">Research</p>
+    <h1 id="hero-head">Research</h1>
+    <p class="lede">Open studies, data audits and essays, all on public data.</p>
+    {% if updated and site.show_dates %}<p class="last-updated">Last updated: <time datetime="{{ updated }}">{{ updated | display_date }}</time></p>{% endif %}
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="work" aria-labelledby="live-head">
+{% if study %}
+<section class="section section-white" aria-labelledby="reports-head">
   <div class="shell">
-    <h2 id="live-head">Finished</h2>
-    {% if live %}
-    <ul class="work-list">
-      {% for w in live %}{% include "_work_item.html" %}{% endfor %}
+    <h2 id="reports-head">Reports</h2>
+    <ul class="format-list">
+      <li>
+        <p class="m"><span class="type-label">Report</span>{% if site.show_dates %} · <time datetime="{{ study.iso_date }}">{{ study.display_date }}</time>{% endif %}</p>
+        <p class="t"><a href="{{ study.url }}">{{ study.title }}</a></p>
+        <p>{{ study.summary }}</p>
+        {% set doi = study.dataset.version_doi or study.dataset.concept_doi %}
+        {% if doi %}<p class="doi">DOI <a href="https://doi.org/{{ doi }}">{{ doi }}</a></p>{% endif %}
+        <p class="small-note">Independent research on public data, not client work.</p>
+        <a class="text-link" href="{{ study.url }}">Read the study<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        {% if chart %}
+        <figure class="report-figure">
+          {{ chart.svg | safe }}
+          <figcaption>{{ chart.caption_html | safe }}</figcaption>
+        </figure>
+        {% endif %}
+        <div class="cite-block">
+          {% with piece = study %}{% include "_cite.html" %}{% endwith %}
+        </div>
+      </li>
     </ul>
-    {% else %}
-    <p class="section-note">Nothing finished yet.</p>
-    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-paper" aria-labelledby="live-head">
+  <div class="shell">
+    <div class="section-head">
+      <h2 id="live-head">Briefs</h2>
+      <p class="muted">{{ work_label }}</p>
+    </div>
+    <ul class="format-list">
+      {% for w in live %}
+      <li>
+        <p class="m"><span class="type-label">{{ w.format or "Brief" }}</span>{% if w.display_date and site.show_dates %} · <time datetime="{{ w.iso_date }}">{{ w.display_date }}</time>{% endif %}{% if w.question %} · {{ w.question }}{% endif %}</p>
+        <p class="t"><a href="{{ w.url }}">{{ w.title }}</a></p>
+        {% if w.what %}<p>{{ w.what }}</p>{% endif %}
+        {% if w.methods %}<p class="m">{{ w.methods | join(" · ") }}</p>{% endif %}
+        <p class="small-note">Demonstration on public data, not client work.</p>
+      </li>
+      {% endfor %}
+      {% if site.sample_page %}
+      <li>
+        <p class="m"><span class="type-label">Brief</span> · Sample deliverable</p>
+        <p class="t"><a href="{{ site.sample_page }}">Sample deliverable: an analysis plan</a></p>
+        <p class="small-note">Demonstration on public data, not client work.</p>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-white" aria-labelledby="articles-head">
+  <div class="shell">
+    <h2 id="articles-head">Articles</h2>
+    <ul class="format-list">
+      {% for i in issues %}
+      <li>
+        <p class="m"><span class="type-label">Article</span>{% if site.show_dates %} · <time datetime="{{ i.iso_date }}">{{ i.display_date }}</time>{% endif %} · Threshold Effects {{ i.number_label }}</p>
+        <p class="t"><a href="{{ i.url }}">{{ i.title }}</a></p>
+      </li>
+      {% endfor %}
+      {% for r in publications %}
+      <li>
+        <p class="m"><span class="type-label">Article</span>{% if site.show_dates %} · <time datetime="{{ r.year }}">{{ r.year }}</time>{% endif %} · {{ r.venue }}{% if r.coauthors %} · with {{ r.coauthors }}{% endif %}</p>
+        <p class="t">{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="text-link" href="/threshold-effects/">All Threshold Effects issues<span aria-hidden="true">&nbsp;&rarr;</span></a>
   </div>
 </section>
 
 {% if research %}
-{% include "_step.html" %}
-<section class="work" aria-labelledby="research-head">
+<section class="section section-paper" aria-labelledby="research-head">
   <div class="shell">
-    <h2 id="research-head">Research</h2>
-    <p class="section-note">Independent research, published elsewhere. Listed for reference: not a worked example
-      for any service.</p>
-    <ul class="work-list">
-      {% for w in research %}{% include "_work_item.html" %}{% endfor %}
+    <div class="section-head">
+      <h2 id="research-head">Independent research</h2>
+      <p class="muted">Independent research, published elsewhere. Listed for reference: not a worked example for any
+        service.</p>
+    </div>
+    <ul class="format-list">
+      {% for w in research %}
+      <li>
+        <p class="m"><span class="type-label">Research</span>{% if w.data_note %} · {{ w.data_note }}{% endif %}</p>
+        <p class="t"><a href="{{ w.url }}">{{ w.title }}</a></p>
+        {% if w.what %}<p>{{ w.what }}</p>{% endif %}
+      </li>
+      {% endfor %}
     </ul>
   </div>
 </section>
 {% endif %}
 
 {% if in_progress %}
-{% include "_step.html" %}
-<section class="work" aria-labelledby="progress-head">
+<section class="section section-white" aria-labelledby="progress-head">
   <div class="shell">
-    <h2 id="progress-head">In progress</h2>
-    <p class="section-note">Unfinished. Listed so you know what's coming;
-      nothing here is a result yet.</p>
-    <ul class="work-list">
-      {% for w in in_progress %}{% include "_work_item.html" %}{% endfor %}
+    <div class="section-head">
+      <h2 id="progress-head">In progress</h2>
+      <p class="muted">Unfinished. Listed so you know what's coming; nothing here is a result yet.</p>
+    </div>
+    <ul class="format-list">
+      {% for w in in_progress %}
+      <li><p class="t">{{ w.title }}</p>{% if w.summary %}<p>{{ w.summary }}</p>{% endif %}</li>
+      {% endfor %}
     </ul>
   </div>
 </section>

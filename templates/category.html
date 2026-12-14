@@ -11,22 +11,20 @@
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="archive">
-  <div class="shell">
+<section class="section section-white">
+  <div class="shell"><div class="panel">
     <ol class="issue-list" reversed>
       {% for i in issues %}
       <li class="issue-row">
         <span class="issue-no">{{ i.number_label }}</span>
         <div>
           <h2 class="issue-title"><a href="{{ i.url }}">{{ i.title }}</a></h2>
-          <p class="issue-line"><time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>
+          {% if site.show_dates %}<p class="issue-line"><time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>{% endif %}
           <p class="issue-summary">{{ i.summary }}</p>
         </div>
       </li>
       {% endfor %}
     </ol>
-  </div>
+  </div></div>
 </section>
 {% endblock %}

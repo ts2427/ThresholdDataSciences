@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Threshold Data Sciences mark">
-  <!-- The step-function mark. Displayed on the Ink site header, so the
-       neutral segments are white; the riser is Signal. Stroke weight is set
-       so the riser still reads at 24px. -->
-  <path d="M4 45 H32" stroke="#FFFFFF" stroke-width="6" fill="none"/>
-  <path d="M32 45 V19" stroke="#C7621B" stroke-width="6" fill="none"/>
-  <path d="M32 19 H60" stroke="#FFFFFF" stroke-width="6" fill="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Threshold Data Sciences mark"><rect x="2" y="41" width="29" height="7" fill="#0F2338"/><rect x="31" y="16" width="7" height="32" fill="#C7621B"/><rect x="38" y="16" width="24" height="7" fill="#0F2338"/></svg>

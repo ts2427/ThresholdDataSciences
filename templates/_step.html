@@ -1,9 +1,9 @@
-{# The step-function rule — the site's structural device. A horizontal line
-   that steps up at a marked point; the riser carries the Signal color. #}
+{# The step rule (Phase 2c, refined): the mark's construction stretched to full width. Two arms and one orange rise
+   that share exact edges. Used once per page, at the top of the footer. #}
 <div class="step-rule" role="presentation" aria-hidden="true">
-  <svg viewBox="0 0 100 14" preserveAspectRatio="none" focusable="false">
-    <path d="M0 13 H62" class="step-low" vector-effect="non-scaling-stroke"/>
-    <path d="M62 13 V1" class="step-riser" vector-effect="non-scaling-stroke"/>
-    <path d="M62 1 H100" class="step-high" vector-effect="non-scaling-stroke"/>
+  <svg viewBox="0 0 1000 22" preserveAspectRatio="none" focusable="false">
+    <rect class="step-arm" x="0" y="19" width="618" height="3"/>
+    <rect class="step-rise" x="618" y="0" width="4" height="22"/>
+    <rect class="step-arm" x="622" y="0" width="378" height="3"/>
   </svg>
 </div>

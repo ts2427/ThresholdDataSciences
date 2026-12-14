@@ -1,123 +1,147 @@
 {% extends "base.html" %}
+{# Direction D (Phase 2c, mockups_v4/HomeD): five blocks in main, then the footer. The contact block replaces the
+   closing band. The press section appears only if press.yaml has entries. #}
 {% block closing_cta %}{% endblock %}
 {% block title %}Threshold Data Sciences — analysis you can defend{% endblock %}
 {% block meta_desc %}{{ site.description }}{% endblock %}
 
 {% block content %}
-<section class="hero">
+<section class="home-hero section-paper" aria-labelledby="hero-head" data-block="hero">
   <div class="shell">
-    <h1>Analysis you can defend.</h1>
-    <p class="hero-sub">I help organizations answer three questions with
-      evidence: Did it work? Can you trust the number? What happens next?</p>
-    <p class="btn-row">
-      <a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a>
-      <a class="btn btn-secondary" href="/work/">See a worked example</a>
-    </p>
+    <div class="hero-text">
+      <h1 id="hero-head">Analysis you can defend.</h1>
+      <p class="lede">Independent research and analysis for organizations that need evidence they can trust and
+        decisions they can explain.</p>
+      <p class="actions">
+        <a class="btn btn-primary btn-lg" href="/contact/">Book an introductory call</a>
+        <a class="text-link" href="/research/">See selected work<span aria-hidden="true">&nbsp;&rarr;</span></a>
+      </p>
+      {% if site.availability_line %}<p class="availability">{{ site.availability_line }}</p>{% endif %}
+      <p class="name-line"><strong>{{ site.author.name }}</strong> · {{ site.author.job_title }}{% if site.service_area %} · {{ site.service_area }}{% endif %}</p>
+    </div>
+    <div class="hero-art">
+      {# The step-mark line art: eleven stacked step lines, the middle one in full Ink with its rise in orange. #}
+      <svg viewBox="0 0 620 460" aria-hidden="true" focusable="false">
+        {%- for k in range(11) %}
+        {%- set yl = 166 + 30 * k %}{% set xr = 250 + 14 * k %}{% set yh = 70 + 30 * k %}
+        {%- if k == 5 %}
+        <polyline points="0,{{ yl }} {{ xr }},{{ yl }}" fill="none" stroke="#0F2338" stroke-width="2.5"/>
+        <line x1="{{ xr }}" y1="{{ yl }}" x2="{{ xr }}" y2="{{ yh }}" stroke="#C7621B" stroke-width="5"/>
+        <polyline points="{{ xr }},{{ yh }} 620,{{ yh }}" fill="none" stroke="#0F2338" stroke-width="2.5"/>
+        {%- else %}
+        <polyline points="0,{{ yl }} {{ xr }},{{ yl }} {{ xr }},{{ yh }} 620,{{ yh }}" fill="none" stroke="#0F2338"
+                  stroke-opacity="{{ '%.2f' | format(0.36 - 0.05 * ((k - 5) | abs - 1)) }}" stroke-width="1.3"/>
+        {%- endif %}
+        {%- endfor %}
+      </svg>
+    </div>
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="home-questions" aria-labelledby="q-head">
+<section class="section section-white" aria-labelledby="q-head" data-block="questions">
   <div class="shell">
-    <h2 id="q-head" class="visually-hidden">Three questions</h2>
-    <ul class="question-cards">
+    <h2 id="q-head">Three questions behind most hard decisions.</h2>
+    <ul class="questions">
       {% for s in services %}
-      <li class="question-card">
-        <h3 class="question"><a href="{{ s.url }}">{{ s.question }}</a></h3>
-        <p class="question-name">{{ s.name }}</p>
-        <p>{{ s.card_line }}</p>
-        <p class="methods-line">{{ s.methods_line }}</p>
-        {% if s.question in questions_with_work %}
-        <p class="card-link"><a href="{{ question_examples.get(s.question, '/work/') }}">See a worked example<span class="visually-hidden"> for “{{ s.question }}”</span></a></p>
-        {% endif %}
+      {% set rel = home_related.get(s.question) %}
+      <li>
+        <h3>{{ s.question }}</h3>
+        <p>{{ s.home_sentence }}</p>
+        <a class="text-link" href="/services/#{{ s.slug }}">How it works<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        {% if rel %}<p class="related"><span class="type-label">{{ rel.format }}</span> · <a href="{{ rel.url }}">{{ rel.short_title or rel.title }}</a></p>{% endif %}
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-{% if featured %}
-{% include "_step.html" %}
-<section class="home-featured" aria-labelledby="featured-head">
+<section class="section section-paper" aria-labelledby="work-head" data-block="selected-work">
   <div class="shell">
-    <h2 id="featured-head">A worked example</h2>
-    <p class="demo-tag">{{ featured_label }}</p>
-    <ul class="work-list">
-      {% with w = featured %}{% include "_work_item.html" %}{% endwith %}
-    </ul>
-    <p><a class="more-link" href="/work/">All work &rarr;</a></p>
-  </div>
-</section>
-{% endif %}
-
-{% include "_step.html" %}
-
-<section class="home-founder" aria-labelledby="founder-head">
-  <div class="shell">
-    <h2 id="founder-head">Who does the work</h2>
-    <p class="founder-note">I've spent nearly twenty years building reporting
-      pipelines, executive scorecards and workforce forecasts in telecom
-      operations. I have doctoral training in business analytics, an MBA in
-      business analytics, and two articles in the ISACA Journal.</p>
-    <p><a class="more-link" href="/about/">About me &rarr;</a></p>
-
-    <h2 class="process-head">How an engagement runs</h2>
-    <p class="process-strip"><a href="/how-i-work/">Scope <span aria-hidden="true">&rarr;</span> Data <span aria-hidden="true">&rarr;</span> Analysis <span aria-hidden="true">&rarr;</span> Review <span aria-hidden="true">&rarr;</span> Handover</a></p>
-  </div>
-</section>
-
-{% include "_standards.html" %}
-
-<section class="home-latest" aria-labelledby="writing-head">
-  <div class="shell">
-    <h2 id="writing-head">Selected essays</h2>
-    <p class="section-note">From Threshold Effects, a numbered series with
-      sources linked in the text.</p>
-    <ol class="issue-list" reversed>
-      {% for i in issues %}
-      <li class="issue-row">
-        <span class="issue-no">{{ i.number_label }}</span>
-        <div>
-          <h3 class="issue-title"><a href="{{ i.url }}">{{ i.title }}</a></h3>
-          <p class="issue-line">{% if i.category %}{{ i.category }} &middot; {% endif %}<time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>
-          <p class="issue-summary">{{ i.summary }}</p>
-        </div>
-      </li>
-      {% endfor %}
-    </ol>
-    <p><a class="more-link" href="/threshold-effects/">All of Threshold Effects &rarr;</a></p>
+    <div class="selected">
+      <div class="lead">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-head">{{ study.title }}</h2>
+        <p>An open study and dataset of cell-site outages and recovery in {{ n_storms }} Gulf and Southeast
+          hurricanes, {{ storm_years[0] }}–{{ storm_years[1] }}, checked against a second extraction and released
+          with a DOI.</p>
+        <p class="small-note">Independent research on public data, not client work.</p>
+        <p class="actions">
+          <a class="text-link" href="{{ study.url }}">Read the study<span aria-hidden="true">&nbsp;&rarr;</span></a>
+          <a class="text-link" href="/research/">All research<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        </p>
+      </div>
+      <div class="card">
+        <h3 class="eyebrow" id="also-head">Also in the research</h3>
+        <ul class="also-list" aria-labelledby="also-head">
+          {% for b in briefs %}
+          <li><a href="{{ b.url }}"><span class="m">{{ b.format }} · {{ b.question }}</span><span class="t">{{ b.services_title or b.title }}</span></a></li>
+          {% endfor %}
+          {% if latest_issue %}
+          <li><a href="{{ latest_issue.url }}"><span class="m">Article{% if site.show_dates %} · <time datetime="{{ latest_issue.iso_date }}">{{ latest_issue.display_date }}</time>{% endif %}</span><span class="t">{{ latest_issue.title }}</span></a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="home-cta" aria-labelledby="cta-head">
+<section class="section section-white" aria-labelledby="how-head" data-block="engagement">
   <div class="shell">
-    <h2 id="cta-head">Two ways to start</h2>
-    <p>A <strong>Second-Opinion Method Review</strong> — a written memo on an
-      existing analysis, model or vendor claim — or <strong>Paid
-      Scoping</strong>, a one-week written analysis plan for a project that
-      isn't clear yet. Either starts with a free 20-minute fit call.</p>
-    <p class="btn-row">
-      <a class="btn btn-primary" href="/contact/">Request a 20-minute fit call</a>
-      <a class="btn btn-secondary" href="/services/#ways-in">See both offers</a>
-    </p>
-    {% if site.contact_email %}
-    <p class="cta-email">Or email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
-    {% endif %}
+    <div class="section-head-row">
+      <h2 id="how-head">How an engagement runs</h2>
+      <a class="text-link" href="/how-i-work/">How I work<span aria-hidden="true">&nbsp;&rarr;</span></a>
+    </div>
+    {% with long = false %}{% include "_process.html" %}{% endwith %}
+    <p class="muted">Plans are written before results are seen. Every number comes with its uncertainty. The code and
+      data dictionary are yours at handover.</p>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="contact-head" data-block="contact">
+  <div class="shell">
+    <div class="contact-block">
+      <div class="lead">
+        <h2 id="contact-head">Have a question worth investigating?</h2>
+        <p>Tell me the decision you're facing and the data behind it. The first step is a free 20-minute introductory
+          call to see whether an independent analysis makes sense.</p>
+        {% if site.contact_email %}<p class="muted">Or email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
+        <p class="meta"><strong class="ink">{{ site.author.name }}</strong>, {{ site.author.job_title }} · <a href="/about/">About</a></p>
+      </div>
+      {% if site.contact_form_action %}
+      <div class="card">
+        <form class="form" method="POST" action="{{ site.contact_form_action }}">
+          {% include "_form_hidden.html" %}
+          <div class="two">
+            <label>Name<input name="name" type="text" required autocomplete="name"></label>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <label>Which question is closest?
+            <select name="question" required>
+              <option value="">Choose one</option>
+              <option>Did it work?</option>
+              <option>Can you trust the number?</option>
+              <option>What happens next?</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>The decision and the data, briefly<textarea name="message" rows="4" required></textarea></label>
+          <p class="form-privacy muted">Please don't include confidential data here. If the work needs it, an NDA comes first.</p>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
   </div>
 </section>
 
 {% if press %}
-{% include "_step.html" %}
-<section class="home-press">
+<section class="section section-white" aria-labelledby="press-head">
   <div class="shell">
-    <h2>In the press</h2>
+    <h2 id="press-head">In the press</h2>
     <ul class="press-list">
       {% for p in press %}
-      <li><a href="{{ p.url }}">{{ p.title }}</a> — {{ p.outlet }},
-        <time datetime="{{ p.date }}">{{ p.date }}</time></li>
+      <li><a href="{{ p.url }}">{{ p.title }}</a> — {{ p.outlet }}{% if site.show_dates %},
+        <time datetime="{{ p.date }}">{{ p.date }}</time>{% endif %}</li>
       {% endfor %}
     </ul>
   </div>

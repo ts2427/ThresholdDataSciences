@@ -11,8 +11,17 @@
     <h1>Message sent</h1>
     <p class="page-lede">Your message is on its way. You'll hear back within
       {{ site.response_time }}. Meanwhile, see the
-      <a href="/work/">worked examples</a> or go back to the
+      <a href="/research/">research</a> or go back to the
       <a href="/">homepage</a>.</p>
   </div>
+</section>
+
+<section class="section section-white" aria-label="Further reading">
+  <div class="shell"><div class="panel">
+    <ul class="link-list">
+      {% if site.sample_page %}<li><a class="text-link" href="{{ site.sample_page }}">See a sample analysis plan<span aria-hidden="true">&nbsp;&rarr;</span></a></li>{% endif %}
+      {% if latest_issue %}<li><a class="text-link" href="{{ latest_issue.url }}">Read the latest essay: {{ latest_issue.title }}<span aria-hidden="true">&nbsp;&rarr;</span></a></li>{% endif %}
+    </ul>
+  </div></div>
 </section>
 {% endblock %}

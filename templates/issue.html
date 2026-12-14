@@ -9,14 +9,12 @@
     <div class="shell measure">
       <p class="eyebrow">{{ issue.number_label }}{% if issue.category %} &middot; <a href="{{ issue.category_url }}">{{ issue.category }}</a>{% endif %}</p>
       <h1>{{ issue.title }}</h1>
-      <p class="byline">By {{ site.author.name }} ·
+      <p class="byline">By {{ site.author.name }}{% if site.show_dates %} ·
         <time datetime="{{ issue.iso_date }}">{{ issue.display_date }}</time>
         {% if issue.display_updated %} · Updated
-        <time datetime="{{ issue.iso_updated }}">{{ issue.display_updated }}</time>{% endif %}</p>
+        <time datetime="{{ issue.iso_updated }}">{{ issue.display_updated }}</time>{% endif %}{% endif %}</p>
     </div>
   </header>
-
-  {% include "_step.html" %}
 
   {% if issue.note %}
   <aside class="shell measure note-callout" aria-label="Note">
@@ -67,13 +65,14 @@
           <span class="issue-no">{{ i.number_label }}</span>
           <div>
             <p class="issue-title related-title"><a href="{{ i.url }}">{{ i.title }}</a></p>
-            <p class="issue-line"><time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>
+            {% if site.show_dates %}<p class="issue-line"><time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>{% endif %}
           </div>
         </li>
         {% endfor %}
       </ul>
     </section>
     {% endif %}
+    {% include "_newsletter.html" %}
   </footer>
 </article>
 {% endblock %}

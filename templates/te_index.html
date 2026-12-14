@@ -18,10 +18,8 @@
   </div>
 </section>
 
-{% include "_step.html" %}
-
-<section class="archive">
-  <div class="shell">
+<section class="section section-white">
+  <div class="shell"><div class="panel">
     <div id="filter-slot" data-categories="{{ categories | join('|') }}"></div>
     <ol class="issue-list" reversed>
       {% for i in issues %}
@@ -29,13 +27,14 @@
         <span class="issue-no">{{ i.number_label }}</span>
         <div>
           <h2 class="issue-title"><a href="{{ i.url }}">{{ i.title }}</a></h2>
-          <p class="issue-line">{% if i.category %}<a href="{{ i.category_url }}">{{ i.category }}</a> &middot; {% endif %}<time datetime="{{ i.iso_date }}">{{ i.display_date }}</time></p>
+          <p class="issue-line">{% if i.category %}<a href="{{ i.category_url }}">{{ i.category }}</a>{% if site.show_dates %} &middot; {% endif %}{% endif %}{% if site.show_dates %}<time datetime="{{ i.iso_date }}">{{ i.display_date }}</time>{% endif %}</p>
           <p class="issue-summary">{{ i.summary }}</p>
         </div>
       </li>
       {% endfor %}
     </ol>
-  </div>
+    {% include "_newsletter.html" %}
+  </div></div>
 </section>
 
 {# Category filter is injected by JS; without JS the full archive simply shows. #}

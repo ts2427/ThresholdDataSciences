@@ -1,0 +1,10 @@
+{# Newsletter sign-up: shown only when site.yaml newsletter_action is set (no provider is chosen yet). #}
+{% if site.newsletter_action %}
+<form class="newsletter" method="POST" action="{{ site.newsletter_action }}">
+  <label for="nl-email">Get new issues of Threshold Effects by email</label>
+  <div class="row">
+    <input id="nl-email" name="email" type="email" required autocomplete="email">
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </div>
+</form>
+{% endif %}

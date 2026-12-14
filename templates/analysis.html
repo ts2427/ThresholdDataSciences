@@ -15,13 +15,13 @@
 <article class="issue{% if piece.toc %} has-toc{% endif %}">
   <header class="page-head">
     <div class="shell measure">
-      <p class="eyebrow"><a href="/work/">Work</a> &middot; Analysis</p>
+      <p class="eyebrow"><a href="/research/">Research</a> &middot; Analysis</p>
       {% include "_demo_tag.html" %}
       <h1>{{ piece.title }}</h1>
-      <p class="byline">By {{ site.author.name }} ·
+      <p class="byline">By {{ site.author.name }}{% if site.show_dates %} ·
         <time datetime="{{ piece.iso_date }}">{{ piece.display_date }}</time>
         {% if piece.display_updated %} · Updated
-        <time datetime="{{ piece.iso_updated }}">{{ piece.display_updated }}</time>{% endif %}</p>
+        <time datetime="{{ piece.iso_updated }}">{{ piece.display_updated }}</time>{% endif %}{% endif %}</p>
       {% if piece.dataset %}
       <p class="data-line">Data and code:
         <a href="https://doi.org/{{ piece.dataset.concept_doi }}">doi:{{ piece.dataset.concept_doi }}</a> ·
@@ -29,8 +29,6 @@
       {% endif %}
     </div>
   </header>
-
-  {% include "_step.html" %}
 
   {% if piece.toc %}
   {# Wide screens: a list that stays at the side. Phones: a closed menu at the top. Only one is shown at a time. #}

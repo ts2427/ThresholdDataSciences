@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About | {{ site.name }}{% endblock %}
+{% block meta_desc %}{{ page.summary }}{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="hero-head">
+  <div class="shell">
+    <div class="about-hero{% if not site.about_headshot %} no-photo{% endif %}">
+      <div class="hero-text">
+        <p class="eyebrow">{{ page.eyebrow }}</p>
+        <h1 id="hero-head">{{ page.title }}</h1>
+        <p class="about-role">{{ site.author.job_title }}</p>
+        {% if site.service_area %}<p class="about-area">{{ site.service_area }}</p>{% endif %}
+        <p class="lede">{{ page.lede }}</p>
+        <nav aria-label="Profiles" class="profile-links">
+          <a class="text-link" href="{{ site.author.linkedin }}">LinkedIn<span aria-hidden="true">&nbsp;&rarr;</span></a>
+          <a class="text-link" href="{{ site.author.orcid }}">ORCID<span aria-hidden="true">&nbsp;&rarr;</span></a>
+          <a class="text-link" href="{{ site.author.scholar }}">Google Scholar<span aria-hidden="true">&nbsp;&rarr;</span></a>
+          <a class="text-link" href="{{ site.author.personal_site }}">Academic site<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        </nav>
+      </div>
+      {% if site.about_headshot %}
+      {# The single exception to the no-photography rule: one image, /about/ only. #}
+      <div class="about-photo-wrap">
+        <img class="about-photo" src="{{ site.about_headshot }}"
+             srcset="{{ site.about_headshot | replace('-800.', '-400.') }} 400w, {{ site.about_headshot }} 800w"
+             sizes="(max-width: 760px) 200px, 360px" width="800" height="800" alt="Timothy D. Spivey">
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="shell"><div class="about-rows">
+    {{ page.body | safe }}
+  </div></div>
+</section>
+{% endblock %}
+
+{% block closing_cta %}
+<section class="closing-band" aria-labelledby="close-head">
+  <div class="shell closing-inner">
+    <div>
+      <h2 id="close-head">Have a question that needs a defensible answer?</h2>
+      <p>Start with an introductory call. Twenty minutes, free.</p>
+    </div>
+    <a class="btn btn-primary" href="/contact/">Book an introductory call</a>
+  </div>
+</section>
+{% endblock %}

@@ -5,6 +5,8 @@ PyYAML==6.0.2
 Pillow==11.1.0
 fonttools==4.56.0
 Brotli==1.2.0
+# The sample deliverable PDF (sample_pdf.py; pure pip wheel, needs only Pillow and fonttools):
+fpdf2==2.9.0
 # Optional, local tooling only (not needed for the build or the deploy):
 #   selenium    — run the axe accessibility audit (tools/a11y_audit.py)
 #   feedparser  — validate the RSS feed locally (tools/check_feed.py)

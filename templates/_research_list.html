@@ -1,12 +1,9 @@
-<ul class="research-list">
-  {% for r in research %}
-  <li class="research-item">
-    <span class="research-year"><time datetime="{{ r.year }}">{{ r.year }}</time></span>
-    <div>
-      <p class="research-title">{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</p>
-      <p class="research-venue">{{ r.venue }}</p>
-      <p class="research-desc">{{ r.description }}</p>
-    </div>
+{# Publications, oldest first (as in the v2 About mockup). #}
+<ul class="pub-list">
+  {% for r in research | sort(attribute="year") %}
+  <li>
+    {% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}<span class="pub-title">{{ r.title }}</span>{% endif %}
+    <span>{{ r.venue }}{% if site.show_dates %}, <time datetime="{{ r.year }}">{{ r.year }}</time>{% endif %}{% if r.coauthors %} · with {{ r.coauthors }}{% endif %}</span>
   </li>
   {% endfor %}
 </ul>

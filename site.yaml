@@ -17,7 +17,7 @@ series_description: >-
 author:
   name: "Timothy D. Spivey"
   citation_name: "Spivey, T. D."   # used in the generated citation blocks
-  job_title: "Principal, Threshold Data Sciences"
+  job_title: "Founder & Principal Data Scientist"
   # knowsAbout feeds the JSON-LD Person schema: methods only.
   knows_about:
     - "Event study methodology"
@@ -69,13 +69,30 @@ show_prices: false
 price_range_low: ""
 price_range_high: ""
 
+# The home hero's availability line; empty hides it (hidden since Phase 2c, 13 Dec; the code still shows it when set).
+availability_line: ""
+
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"
 
-# Shown in the home hero, on /about/ and in the footer. Change to the
+# Dates on pages (13 Dec). false: no date or "Last updated" line on any page, except the policy pages' own "Last
+# updated" lines and the hurricane report's pages (report.py), which keep theirs. Newest-first ordering, the RSS
+# feed, the sitemap and the JSON-LD (datePublished) still use the dates. true: every date shows as before.
+show_dates: false
+
+# Where the practice works: the home hero's name line and About (Tim, 13 Dec).
+service_area: "Pensacola, FL and surrounding areas"
+
+# Shown only in the footer's bottom line, beside the copyright. Change to the
 # registered LLC name only once Sunbiz shows it active.
 legal_line: "Threshold Data Sciences is the independent practice of Timothy D. Spivey, Pensacola, Florida."
 
 # Path to a headshot (e.g. "/static/img/headshot.jpg"). Empty = no image.
 # The single exception to the no-photography rule: /about/ only.
-about_headshot: ""
+# The 800 px copy; the About page also offers the 400 px copy beside it (headshot-400.jpg) through srcset.
+about_headshot: "/static/img/headshot-800.jpg"
+
+# Newsletter sign-up form action. Empty = no form anywhere (the RSS link stays as it is). When set, a small
+# "Get new issues of Threshold Effects by email" form appears at the end of the Threshold Effects index and of
+# each issue page. No provider is chosen yet.
+newsletter_action: ""

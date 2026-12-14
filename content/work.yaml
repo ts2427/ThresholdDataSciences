@@ -1,4 +1,4 @@
-# Worked examples for /work/. The Work page states once that these are demonstrations on public data, not client
+# Worked examples for /research/ (was /work/). The Research page states once that these are demonstrations on public data, not client
 # work; the home page's featured example carries a short form of that label.
 #
 # status: live         — finished and published; may be featured on the home page
@@ -9,9 +9,14 @@
 # markers:   only what is true of the example, from: Open dataset, DOI, Reproducible code, Datasheet
 # featured:  the home page's worked example (exactly one)
 # home_card: the example the home page's question card links to (one per question)
-# section: research — independent research hosted elsewhere: listed under "Research" on /work/, needs no
+# format:    Report or Brief: the type label on the home page and the Research page (Phase 2c);
+#            short_title: an optional shorter title for the home page's question card
+# home_line, home_label, link_text: the home page's "Work in public" card (v2 mockup); every live item with a home_line
+#            is shown there, in file order
+# services_example, services_title (optional shorter title, also used on the home card), services_line: the worked-example box on /services/ for the item's question (one per question)
+# section: research — independent research hosted elsewhere: listed under "Independent research" on /research/, needs no
 #           question, and never counts as a worked example for any service (no service card links to it)
-# Any non-draft page in content/analysis/ joins /work/ automatically.
+# Any non-draft page in content/analysis/ joins /research/ automatically.
 
 - title: "Who Leaves, Who to Save, and What It Costs"
   url: "https://timothydspivey.com/retention-playbook"
@@ -47,6 +52,10 @@
   status: "live"
   featured: true
   home_card: true
+  format: "Report"
+  home_line: "Open study and dataset: 22 hurricanes and 174 FCC outage reports, checked against a second extraction and their printed totals."
+  home_label: "Data audit · DOI 10.5281/zenodo.24477809"
+  link_text: "Read the study"
   target_date: ""
 
 - title: "Medicaid expansion and uninsurance among low-income adults"
@@ -63,6 +72,13 @@
   data_note: "Public data: Census American Community Survey microdata and KFF expansion dates."
   status: "live"
   home_card: true
+  format: "Brief"
+  short_title: "Medicaid expansion and uninsurance"
+  home_line: "One policy question, one design: staggered difference-in-differences on Census data for the 50 states and DC, 2009–2019."
+  home_label: "Impact evaluation"
+  link_text: "Read the Medicaid analysis"
+  services_example: true
+  services_line: "Staggered difference-in-differences on Census data, 50 states and DC, 2009–2019, with a committed analysis plan and sensitivity bounds."
   target_date: ""
 
 - title: "Who files the most severe-injury reports? It depends on how you count employers"
@@ -78,4 +94,11 @@
     - "Reproducible code"
   data_note: "Public data: OSHA Severe Injury Reports (federal-OSHA jurisdictions only) and company Form 10-K filings."
   status: "live"
+  format: "Brief"
+  home_line: "One federal file: 105,996 OSHA severe-injury reports and 71,454 raw employer names, resolved step by step."
+  home_label: "Data audit"
+  link_text: "Read the OSHA audit"
+  services_example: true
+  services_title: "Who files the most severe-injury reports?"
+  services_line: "105,996 OSHA severe-injury reports and 71,454 raw employer names, resolved step by step, with each merge rule stated."
   target_date: ""

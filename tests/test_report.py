@@ -26,7 +26,7 @@ import page_guard  # noqa: E402
 import report  # noqa: E402
 
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site.yaml", "templates", "static",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "logo.py", "site.yaml", "templates", "static",
           "content", "demos/results/osha_audit.json"]
 STORY = json.loads((ROOT / "content" / "data" / "hurricane-story.json").read_text(encoding="utf-8"))
 OLD_IDS = [ln.strip() for ln in (ROOT / "content" / "data" / "hurricane-anchors-4.0.0.txt").read_text(
@@ -98,9 +98,9 @@ def test_local_nav_marks_the_current_page(pages):
 
 def test_the_site_button_is_left_out_on_the_report_pages_only(site, pages):
     for p in pages.values():
-        assert "Request a 20-minute fit call" not in p.split("<main", 1)[0]
+        assert "Book an introductory call" not in p.split("<main", 1)[0]
     services = (site / "services" / "index.html").read_text(encoding="utf-8")
-    assert "Request a 20-minute fit call" in services.split("<main", 1)[0]
+    assert "Book an introductory call" in services.split("<main", 1)[0]
     assert 'id="if-this-were-your-data"' in services  # moved there from the report
 
 

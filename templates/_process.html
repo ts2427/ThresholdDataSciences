@@ -1,0 +1,16 @@
+{# How an engagement runs (Phase 2c): one continuous step line across the five steps, the orange rise at the written
+   scope, where the plan and price are fixed. `long` adds each step's full line from how-i-work.md (How I Work page);
+   otherwise the short note. Phones: a vertical list with the same markers. #}
+<ol class="steps{% if long %} long{% endif %}">
+  {% for s in engagement_steps %}
+  <li class="{% if loop.index == 2 %}rise{% elif loop.index > 2 %}after-rise{% endif %}">
+    <svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {%- if loop.index == 1 %}<rect x="0" y="19" width="200" height="3" fill="#0F2338"/>
+      {%- elif loop.index == 2 %}<rect x="0" y="19" width="98" height="3" fill="#0F2338"/><rect x="98" y="0" width="4" height="22" fill="#C7621B"/><rect x="102" y="0" width="98" height="3" fill="#0F2338"/>
+      {%- else %}<rect x="0" y="0" width="200" height="3" fill="#0F2338"/>{% endif -%}
+    </svg>
+    <span class="name">{{ s.short_name }}</span>
+    <span class="note">{% if long %}{{ s.line }}{% else %}{{ s.note }}{% endif %}</span>
+  </li>
+  {% endfor %}
+</ol>

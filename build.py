@@ -28,7 +28,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import figures as figlib
 import page_guard
 import report
+import logo
 import report_charts
+import site_extras
 
 HERE = Path(__file__).parent
 CONTENT = HERE / "content"
@@ -44,6 +46,7 @@ env = Environment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
+env.globals["logo"] = logo  # the mark and lockups (templates/_logo.html)
 
 
 # ---------------------------------------------------------------- helpers ----
@@ -84,10 +87,13 @@ def parse_md(path):
 
 
 def fmt_date(d):
-    """'August 24, 2026' — no zero-padding, portable across platforms."""
+    """'24 August 2026' — the one date format on the site (Phase 2b); no zero-padding, portable across platforms."""
     if isinstance(d, str):
         d = datetime.strptime(d, "%Y-%m-%d").date()
-    return f"{d.strftime('%B')} {d.day}, {d.year}"
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+
+env.filters["display_date"] = fmt_date  # templates: {{ iso | display_date }}
 
 
 def iso_date(d):
@@ -122,6 +128,7 @@ def jsonld_graph(extra=None):
         "@id": f"{base}/#organization",
         "name": SITE["name"],
         "url": f"{base}/",
+        "logo": f"{base}/static/img/logo.svg",
         "founder": {"@id": f"{base}/#person"},
         "description": SITE["description"],
     }
@@ -139,6 +146,8 @@ def jsonld_graph(extra=None):
                                author.get("orcid"), author.get("personal_site"))
                    if u],
     }
+    if SITE.get("about_headshot"):  # the About page's photo (Phase 2)
+        person["image"] = f"{base}{SITE['about_headshot']}"
     graph = [org, person]
     if extra:
         graph.extend(extra if isinstance(extra, list) else [extra])
@@ -219,6 +228,22 @@ def dataset_node(view):
         "includedInDataCatalog": {"@type": "DataCatalog", "name": "Zenodo", "url": "https://zenodo.org"},
         "subjectOf": {"@id": f"{base}{view['url']}#article"},
     }
+
+
+def faq_node(body_html, path):
+    """schema.org FAQPage from a page's "Questions" list: each item is <li><strong>Question</strong> answer</li>."""
+    m = re.search(r'<h2 id="questions">.*?</h2>\s*<ul>(.*?)</ul>', body_html, re.S)
+    if not m:
+        return None
+    qa = []
+    for item in re.findall(r"<li>(.*?)</li>", m.group(1), re.S):
+        q = re.search(r"<strong>(.*?)</strong>(.*)", item, re.S)
+        if q:
+            text = lambda s: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s))).strip()
+            qa.append({"@type": "Question", "name": text(q.group(1)),
+                       "acceptedAnswer": {"@type": "Answer", "text": text(q.group(2))}})
+    return {"@type": "FAQPage", "@id": f"{SITE['base_url']}{path}#faq", "url": f"{SITE['base_url']}{path}",
+            "mainEntity": qa} if qa else None
 
 
 def collection_node(name, path, description):
@@ -430,6 +455,10 @@ SITE["year"] = date.today().year
 # Production only: the deploy workflow sets SITE_ENV=production. Local builds, previews, audits and tests leave
 # the Google Analytics tag out (templates/_analytics.html), so they never send hits to the live property.
 SITE["production"] = os.environ.get("SITE_ENV") == "production"
+# Dates on pages (site.yaml show_dates; absent = shown). When false, no page shows a date or "Last updated" line
+# except the policy pages (their own text) and the hurricane report's pages (report.py). Ordering, the RSS feed, the
+# sitemap and the JSON-LD still use the dates.
+SITE["show_dates"] = bool(SITE.get("show_dates", True))
 
 if not SITE.get("contact_email") and not SITE.get("contact_form_action"):
     print("=" * 70)
@@ -452,7 +481,7 @@ SITE["show_price_range"] = (
     and not _is_placeholder(SITE.get("price_range_high")))
 
 DEMO_TAG = "Demonstration · Public data · Not client work"
-WORK_LABEL = "Demonstrations built on public data. None is client work."  # said once, at the top of /work/
+WORK_LABEL = "Demonstrations built on public data. None is client work."  # said once, on /research/
 FEATURED_LABEL = "Demonstration · Public data"  # the home page's featured example stands alone there
 WORK_MARKERS = ("Open dataset", "DOI", "Reproducible code", "Datasheet")  # shown only where true
 SITE["demo_tag"] = DEMO_TAG
@@ -914,14 +943,35 @@ def main():
     print(f"figure check: {_figure_count} verified figure(s) rendered, "
           "0 unverified on published pages")
 
+    # The sample deliverable (Phase 2): the Medicaid analysis plan, word for word, as a PDF (sample_pdf.py). Rendered
+    # first so its page count can go in the link text; copied into dist/static/samples/ after the static assets.
+    plan_md = HERE / "demos" / "docs" / "analysis_plan.md"
+    sample_tmp = Path(tempfile.gettempdir()) / "tds-sample-analysis-plan.pdf"
+    SITE["sample_pdf"] = None
+    if plan_md.exists():
+        import sample_pdf
+        SITE["sample_pdf"] = {"url": "/static/samples/sample-analysis-plan.pdf",
+                              "pages": sample_pdf.render(plan_md, sample_tmp, _ttf)}
+    else:  # only in partial copies of the repository (some tests); tests/test_phase2.py checks the real build has it
+        print("sample PDF: skipped (demos/docs/analysis_plan.md not in this copy); its links are left out")
+
     pages = load_pages()
     SITE["has_methods"] = "methods" in pages
+    sample_link = ""
+    if SITE["sample_pdf"]:
+        sample_link = ('<p><a class="text-link" href="/sample-analysis-plan/">See a sample analysis plan'
+                       '<span aria-hidden="true">&nbsp;&rarr;</span></a></p>')
     research = load_yaml(CONTENT / "research.yaml") or []
     research_html = env.get_template("_research_list.html").render(
-        research=research)
+        research=research, site=SITE)
     for page in pages.values():
         page["body"] = page["body"].replace("<p>[research-list]</p>",
-                                            research_html)
+                                            research_html).replace("<p>[sample-pdf]</p>", sample_link)
+        if "<p>[dataset-doi]</p>" in page["body"]:  # About (Phase 2b): the dataset's DOI, as a link and copyable text
+            hd = next((p["dataset"] for p in analysis if p.get("report")), None)
+            doi_html = (f'<p class="doi-line">Dataset DOI (all versions): <a href="https://doi.org/{html.escape(hd["concept_doi"])}">'
+                        f'<code>{html.escape(hd["concept_doi"])}</code></a></p>') if hd else ""
+            page["body"] = page["body"].replace("<p>[dataset-doi]</p>", doi_html)
     services, entry_offers = load_services()
     work_live, work_in_progress, work_research = load_work(services, analysis)
     # A service card links to a worked example only if the service allows it (services.yaml worked_example)
@@ -949,19 +999,48 @@ def main():
 
     urls = ["/"]
 
+    # Phase 2b/2c: share images for the main pages (drawn after the static copy), the recovery chart (Research page),
+    # the last-updated dates and the sample deliverable page.
+    og_jobs = []
+
+    def og(slug, title):
+        og_jobs.append((slug, title))
+        return {"og_image": f"/static/img/og/page-{slug}.png", "og_image_width": 1200, "og_image_height": 630,
+                "og_image_alt": f"Threshold Data Sciences: {title}"}
+
+    study = next((piece for piece in analysis if piece.get("report")), None)  # the open study
+    chart = site_extras.recovery_chart(STATIC / "data" / "hurricane-story-recovery.csv",
+                                       STATIC / "data" / "hurricane-story-peaks.csv",
+                                       study["url"] if study else "/analysis/when-the-network-goes-dark/")
+    print(f"restoration chart: {chart['n_lines']} lines drawn for {chart['n_storms']} storms in the recovery CSV "
+          f"({chart['years'][0]}–{chart['years'][1]})")
+    story = json.loads((CONTENT / "data" / "hurricane-story.json").read_text(encoding="utf-8"))
+    SITE["sample_page"] = "/sample-analysis-plan/" if SITE["sample_pdf"] else None
+    env.globals["engagement_steps"] = site_extras.engagement_steps(CONTENT / "pages" / "how-i-work.md")
+
     # Home
-    render("home.html", "index.html",
-           issues=issues[:2], press=press, services=services,
-           entry_offers=entry_offers,
-           featured=featured[0], featured_label=FEATURED_LABEL,
-           question_examples=question_examples,
-           questions_with_work=questions_with_work, page_url="/")
+    # Phase 2c (mockups_v4/HomeD): each question's related item is its home_card example (never one for a service
+    # with worked_example: false; checked above); "Also in the research" lists the briefs and the newest issue.
+    home_related = {w["question"]: w for w in work_live if w.get("home_card") and w["question"] not in hidden}
+    briefs = [w for w in work_live if w.get("format") == "Brief"]
+    render("home.html", "index.html", **og("home", "Analysis you can defend."),
+           press=press, services=services, home_related=home_related, briefs=briefs,
+           latest_issue=issues[0] if issues else None, study=study,
+           n_storms=story["values"]["n_storms"]["value"], storm_years=chart["years"], page_url="/")
 
     # Services
     report_reuse = next((piece["report_parts"]["if-this-were-your-data"] for piece in analysis
                          if piece.get("report")), "")
+    services_examples = {}  # the worked-example box under each service (work.yaml services_example)
+    for w in work_live:
+        if w.get("services_example"):
+            if w["question"] in services_examples:
+                sys.exit(f"BUILD FAILED: two services_example items for {w['question']!r}.")
+            services_examples[w["question"]] = w
     render("services.html", "services/index.html",
            services=services, entry_offers=entry_offers, report_reuse=report_reuse,
+           services_examples=services_examples, **og("services", "Three questions. Fixed scope, quoted in writing."),
+           updated=site_extras.last_updated(HERE, ["content/services.yaml"]),
            questions_with_work=questions_with_work, page_url="/services/",
            schema_extra=collection_node(
                "Services", "/services/",
@@ -969,14 +1048,19 @@ def main():
                "Predictive & Retention Models from Threshold Data Sciences."))
     urls.append("/services/")
 
-    # Work
-    render("work.html", "work/index.html",
-           live=work_live, in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
-           page_url="/work/",
+    # Research (Phase 2: was /work/, which now redirects here)
+    render("work.html", "research/index.html", **og("research", "Research: open studies, data audits and essays"),
+           updated=site_extras.last_updated(HERE, ["content/work.yaml", "content/analysis", "content/threshold-effects"]),
+           live=[{**w, "iso_date": next((p["iso_date"] for p in analysis if p["url"] == w.get("url")), None),
+                  "display_date": next((p["display_date"] for p in analysis if p["url"] == w.get("url")), None)}
+                 for w in work_live if not study or w.get("url") != study["url"]],
+           in_progress=work_in_progress, research=work_research, work_label=WORK_LABEL,
+           study=study, chart=chart, issues=issues, publications=sorted(research, key=lambda r: -int(r["year"])),
+           page_url="/research/",
            schema_extra=collection_node(
-               "Work", "/work/",
-               "Worked examples on public data from Threshold Data Sciences."))
-    urls.append("/work/")
+               "Research", "/research/",
+               "Studies, analyses and writing on public data from Threshold Data Sciences."))
+    urls.append("/research/")
 
     # Threshold Effects archive + issues
     categories = sorted({i["category"] for i in issues if i.get("category")})
@@ -1041,20 +1125,35 @@ def main():
     # Retired URLs: meta-refresh + canonical stubs (GitHub Pages has no
     # server-side redirects). Not in the sitemap.
     for old, new, label in (("/advisory/", "/services/", "Services"),
-                            ("/research/", "/about/#writing", "Writing")):
+                            ("/work/", "/research/", "Research")):
         tpl = env.get_template("redirect.html")
         write(old.strip("/") + "/index.html",
               tpl.render(site=SITE, target=new, label=label))
 
     # Markdown-driven pages
+    page_og = {"about": f"Timothy D. Spivey, {SITE['author']['job_title']}", "how-i-work": "How an engagement runs"}
     for slug, page in pages.items():
         tpl = page.get("template", "page.html")
-        render(tpl, f"{slug}/index.html", page=page, page_url=f"/{slug}/")
+        extra = og(slug, page_og[slug]) if slug in page_og else {}
+        if tpl == "how_i_work.html":  # the first section is drawn as the diagram (_process.html) from the same list
+            first = page["body"].index('<h2 id="how-an-engagement-runs">')
+            page["body_rest"] = page["body"][page["body"].index("<h2", first + 3):]
+            faq = faq_node(page["body"], f"/{slug}/")
+            if faq:
+                extra["schema_extra"] = faq
+        render(tpl, f"{slug}/index.html", page=page, page_url=f"/{slug}/", **extra)
         urls.append(f"/{slug}/")
+
+    # The sample deliverable page (Phase 2b): the plan's own headings, with the PDF's page numbers
+    if SITE["sample_page"]:
+        render("sample.html", "sample-analysis-plan/index.html", page_url="/sample-analysis-plan/",
+               contents=site_extras.plan_contents(plan_md, sample_pdf.SECTIONS),
+               **og("sample-analysis-plan", "Sample deliverable: an analysis plan"))
+        urls.append("/sample-analysis-plan/")
 
     # Contact-form landing page (noindex, excluded from sitemap)
     if SITE.get("contact_form_action"):
-        render("thanks.html", "contact/thanks/index.html",
+        render("thanks.html", "contact/thanks/index.html", latest_issue=issues[0] if issues else None,
                page_url="/contact/thanks/")
 
     # 404
@@ -1068,7 +1167,7 @@ def main():
     # Pages requires it there to keep the custom domain across deploys).
     shutil.copytree(STATIC, DIST / "static",
                     ignore=shutil.ignore_patterns("CNAME"))
-    for fav in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
+    for fav in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "favicon.ico"):
         src = STATIC / "img" / fav
         if src.exists():
             shutil.copy(src, DIST / fav)
@@ -1078,6 +1177,14 @@ def main():
     # .nojekyll stops GitHub Pages running Jekyll over the output (Jekyll
     # would drop files and directories that begin with an underscore).
     (DIST / ".nojekyll").write_text("")
+
+    if SITE["sample_pdf"]:
+        (DIST / "static" / "samples").mkdir(parents=True, exist_ok=True)
+        shutil.copy(sample_tmp, DIST / "static" / "samples" / "sample-analysis-plan.pdf")
+        print(f"wrote static/samples/sample-analysis-plan.pdf ({SITE['sample_pdf']['pages']} pages)")
+
+    for slug, title in og_jobs:  # the main pages' share images (Phase 2b)
+        site_extras.og_card(DIST / "static" / "img" / "og" / f"page-{slug}.png", title, _ttf)
 
     # Per-issue share cards (after copytree so dist/static exists).
     for issue in issues:

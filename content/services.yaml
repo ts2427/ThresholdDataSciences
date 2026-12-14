@@ -1,5 +1,5 @@
 # The three services, in the order they appear on /services/ and the home
-# page. Each renders as a section at /services/#<slug>. `card_line` (one
+# page. Each renders as a section at /services/#<slug>. `home_sentence` is the home page's line (v4 mockup). `card_line` (one
 # sentence) and `methods_line` are the short forms used on the home cards.
 
 services:
@@ -10,6 +10,7 @@ services:
       You changed something — a price, a policy, a process, a program. I
       measure whether it made a difference, how much, and how sure you can be.
     card_line: "I measure whether a change made a difference, how much, and how sure you can be."
+    home_sentence: "Measure whether a change in price, policy, process or program made a difference, and how sure you can be."
     methods_line: "Event studies · Difference-in-differences · Survival models · Equivalence testing"
     methods:
       - "Event studies"
@@ -34,6 +35,7 @@ services:
       counting. Duplicates, definitions, joins and dates are where most bad
       conclusions start.
     card_line: "Before a number drives a decision, find out what it is actually counting."
+    home_sentence: "Find out what a number is actually counting before it drives a decision."
     methods_line: "Data profiling · Entity resolution · Metric definitions · Python and SQL"
     methods:
       - "Data-quality profiling"
@@ -61,6 +63,7 @@ services:
       back — with models that are calibrated, checked for fairness and tied
       to a decision rule.
     card_line: "Who is likely to leave, what it is worth to act, and where effort pays back."
+    home_sentence: "Estimate who is likely to leave, what it is worth to act, and where effort pays back."
     methods_line: "Calibrated classification · Lifetime value · Uplift · Forecasting"
     methods:
       - "Calibrated classification"
@@ -74,23 +77,34 @@ services:
       - "An estimate of revenue at risk"
       - "A targeting rule"
       - "A dashboard"
+    # the home card shows three deliverables; this one joins the last two (v2 mockup)
+    home_deliverables:
+      - "A calibrated model"
+      - "An estimate of revenue at risk"
+      - "A targeting rule and a dashboard"
     offer:
       name: "Retention Model Sprint"
       scope: "Model, an estimate of revenue at risk, targeting rule and dashboard."
       timeline: "4–6 weeks"
 
-# Ways in. `price` shows only when site.yaml show_prices is true.
+# Ways in. `price` is never shown while site.yaml show_prices is false. card_meta and card_detail are what the
+# Services page's "Ways to start" cards print (v2 mockup); detail is the longer description.
 entry_offers:
-  - name: "Free fit call"
-    detail: "20 minutes to see whether the question is one I can help with. Comes before either offer below."
+  - name: "Introductory call"
+    detail: "20 minutes to see whether the question is one I can help with. Comes before any paid work."
     timeline: "20 minutes"
+    card_meta: "20 minutes · free"
+    card_detail: "See whether the question is one I can help with. Comes before any paid work."
     price: "Free"
     always_show_price: true
   - name: "Second-Opinion Method Review"
     detail: "A written memo of up to 5 pages on an existing analysis, model or vendor claim, plus one 45-minute call."
     timeline: "5 business days"
+    card_meta: "5 business days · fixed fee"
     price: "$1,500"
   - name: "Paid Scoping"
     detail: "A one-week written analysis plan for projects where the question or the data is still unclear. The fee is credited in full toward a follow-on project."
     timeline: "1 week"
+    card_meta: "1 week · fixed fee, credited in full"
+    card_detail: "A written analysis plan for projects where the question or the data is still unclear. The fee is credited toward a follow-on engagement."
     price: "$1,250"

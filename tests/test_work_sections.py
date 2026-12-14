@@ -1,8 +1,8 @@
-"""Research items on /work/ and the per-service worked_example flag.
+"""Research items on /research/ (was /work/) and the per-service worked_example flag.
 
 Research (work.yaml `section: research`) is listed under its own heading and is never a worked example for a service;
-a service with `worked_example: false` (services.yaml) shows no "See a worked example" link on the home or services
-pages. Each test builds the site into a temporary copy of the repository, so the working dist/ is never touched.
+a service with `worked_example: false` (services.yaml) never links to an example: no worked-example box on /services/,
+and on the home page no service column links to an example and no "Work in public" card is tied to it. Each test builds the site into a temporary copy of the repository, so the working dist/ is never touched.
 """
 import importlib.util
 import re
@@ -11,11 +11,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_PYTHON = sys.executable if importlib.util.find_spec("jinja2") else (shutil.which("python") or sys.executable)
-NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site.yaml", "templates", "static", "content",
+NEEDED = ["build.py", "figures.py", "page_guard.py", "report.py", "report_charts.py", "site_extras.py", "logo.py", "site.yaml", "templates", "static", "content",
           "demos/results/osha_audit.json"]
-LINK = re.compile(r'See a worked example<span class="visually-hidden"> for “([^”]*)”')
 
 
 def copy_repo(tmp_path: Path) -> Path:
@@ -30,22 +31,69 @@ def build(root: Path) -> subprocess.CompletedProcess:
     return subprocess.run([BUILD_PYTHON, "build.py"], cwd=root, capture_output=True, text=True)
 
 
+def _live_examples(root: Path):
+    """work.yaml's live, non-research items: {url: question}, plus the services_example item per question."""
+    items = yaml.safe_load((root / "content" / "work.yaml").read_text(encoding="utf-8")) or []
+    live = {w["url"]: w.get("question", "") for w in items
+            if w.get("status") == "live" and w.get("section") != "research" and w.get("url")}
+    boxed = {w["question"]: w["url"] for w in items if w.get("services_example") and w["url"] in live}
+    return live, boxed
+
+
+def _between(html: str, start: str, end: str) -> str:
+    i = html.index(start)
+    return html[i:html.index(end, i)]
+
+
 def test_research_section_and_hidden_service_link(tmp_path):
     root = copy_repo(tmp_path)
     assert build(root).returncode == 0
-    work = (root / "dist" / "work" / "index.html").read_text(encoding="utf-8")
-    assert '<h2 id="research-head">Research</h2>' in work
+    work = (root / "dist" / "research" / "index.html").read_text(encoding="utf-8")
+    assert '<h2 id="research-head">Independent research</h2>' in work
     research = work[work.index('id="research-head"'):]
-    assert "https://timothydspivey.com/retention-playbook" in research          # listed under Research
+    assert "https://timothydspivey.com/retention-playbook" in research          # listed under Independent research
     finished = work[work.index('id="live-head"'):work.index('id="research-head"')]
     assert "retention-playbook" not in finished                                   # not among service examples
-    services = {m for m in re.findall(r'^\s*question: "([^"]+)"', (root / "content" / "services.yaml").read_text(encoding="utf-8"), re.M)}
+    services = yaml.safe_load((root / "content" / "services.yaml").read_text(encoding="utf-8"))["services"]
     hidden = "What happens next?"
-    assert hidden in services
-    for page in ("index.html", "services/index.html"):
-        linked = set(LINK.findall((root / "dist" / page).read_text(encoding="utf-8")))
-        assert hidden not in linked, page                                          # flag: no worked-example link
-        assert linked, page                                                        # other services keep theirs
+    assert hidden in {s["question"] for s in services}
+    hidden_questions = {s["question"] for s in services if s.get("worked_example") is False}
+    assert hidden in hidden_questions
+    live, boxed = _live_examples(root)
+
+    # Services: every service with a live example has its box, linking to that example's page; a hidden one has none
+    page = (root / "dist" / "services" / "index.html").read_text(encoding="utf-8")
+    for s in services:
+        section = _between(page, f'id="{s["slug"]}"', "</section>")
+        if s["question"] in hidden_questions:
+            assert 'class="example-box"' not in section, s["slug"]             # flag: no worked-example box
+            assert not [u for u in live if f'href="{u}"' in section], s["slug"]  # and no link to any example
+        elif s["question"] in boxed:
+            box = _between(section, 'class="example-box"', "</div>")
+            assert f'href="{boxed[s["question"]]}"' in box, s["slug"]
+    assert boxed                                                                   # other services keep theirs
+
+    # Home (Phase 2c): a question column links only to a live example for its own question, and a hidden service's
+    # column links to none; "Also in the research" links only to live examples (or the newest essay), none tied to
+    # a hidden service
+    home = (root / "dist" / "index.html").read_text(encoding="utf-8")
+    columns = _between(home, 'class="questions"', 'data-block="selected-work"')
+    for item in re.findall(r"<li>(.*?)</li>", columns, re.S):
+        question = re.search(r"<h3>(.*?)</h3>", item).group(1).replace("&#39;", "'")
+        examples = [u for u in live if f'href="{u}"' in item]
+        if question in hidden_questions:
+            assert not examples, question
+        for url in examples:
+            assert live[url] == question, (question, url)
+    assert any(f'href="{u}"' in columns for u in live)                            # other questions keep theirs
+    card = _between(home, 'class="also-list"', "</ul>")
+    linked = re.findall(r'<a href="([^"]+)"', card)
+    assert linked
+    for url in linked:
+        if url.startswith("/threshold-effects/"):
+            continue                                                              # the newest essay
+        assert url in live, url
+        assert live[url] not in hidden_questions, url
 
 
 def test_research_item_cannot_claim_a_service(tmp_path):
