@@ -3,9 +3,9 @@ draft: false
 title: "Medicaid expansion and uninsurance among low-income adults"
 date: 2026-11-19
 updated: 2026-11-19
-summary: "A worked example of a staggered difference-in-differences analysis on public Census data: in Medicaid expansion states, the uninsured rate among adults under 138% of the poverty line fell about 7.2 percentage points more than in comparison states (95% interval 4.6 to 9.7)."
+summary: "A worked example of a staggered difference-in-differences analysis on public Census data: in Medicaid expansion states, the uninsured rate among adults under 138% of the poverty line fell about 7.2 percentage points more than in comparison states (−7.2 points, 95% interval −9.7 to −4.6)."
 method: >-
-  Callaway–Sant'Anna difference-in-differences (R did 2.5.1), states that
+  Callaway–Sant'Anna difference-in-differences (the R package did, version 2.5.1), states that
   expanded in 2014, 2015, 2016 or 2019 compared with states not yet treated
   and never treated, 2009–2019, doubly robust, weighted by each state's
   low-income adult population, standard errors clustered by state with a
@@ -75,7 +75,7 @@ it changed, over the same years, in states that had not yet expanded.
 ## Result
 
 **In expansion states, the uninsured rate among low-income adults fell
-7.2 percentage points more than in comparison states (95% interval 4.6 to 9.7).**
+7.2 percentage points more than in comparison states (−7.2 points, 95% interval −9.7 to −4.6).**
 
 [figure:fig-1]
 
@@ -129,7 +129,7 @@ unusable here: its covariance matrix has a condition number of about
 4.7 × 10⁷ because the 2015, 2016 and 2019 groups have two or three states
 each. Looked at one group at a time, the 2014 states are flat before
 expansion, but the 2015 states (Indiana, New Hampshire, Pennsylvania) were
-already drifting (e = -6: −4.3 points (z = −3.2); e = -5: −3.3 points (z = −2.2)). Dropping them leaves the
+already drifting (e = −6: −4.3 points (z = −3.2); e = −5: −3.3 points (z = −2.2)). Dropping them leaves the
 result unchanged.
 
 **How much a pre-trend could matter.** Moderate robustness — the average
