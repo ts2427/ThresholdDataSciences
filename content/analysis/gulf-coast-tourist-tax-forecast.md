@@ -73,7 +73,7 @@ figures:
     digits: 1
     suffix: "%"
     x_label: "Change in July 2026 to June 2027 collections, median scenario (%)"
-    title: "In the storm-year scenario, the year's total barely moves"
+    title: "Past landfalls: small median change in the year's total, wide spread, with Ian as the large exception"
     caption: "A planning scenario, not a prediction: a hurricane landfall near each county in September 2026, with the median shortfall seen after past landfalls applied to September, October and November. The 25th and 75th percentile results are in the data table."
     source: "Florida Department of Revenue, Form 3; NOAA/NHC HURDAT2; scenario by Threshold Data Sciences."
     source_url: ""
@@ -153,14 +153,16 @@ the following 12 months, and scored only against months with a reported figure.
 This is a planning scenario, not a prediction. Nine hurricanes made landfall on or near Florida's Gulf coast from
 2016 to 2024; six of them (Hermine, Irma, Ian, Idalia, Debby and Helene) had nearby counties among the nine used
 here. In those counties, collections in the landfall month and the two months after were compared with what the
-method had forecast the month before. The median shortfall was 4% in the landfall month and 1% the month after; in
-the second month after, collections were 13% above the forecast. Applied to a landfall in September 2026, the year's
-total rises by 0.4% to 1.0% in the median case, and moves by between -1.6% and +2.6% across the middle half of past
-outcomes.
+method had forecast the month before. Across the middle half of cases (the 25th to 75th percentile), collections
+were 6% to 2% below the forecast in the landfall month, between 15% below and 8% above it the month after, and 4% to
+20% above it in the second month after; the medians were 4% below, 1% below and 13% above. Applied to a landfall in
+September 2026, the year's total moves by between -1.6% and +2.6% across the middle half of past outcomes, and by
++0.4% to +1.0% in the median case.
 
 The middle of the distribution hides the cases that matter most for a budget. After Hurricane Ian in 2022, Lee
 County's collections were 28% below the forecast in October and 41% below in November. Most past landfalls in the
-data fell on smaller counties, where collections were often near or above the forecast within two months.
+data fell on smaller counties, where collections were often near or above the forecast within two months. The
+median comes mostly from small counties and is not a planning figure for a direct hit on a large county.
 
 [figure:fig-5]
 
