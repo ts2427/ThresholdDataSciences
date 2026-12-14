@@ -48,7 +48,7 @@
       {% for s in services %}
       {% set rel = home_related.get(s.question) %}
       <li>
-        <h3>{{ s.area_name }}</h3>
+        <h3>{{ s.name }}</h3>
         <p class="area-question">{{ s.question }}</p>
         <p>{{ s.home_sentence }}</p>
         <a class="text-link" href="/services/#{{ s.slug }}">{{ s.explore_link }}<span aria-hidden="true">&nbsp;&rarr;</span></a>
@@ -124,7 +124,7 @@
               <option value="">Choose one</option>
               <option>Impact evaluation</option>
               <option>Data &amp; measurement audit</option>
-              <option>Predictive modeling</option>
+              <option>Forecasting &amp; planning</option>
               <option>Not yet sure</option>
             </select>
           </label>

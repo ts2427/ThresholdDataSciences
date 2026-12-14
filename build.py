@@ -1044,8 +1044,8 @@ def main():
            questions_with_work=questions_with_work, page_url="/services/",
            schema_extra=collection_node(
                "Services", "/services/",
-               "Impact & Evaluation Analysis, Data & Measurement Audit, and "
-               "Predictive & Retention Models from Threshold Data Sciences."))
+               "Impact Evaluation, Data & Measurement Audit, and "
+               "Forecasting & Planning from Threshold Data Sciences."))
     urls.append("/services/")
 
     # Research (Phase 2: was /work/, which now redirects here)
