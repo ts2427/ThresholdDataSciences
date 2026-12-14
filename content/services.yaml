@@ -58,8 +58,6 @@ services:
     # Forecasting & Planning replaced the retention-modelling service on 14 Dec 2026 (retention modelling is no longer
     # offered). Old links to /services/#predictive-retention land here through an empty anchor at the section's start.
     question: "What happens next?"
-    # A sample is being built separately; no worked-example box or link until then.
-    worked_example: false
     name: "Forecasting & Planning"
     summary: >-
       Budgets, staffing plans and capital decisions rest on a view of what comes

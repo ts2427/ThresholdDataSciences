@@ -109,7 +109,6 @@
 - title: "Forecasting tourist development tax revenue for Gulf Coast counties"
   url: "/analysis/gulf-coast-tourist-tax-forecast/"
   question: "What happens next?"
-  draft: true   # hidden everywhere while the analysis page is a draft (build.py load_work skips draft items)
   what: "Forecast with a backtest: monthly bed-tax collections for nine Florida Gulf Coast counties, 12 months ahead, with 80% and 95% ranges and a storm-year scenario."
   summary: "Seasonal naive, ETS and seasonal ARIMA forecasts tested at 55 past forecast dates, with the analysis plan committed before any model was fitted."
   methods:
@@ -120,6 +119,10 @@
     - "Reproducible code"
   data_note: "Public data: Florida Department of Revenue Form 3 and NOAA/NHC HURDAT2."
   status: "live"
+  home_card: true
   format: "Brief"
+  related_label: "Example"
   link_text: "Read the forecast"
+  services_example: true
+  services_line: "Monthly tourist development tax collections for nine Florida Gulf Coast counties, forecast 12 months ahead with 80% and 95% ranges, tested at 55 past forecast dates."
   target_date: ""

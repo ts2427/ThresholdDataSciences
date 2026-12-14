@@ -45,23 +45,13 @@ def _between(html: str, start: str, end: str) -> str:
     return html[i:html.index(end, i)]
 
 
-def test_research_section_and_hidden_service_link(tmp_path):
-    root = copy_repo(tmp_path)
-    assert build(root).returncode == 0
-    work = (root / "dist" / "research" / "index.html").read_text(encoding="utf-8")
-    assert '<h2 id="research-head">Independent research</h2>' in work
-    research = work[work.index('id="research-head"'):]
-    assert "https://timothydspivey.com/retention-playbook" in research          # listed under Independent research
-    finished = work[work.index('id="live-head"'):work.index('id="research-head"')]
-    assert "retention-playbook" not in finished                                   # not among service examples
+def _check_service_links(root: Path, hidden_questions: set):
+    """A service with a live example has its box on /services/ linking that example; a hidden service has no box and
+    no link to any example, on /services/ or the home page; home columns link only their own question's example."""
     services = yaml.safe_load((root / "content" / "services.yaml").read_text(encoding="utf-8"))["services"]
-    hidden = "What happens next?"
-    assert hidden in {s["question"] for s in services}
-    hidden_questions = {s["question"] for s in services if s.get("worked_example") is False}
-    assert hidden in hidden_questions
+    assert hidden_questions == {s["question"] for s in services if s.get("worked_example") is False}
     live, boxed = _live_examples(root)
 
-    # Services: every service with a live example has its box, linking to that example's page; a hidden one has none
     page = (root / "dist" / "services" / "index.html").read_text(encoding="utf-8")
     for s in services:
         section = _between(page, f'id="{s["slug"]}"', "</section>")
@@ -94,6 +84,36 @@ def test_research_section_and_hidden_service_link(tmp_path):
             continue                                                              # the newest essay
         assert url in live, url
         assert live[url] not in hidden_questions, url
+    return services, boxed
+
+
+def test_research_section_and_service_links(tmp_path):
+    root = copy_repo(tmp_path)
+    assert build(root).returncode == 0
+    work = (root / "dist" / "research" / "index.html").read_text(encoding="utf-8")
+    assert '<h2 id="research-head">Independent research</h2>' in work
+    research = work[work.index('id="research-head"'):]
+    assert "https://timothydspivey.com/retention-playbook" in research          # listed under Independent research
+    finished = work[work.index('id="live-head"'):work.index('id="research-head"')]
+    assert "retention-playbook" not in finished                                   # not among service examples
+    # 14 Dec: every service, Forecasting & Planning included, has its own worked example
+    services, boxed = _check_service_links(root, set())
+    assert set(boxed) == {s["question"] for s in services}
+
+
+def test_hidden_service_links_to_no_example(tmp_path):
+    root = copy_repo(tmp_path)
+    hidden = "What happens next?"
+    s = root / "content" / "services.yaml"
+    s.write_text(s.read_text(encoding="utf-8").replace(f'question: "{hidden}"\n', f'question: "{hidden}"\n    worked_example: false\n', 1),
+                 encoding="utf-8")
+    w = root / "content" / "work.yaml"
+    items = w.read_text(encoding="utf-8")
+    i = items.index(f'question: "{hidden}"')                                       # its example may not be a home card
+    w.write_text(items[:i] + items[i:].replace("  home_card: true\n", "", 1), encoding="utf-8")
+    r = build(root)
+    assert r.returncode == 0, r.stdout + r.stderr
+    _check_service_links(root, {hidden})
 
 
 def test_research_item_cannot_claim_a_service(tmp_path):
