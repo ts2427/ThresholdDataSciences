@@ -10,7 +10,8 @@
 # featured:  the home page's worked example (exactly one)
 # home_card: the example the home page's question card links to (one per question)
 # format:    Report or Brief: the type label on the home page and the Research page (Phase 2c);
-#            short_title: an optional shorter title for the home page's question card
+#            short_title: an optional shorter title for the home page's practice-area column;
+#            related_label: the label before it there ("Example", "Published research")
 # home_line, home_label, link_text: the home page's "Work in public" card (v2 mockup); every live item with a home_line
 #            is shown there, in file order
 # services_example, services_title (optional shorter title, also used on the home card), services_line: the worked-example box on /services/ for the item's question (one per question)
@@ -53,6 +54,7 @@
   featured: true
   home_card: true
   format: "Report"
+  related_label: "Published research"
   home_line: "Open study and dataset: 22 hurricanes and 174 FCC outage reports, checked against a second extraction and their printed totals."
   home_label: "Data audit · DOI 10.5281/zenodo.24477809"
   link_text: "Read the study"
@@ -73,7 +75,8 @@
   status: "live"
   home_card: true
   format: "Brief"
-  short_title: "Medicaid expansion and uninsurance"
+  related_label: "Example"
+  short_title: "Medicaid expansion and coverage among low-income adults"
   home_line: "One policy question, one design: staggered difference-in-differences on Census data for the 50 states and DC, 2009–2019."
   home_label: "Impact evaluation"
   link_text: "Read the Medicaid analysis"

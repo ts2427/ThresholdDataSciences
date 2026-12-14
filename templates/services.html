@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Services | {{ site.name }}{% endblock %}
-{% block meta_desc %}Three fixed-scope services from Threshold Data Sciences: Impact & Evaluation Analysis (did it work?), Data & Measurement Audit (can you trust the number?), and Predictive & Retention Models (what happens next?).{% endblock %}
+{% block meta_desc %}Three fixed-scope services from Threshold Data Sciences: Impact Evaluation (did it work?), Data & Measurement Audit (can you trust the number?), and Forecasting & Planning (what happens next?).{% endblock %}
 
 {% block content %}
 <section class="page-hero" aria-labelledby="hero-head">
   <div class="shell">
     <div class="hero-text">
       <p class="eyebrow">Services</p>
-      <h1 id="hero-head">Three questions. Fixed scope, quoted in writing.</h1>
-      <p class="lede">Each engagement answers one question with one written scope — the method, the data needed, the
-        deliverables, the timeline and the price — agreed before work starts.</p>
+      <h1 id="hero-head">Three practice areas. Fixed scope, agreed in writing.</h1>
+      <p class="lede">Every engagement begins with a written scope: the question, the method, the data needed, the
+        deliverables, the timeline and the fee, agreed before work starts.</p>
       <nav aria-label="On this page" class="on-this-page">
-        {% for s in services %}<a href="#{{ s.slug }}">{{ s.question }}</a>{% endfor %}
+        {% for s in services %}<a href="#{{ s.slug }}">{{ s.name }}</a>{% endfor %}
         <a href="#ways-in">Ways to start</a>
       </nav>
       {% if updated and site.show_dates %}<p class="last-updated">Last updated: <time datetime="{{ updated }}">{{ updated | display_date }}</time></p>{% endif %}
@@ -21,10 +21,12 @@
 
 {% for s in services %}
 <section class="section section-white service-block" id="{{ s.slug }}" aria-labelledby="{{ s.slug }}-head">
+  {% if s.old_anchor %}<span id="{{ s.old_anchor }}" class="old-anchor"></span>{% endif %}
   <div class="shell"><div class="panel service-grid">
     <div>
       <p class="eyebrow">{{ s.question }}</p>
-      <h2 id="{{ s.slug }}-head">{{ s.offer.name }}</h2>
+      <h2 id="{{ s.slug }}-head">{{ s.name }}</h2>
+      <p class="engagement-line">Engagement: {{ s.offer.name }}, {{ s.offer.timeline }}</p>
       <p class="service-summary-lg">{{ s.summary }}</p>
       <dl class="facts">
         <dt>Scope</dt><dd class="strong">{{ s.offer.scope }}</dd>
@@ -88,7 +90,7 @@
     </div>
     <div class="split-body">
       <ul class="dash-list">
-        <li>A written scope and fixed price within three business days of the introductory call</li>
+        <li>A written scope and fixed fee within three business days of the introductory call</li>
         <li>A midpoint check-in with early findings and any course correction</li>
         <li>A written report, the reproducible code and a data dictionary</li>
         <li>A 60-minute readout and 30 days of follow-up questions</li>
@@ -113,7 +115,7 @@
 <section class="closing-band" aria-labelledby="close-head">
   <div class="shell closing-inner">
     <div>
-      <h2 id="close-head">Not sure which question is yours?</h2>
+      <h2 id="close-head">Not sure where your project fits?</h2>
       <p>That is what the introductory call is for. Twenty minutes, free.</p>
     </div>
     <a class="btn btn-primary" href="/contact/">Book an introductory call</a>

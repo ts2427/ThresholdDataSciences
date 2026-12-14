@@ -107,7 +107,6 @@
     <nav aria-label="Footer" class="footer-grid">
       <div class="footer-brand">
         <p class="footer-brand-name on-dark">{{ lockup_b("#FFFFFF", 28, 42) }}<span class="visually-hidden">Threshold Data Sciences</span></p>
-        <p>Independent analytics practice of Timothy&nbsp;D.&nbsp;Spivey.</p>
         {% if site.contact_email %}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>{% endif %}
       </div>
       <div class="footer-col">
@@ -139,7 +138,7 @@
         </ul>
       </div>
     </nav>
-    <p class="footer-fine"><span class="footer-legal">{{ site.legal_line }}</span><span>&copy; {{ site.year }} Threshold Data Sciences</span></p>
+    <p class="footer-fine">&copy; {{ site.year }} Threshold Data Sciences{% if site.legal_line %} · {{ site.legal_line }}{% endif %}</p>
   </div>
 </footer>
 </body>

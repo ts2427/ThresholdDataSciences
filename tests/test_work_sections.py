@@ -79,7 +79,7 @@ def test_research_section_and_hidden_service_link(tmp_path):
     home = (root / "dist" / "index.html").read_text(encoding="utf-8")
     columns = _between(home, 'class="questions"', 'data-block="selected-work"')
     for item in re.findall(r"<li>(.*?)</li>", columns, re.S):
-        question = re.search(r"<h3>(.*?)</h3>", item).group(1).replace("&#39;", "'")
+        question = re.search(r'<p class="area-question">(.*?)</p>', item).group(1).replace("&#39;", "'")
         examples = [u for u in live if f'href="{u}"' in item]
         if question in hidden_questions:
             assert not examples, question

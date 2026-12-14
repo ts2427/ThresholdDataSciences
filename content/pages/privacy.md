@@ -5,7 +5,7 @@ summary: "What Threshold Data Sciences collects through this site, why, how long
 lede: "This site is built to collect as little as possible. This page describes, accurately, the whole of what it does collect."
 ---
 
-*Last updated: 12 December 2026*
+*Last updated: 14 December 2026*
 
 ## What this site collects
 
@@ -13,11 +13,12 @@ lede: "This site is built to collect as little as possible. This page describes,
 collects what you type into it:
 
 - your name;
-- your email address;
+- your work email address;
 - your organization (optional);
-- which of the three questions is closest to yours;
-- your description of the decision and the data; and
-- a budget range (optional).
+- your area of interest;
+- when you need an answer;
+- your project summary; and
+- a budget range (optional, on the contact page).
 
 Form submissions are delivered to my email by FormSubmit, a third-party form
 service. The site is hosted on GitHub Pages, which may log basic technical

@@ -117,5 +117,16 @@ def test_home_form_hidden_fields_match_the_contact_page(dist):
     assert action == SITE["contact_form_action"]
     home = (dist / "index.html").read_text(encoding="utf-8")
     form = home[home.index("<form"):home.index("</form>")]
-    for label in ("Name", "Email", "Which question is closest?", "The decision and the data, briefly"):
-        assert f"<label>{label}" in form, label
+    for label in ("Name", "Work email", "Organization", "Area of interest", "Project summary"):
+        assert re.search(rf"<label>(<span>)?{re.escape(label)}", form), label
+
+
+def test_services_anchors_including_the_old_predictive_retention_link(dist):
+    """Forecasting & Planning replaced the retention service (14 Dec): its section is #forecasting, and old links to
+    /services/#predictive-retention still land on it through an empty anchor at the section's start."""
+    page = (dist / "services" / "index.html").read_text(encoding="utf-8")
+    for anchor in ("impact-evaluation", "data-audit", "forecasting", "ways-in", "predictive-retention"):
+        assert f'id="{anchor}"' in page, anchor
+    section = page[page.index('id="forecasting"'):]
+    assert section.index('id="predictive-retention"') < section.index("Forecasting &amp; Planning")
+    assert "Engagement: Forecast Sprint, 3–5 weeks" in section

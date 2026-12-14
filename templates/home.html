@@ -40,15 +40,19 @@
 
 <section class="section section-white" aria-labelledby="q-head" data-block="questions">
   <div class="shell">
-    <h2 id="q-head">Three questions behind most hard decisions.</h2>
+    <div class="section-head">
+      <p class="eyebrow">Advisory services</p>
+      <h2 id="q-head">Independent analysis for decisions that will be scrutinized.</h2>
+    </div>
     <ul class="questions">
       {% for s in services %}
       {% set rel = home_related.get(s.question) %}
       <li>
-        <h3>{{ s.question }}</h3>
+        <h3>{{ s.name }}</h3>
+        <p class="area-question">{{ s.question }}</p>
         <p>{{ s.home_sentence }}</p>
-        <a class="text-link" href="/services/#{{ s.slug }}">How it works<span aria-hidden="true">&nbsp;&rarr;</span></a>
-        {% if rel %}<p class="related"><span class="type-label">{{ rel.format }}</span> · <a href="{{ rel.url }}">{{ rel.short_title or rel.title }}</a></p>{% endif %}
+        <a class="text-link" href="/services/#{{ s.slug }}">{{ s.explore_link }}<span aria-hidden="true">&nbsp;&rarr;</span></a>
+        {% if rel %}<p class="related"><span class="type-label">{{ rel.related_label or rel.format }}</span> · <a href="{{ rel.url }}">{{ rel.short_title or rel.title }}</a></p>{% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -101,11 +105,10 @@
   <div class="shell">
     <div class="contact-block">
       <div class="lead">
-        <h2 id="contact-head">Have a question worth investigating?</h2>
-        <p>Tell me the decision you're facing and the data behind it. The first step is a free 20-minute introductory
-          call to see whether an independent analysis makes sense.</p>
+        <p class="eyebrow">Start a conversation</p>
+        <h2 id="contact-head">Discuss a project</h2>
+        <p>{{ site.contact_intro | replace("{response_time}", site.response_time) }}</p>
         {% if site.contact_email %}<p class="muted">Or email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
-        <p class="meta"><strong class="ink">{{ site.author.name }}</strong>, {{ site.author.job_title }} · <a href="/about/">About</a></p>
       </div>
       {% if site.contact_form_action %}
       <div class="card">
@@ -113,20 +116,21 @@
           {% include "_form_hidden.html" %}
           <div class="two">
             <label>Name<input name="name" type="text" required autocomplete="name"></label>
-            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label>Work email<input name="email" type="email" required autocomplete="email"></label>
           </div>
-          <label>Which question is closest?
+          <label><span>Organization <span class="optional">(optional)</span></span><input name="organization" type="text" autocomplete="organization"></label>
+          <label>Area of interest
             <select name="question" required>
               <option value="">Choose one</option>
-              <option>Did it work?</option>
-              <option>Can you trust the number?</option>
-              <option>What happens next?</option>
-              <option>Not sure</option>
+              <option>Impact evaluation</option>
+              <option>Data &amp; measurement audit</option>
+              <option>Forecasting &amp; planning</option>
+              <option>Not yet sure</option>
             </select>
           </label>
-          <label>The decision and the data, briefly<textarea name="message" rows="4" required></textarea></label>
-          <p class="form-privacy muted">Please don't include confidential data here. If the work needs it, an NDA comes first.</p>
-          <button type="submit" class="btn btn-primary">Send</button>
+          <label>Project summary<span class="hint" id="home-summary-hint">The decision, the data available, and any timing</span><textarea name="message" rows="4" required aria-describedby="home-summary-hint"></textarea></label>
+          <p class="form-privacy muted">Please don't include confidential information. A mutual NDA can be put in place before any data is shared.</p>
+          <button type="submit" class="btn btn-primary">Send inquiry</button>
         </form>
       </div>
       {% endif %}

@@ -7,7 +7,7 @@
   <div class="shell">
     {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
     <h1>{{ page.title }}</h1>
-    {% if page.lede %}<p class="page-lede">{{ page.lede }}</p>{% endif %}
+    <p class="page-lede">{{ site.contact_intro | replace("{response_time}", site.response_time) }}</p>
   </div>
 </section>
 
@@ -26,7 +26,7 @@
           <input id="cf-name" name="name" type="text" required autocomplete="name">
         </div>
         <div class="form-field">
-          <label for="cf-email">Email</label>
+          <label for="cf-email">Work email</label>
           <input id="cf-email" name="email" type="email" required autocomplete="email">
         </div>
         <div class="form-field">
@@ -34,13 +34,13 @@
           <input id="cf-org" name="organization" type="text" autocomplete="organization">
         </div>
         <div class="form-field">
-          <label for="cf-question">Which question is closest?</label>
+          <label for="cf-question">Area of interest</label>
           <select id="cf-question" name="question" required>
             <option value="">Choose one</option>
-            <option>Did it work?</option>
-            <option>Can you trust the number?</option>
-            <option>What happens next?</option>
-            <option>Not sure</option>
+            <option>Impact evaluation</option>
+            <option>Data &amp; measurement audit</option>
+            <option>Forecasting &amp; planning</option>
+            <option>Not yet sure</option>
           </select>
         </div>
         <div class="form-field">
@@ -54,8 +54,9 @@
           </select>
         </div>
         <div class="form-field">
-          <label for="cf-message">The decision and the data, briefly</label>
-          <textarea id="cf-message" name="message" rows="6" required></textarea>
+          <label for="cf-message">Project summary</label>
+          <p class="hint" id="cf-message-hint">The decision, the data available, and any timing</p>
+          <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-hint"></textarea>
         </div>
         <div class="form-field">
           <label for="cf-budget">Budget range <span class="optional">(optional)</span></label>
@@ -68,8 +69,8 @@
             <option>Not sure yet</option>
           </select>
         </div>
-        <p class="form-privacy">Please don't include confidential data here. If the work needs it, an NDA comes first.</p>
-        <button type="submit" class="btn btn-primary">Send</button>
+        <p class="form-privacy">Please don't include confidential information. A mutual NDA can be put in place before any data is shared.</p>
+        <button type="submit" class="btn btn-primary">Send inquiry</button>
         <p class="form-note">What you submit is used only to read and reply to
           your inquiry. See the <a href="/privacy/">privacy policy</a>.</p>
       </form>

@@ -1,16 +1,18 @@
 # The three services, in the order they appear on /services/ and the home
-# page. Each renders as a section at /services/#<slug>. `home_sentence` is the home page's line (v4 mockup). `card_line` (one
+# page. Each renders as a section at /services/#<slug>. `name` (the practice area), `question`, `home_sentence` and `explore_link` are the home page's column (14 Dec);
+# `old_anchor` keeps an earlier slug's links landing on the section. `card_line` (one
 # sentence) and `methods_line` are the short forms used on the home cards.
 
 services:
   - slug: "impact-evaluation"
     question: "Did it work?"
-    name: "Impact & Evaluation Analysis"
+    name: "Impact Evaluation"
     summary: >-
       You changed something — a price, a policy, a process, a program. I
       measure whether it made a difference, how much, and how sure you can be.
     card_line: "I measure whether a change made a difference, how much, and how sure you can be."
-    home_sentence: "Measure whether a change in price, policy, process or program made a difference, and how sure you can be."
+    home_sentence: "Rigorous measurement of whether a policy, program, pricing or operational change achieved its intended effect, and with what degree of confidence."
+    explore_link: "Explore impact evaluation"
     methods_line: "Event studies · Difference-in-differences · Survival models · Equivalence testing"
     methods:
       - "Event studies"
@@ -35,7 +37,8 @@ services:
       counting. Duplicates, definitions, joins and dates are where most bad
       conclusions start.
     card_line: "Before a number drives a decision, find out what it is actually counting."
-    home_sentence: "Find out what a number is actually counting before it drives a decision."
+    home_sentence: "Independent review of the data, definitions and methods behind a key figure before it informs a decision, a filing or a public statement."
+    explore_link: "Explore data audits"
     methods_line: "Data profiling · Entity resolution · Metric definitions · Python and SQL"
     methods:
       - "Data-quality profiling"
@@ -51,41 +54,36 @@ services:
       scope: "One dataset or KPI family, a findings memo, a cleaned dataset and the code."
       timeline: "2–3 weeks"
 
-  - slug: "predictive-retention"
+  - slug: "forecasting"
+    # Forecasting & Planning replaced the retention-modelling service on 14 Dec 2026 (retention modelling is no longer
+    # offered). Old links to /services/#predictive-retention land here through an empty anchor at the section's start.
     question: "What happens next?"
-    # No worked example yet: the retention playbook is research (KKBox, academic use only) hosted on
-    # timothydspivey.com. Set true once a non-KKBox example exists; until then the home and services cards
-    # show no "See a worked example" link for this question.
+    # A sample is being built separately; no worked-example box or link until then.
     worked_example: false
-    name: "Predictive & Retention Models"
+    name: "Forecasting & Planning"
     summary: >-
-      Who is likely to leave, what it is worth to act, and where effort pays
-      back — with models that are calibrated, checked for fairness and tied
-      to a decision rule.
-    card_line: "Who is likely to leave, what it is worth to act, and where effort pays back."
-    home_sentence: "Estimate who is likely to leave, what it is worth to act, and where effort pays back."
-    methods_line: "Calibrated classification · Lifetime value · Uplift · Forecasting"
+      Budgets, staffing plans and capital decisions rest on a view of what comes
+      next. I build forecasts that state their uncertainty, show how accurate they
+      would have been in past years, and can be refreshed as new data arrives.
+    card_line: "Forecasts with honest ranges, tested against what actually happened."
+    home_sentence: "Forecasts of revenue, demand and workload with honest ranges, tested against what actually happened, so budgets and staffing plans hold up."
+    explore_link: "Explore forecasting"
+    old_anchor: "predictive-retention"
+    methods_line: "Time-series models · Rolling-origin backtesting · Prediction intervals · Scenario analysis"
     methods:
-      - "Calibrated classification"
-      - "Customer lifetime value"
-      - "Profit-based targeting"
-      - "Uplift modeling"
-      - "Forecasting"
-      - "Interactive dashboards"
+      - "Time-series models"
+      - "Rolling-origin backtesting"
+      - "Prediction intervals"
+      - "Scenario analysis"
     deliverables:
-      - "A calibrated model"
-      - "An estimate of revenue at risk"
-      - "A targeting rule"
-      - "A dashboard"
-    # the home card shows three deliverables; this one joins the last two (v2 mockup)
-    home_deliverables:
-      - "A calibrated model"
-      - "An estimate of revenue at risk"
-      - "A targeting rule and a dashboard"
+      - "A forecast with stated ranges"
+      - "A backtest report showing how accurate the method would have been in past years"
+      - "One or two scenarios, such as a storm year or a downturn"
+      - "Reusable code and a short refresh guide"
     offer:
-      name: "Retention Model Sprint"
-      scope: "Model, an estimate of revenue at risk, targeting rule and dashboard."
-      timeline: "4–6 weeks"
+      name: "Forecast Sprint"
+      scope: "One series or a small family of related series, a 12-month horizon, a backtest and up to two scenarios."
+      timeline: "3–5 weeks"
 
 # Ways in. `price` is never shown while site.yaml show_prices is false. card_meta and card_detail are what the
 # Services page's "Ways to start" cards print (v2 mockup); detail is the longer description.

@@ -6,9 +6,8 @@ base_url: "https://thresholddatasciences.com"
 ga4_measurement_id: "G-E94NHRG3TP"
 description: >-
   Threshold Data Sciences is the independent analytics practice of Timothy D.
-  Spivey. It answers three questions behind hard decisions — did it work, can
-  you trust the number, what happens next — with research-grade methods and
-  fixed-scope engagements.
+  Spivey: impact evaluation, data and measurement audits, and forecasting and
+  planning, in fixed-scope engagements, for decisions that will be scrutinized.
 series_description: >-
   Threshold Effects — a numbered research series from Threshold Data Sciences
   on regulation, disclosure, governance, and the organizational capacity that
@@ -29,7 +28,7 @@ author:
     - "Panel data analysis"
     - "Survival analysis"
     - "Predictive modeling"
-    - "Customer retention analytics"
+    - "Forecasting"
     - "Data quality auditing"
     - "Business analytics"
     - "Telecommunications operations"
@@ -72,6 +71,9 @@ price_range_high: ""
 # The home hero's availability line; empty hides it (hidden since Phase 2c, 13 Dec; the code still shows it when set).
 availability_line: ""
 
+# The contact intro on the home page and the contact page; {response_time} is filled in from response_time below.
+contact_intro: "Briefly describe the decision you are facing and the data available. I reply within {response_time} to arrange a 20-minute introductory call, at no cost, to determine whether an independent analysis is the right fit."
+
 # Shown beside the contact form: "You'll hear back within {response_time}."
 response_time: "two business days"
 
@@ -83,9 +85,9 @@ show_dates: false
 # Where the practice works: the home hero's name line and About (Tim, 13 Dec).
 service_area: "Pensacola, FL and surrounding areas"
 
-# Shown only in the footer's bottom line, beside the copyright. Change to the
-# registered LLC name only once Sunbiz shows it active.
-legal_line: "Threshold Data Sciences is the independent practice of Timothy D. Spivey, Pensacola, Florida."
+# Shown only in the footer's bottom line, after the copyright: "© <year> Threshold Data Sciences · <legal_line>"
+# (14 Dec). Add the registered LLC name only once Sunbiz shows it active.
+legal_line: "Pensacola, Florida"
 
 # Path to a headshot (e.g. "/static/img/headshot.jpg"). Empty = no image.
 # The single exception to the no-photography rule: /about/ only.

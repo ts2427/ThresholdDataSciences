@@ -1039,13 +1039,13 @@ def main():
             services_examples[w["question"]] = w
     render("services.html", "services/index.html",
            services=services, entry_offers=entry_offers, report_reuse=report_reuse,
-           services_examples=services_examples, **og("services", "Three questions. Fixed scope, quoted in writing."),
+           services_examples=services_examples, **og("services", "Three practice areas. Fixed scope, agreed in writing."),
            updated=site_extras.last_updated(HERE, ["content/services.yaml"]),
            questions_with_work=questions_with_work, page_url="/services/",
            schema_extra=collection_node(
                "Services", "/services/",
-               "Impact & Evaluation Analysis, Data & Measurement Audit, and "
-               "Predictive & Retention Models from Threshold Data Sciences."))
+               "Impact Evaluation, Data & Measurement Audit, and "
+               "Forecasting & Planning from Threshold Data Sciences."))
     urls.append("/services/")
 
     # Research (Phase 2: was /work/, which now redirects here)
