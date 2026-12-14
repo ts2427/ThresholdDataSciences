@@ -50,14 +50,14 @@
         {% for href, label, current in nav %}<li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
         {% if site.has_methods %}<li><a href="/methods/"{% if page_url.startswith('/methods') %} aria-current="page"{% endif %}>Methods</a></li>{% endif %}
       </ul>
-      {% block header_cta %}{% if not page_url.startswith('/contact') %}<a class="btn btn-nav" href="/contact/">Book an introductory call</a>{% endif %}{% endblock %}
+      {% block header_cta %}{% if not page_url.startswith('/contact') %}<a class="btn btn-nav" href="/contact/">Request an introductory call</a>{% endif %}{% endblock %}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="visually-hidden">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
     </nav>
   </div>
   <div class="site-menu-panel" id="site-menu" data-open="false">
     <ul>
       {% for href, label, current in nav %}<li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
-      {% if self.header_cta()|trim %}<li class="menu-cta-item"><a class="btn btn-primary menu-cta" href="/contact/">Book an introductory call</a></li>{% endif %}
+      {% if self.header_cta()|trim %}<li class="menu-cta-item"><a class="btn btn-primary menu-cta" href="/contact/">Request an introductory call</a></li>{% endif %}
     </ul>
   </div>
 </header>
@@ -96,7 +96,7 @@
       <h2 id="close-head">Start with an introductory call.</h2>
       <p>20 minutes, free. By the end you will know whether the question is one I can help with.</p>
     </div>
-    <a class="btn btn-primary" href="/contact/">Book an introductory call</a>
+    <a class="btn btn-primary" href="/contact/">Request an introductory call</a>
   </div>
 </section>
 {% endif %}{% endblock %}

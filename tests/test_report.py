@@ -98,9 +98,9 @@ def test_local_nav_marks_the_current_page(pages):
 
 def test_the_site_button_is_left_out_on_the_report_pages_only(site, pages):
     for p in pages.values():
-        assert "Book an introductory call" not in p.split("<main", 1)[0]
+        assert "Request an introductory call" not in p.split("<main", 1)[0]
     services = (site / "services" / "index.html").read_text(encoding="utf-8")
-    assert "Book an introductory call" in services.split("<main", 1)[0]
+    assert "Request an introductory call" in services.split("<main", 1)[0]
     assert 'id="if-this-were-your-data"' in services  # moved there from the report
 
 

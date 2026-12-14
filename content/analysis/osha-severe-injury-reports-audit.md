@@ -103,7 +103,9 @@ parents).
 | 15 | DHL Supply Chain | 65 | National telecommunications carrier | 110 | 0.10 | 16 | 15 |
 | — | `FederalState = 0` reports | 2,492 | `FederalState = 0` reports | 2,491 | — | — | — |
 
-The raw top 15 is really six organizations: the Postal Service alone fills
+Telecommunications carriers are not named on this site.
+
+The raw top 15 is really seven organizations: the Postal Service alone fills
 five places under five spellings.
 
 **How good is the matching?** Match accuracy has not yet been validated

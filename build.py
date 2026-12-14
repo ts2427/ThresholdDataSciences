@@ -1127,7 +1127,10 @@ def main():
     # Retired URLs: meta-refresh + canonical stubs (GitHub Pages has no
     # server-side redirects). Not in the sitemap.
     for old, new, label in (("/advisory/", "/services/", "Services"),
-                            ("/work/", "/research/", "Research")):
+                            ("/work/", "/research/", "Research"),
+                            # renamed category (14 Dec): AI Governance -> Technology Governance
+                            ("/threshold-effects/category/ai-governance/",
+                             "/threshold-effects/category/technology-governance/", "Technology Governance")):
         tpl = env.get_template("redirect.html")
         write(old.strip("/") + "/index.html",
               tpl.render(site=SITE, target=new, label=label))
