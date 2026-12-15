@@ -1,0 +1,17 @@
+{
+ "id": "te-2026-12-15-trust-run3-2-gdpc1",
+ "type": "interval",
+ "data": "2_GDPC1_figure_rows.csv",
+ "title": "Quarterly GDP growth: first reported vs latest",
+ "caption": "Dot: latest value. Line: revision from the first report. 2022 shaded.",
+ "source": "U.S. Bureau of Economic Analysis, Real Gross Domestic Product [GDPC1], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/GDPC1, 2026-12-15. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+ "citation": "U.S. Bureau of Economic Analysis, Real Gross Domestic Product [GDPC1], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/GDPC1, 2026-12-15.",
+ "retrieved_utc": "2026-12-15T15:08:49Z",
+ "notice": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+ "vertical_labels": true,
+ "x": "quarter",
+ "y": "latest_growth",
+ "lo": "first_print_growth",
+ "hi": "latest_growth",
+ "signal_before": "2022 Q1"
+}
