@@ -86,7 +86,7 @@ show_dates: false
 home_featured_issue: 8
 
 # Where the practice works: the home hero's name line and About (Tim, 13 Dec).
-service_area: "Based in Pensacola, Florida; working remotely"
+service_area: "Based in Pensacola, Florida"
 
 # Shown only in the footer's bottom line, after the copyright: "© <year> Threshold Data Sciences · <legal_line>"
 # (14 Dec). Add the registered LLC name only once Sunbiz shows it active.
