@@ -1,0 +1,17 @@
+{
+ "id": "te-2026-12-15-trust-run3-1-payems",
+ "type": "interval",
+ "data": "1_PAYEMS_figure_rows.csv",
+ "title": "Monthly job gains: first reported vs latest",
+ "caption": "Dot: latest value. Line: revision from the first report. Last 36 months.",
+ "source": "U.S. Bureau of Labor Statistics, All Employees, Total Nonfarm [PAYEMS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/PAYEMS, 2026-12-15. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+ "citation": "U.S. Bureau of Labor Statistics, All Employees, Total Nonfarm [PAYEMS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/PAYEMS, 2026-12-15.",
+ "retrieved_utc": "2026-12-15T15:08:33Z",
+ "notice": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+ "vertical_labels": true,
+ "x": "month",
+ "y": "latest_change",
+ "lo": "first_print_change",
+ "hi": "latest_change",
+ "tick_step": 100
+}

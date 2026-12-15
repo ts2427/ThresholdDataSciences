@@ -250,7 +250,9 @@ def interval_chart(fig, rows):
         return TOP + plot_h * (vmax - v) / span
 
     p = [_svg_open(W, H, fig["title"])]
-    step = 2 if span <= 16 else 5
+    # fig['tick_step'] (optional): the gridline step for spans the 2/5 default does not suit (e.g. thousands of
+    # jobs). Absent, as in every existing figure, the step is exactly as before.
+    step = fig.get("tick_step") or (2 if span <= 16 else 5)
     t = step * (int(vmin // step))
     while t <= vmax + 1e-9:
         p.append(f'<line x1="{LM}" y1="{Y(t):g}" x2="{W - 20}" y2="{Y(t):g}" '
